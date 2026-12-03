@@ -2,21 +2,20 @@
 
 | Test | Méthode | Résultat | Preuve |
 |---|---|---|---|
-| Audit des branches | API GitHub | RÉUSSI | Branche feat/gpt-site-complet créée ; main conservée |
-| Inventaire visuel | Manifeste et previews reçus | PARTIEL | Sept photos distinctes et un logo identifiés ; huitième photo distincte à fournir |
-| Fichiers binaires | Inventaire GitHub assets/originals | NON EXÉCUTÉ | Aucun original binaire dans le dépôt ; seul README présent |
-| Dépendances et lockfile | GitHub Actions, npm ci | À REVALIDER | Le pilote CI précédent a généré package-lock ; pg vient d'être réintroduit |
-| Syntaxe JavaScript | node --check serveur, app et quatre locales | À REVALIDER | Relancer après restauration du backend Neon |
-| Smoke HTTP | Démarrage Node, routes et ressources | À REVALIDER | Relancer après restauration du backend Neon |
-| Audit dépendances | npm audit --omit=dev | À REVALIDER | Relancer après réintégration de pg |
-| Connexion Neon | Journaux Render | ÉCHEC | PostgreSQL 28P01 : mot de passe refusé |
-| Formulaire en production | Soumission, ligne DB, notification email | NON EXÉCUTÉ | Connexion Neon échouée ; RESEND_API_KEY et RESEND_FROM non configurées |
-| Quatre langues sur chaque page | Navigateur de production | NON EXÉCUTÉ | Branche non déployée |
-| Logo, photos et lightbox | Inspection et test visuel | NON EXÉCUTÉ | Fichiers originaux non téléversés dans le dépôt |
-| Thèmes et confort visuel | Tests navigateur | NON EXÉCUTÉ | À exécuter après déploiement |
-| Viewports 360, 390, 768, 1024, 1440 | Tests navigateur | NON EXÉCUTÉ | À exécuter après déploiement |
-| Chrome, Firefox, Safari/WebKit | Navigateurs | NON EXÉCUTÉ | À exécuter après déploiement |
-| Headers, rafale API, charges SQL/XSS | curl et tests | NON EXÉCUTÉ | À exécuter après déploiement |
-| Lighthouse et axe | Audit navigateur | NON EXÉCUTÉ | À exécuter après déploiement |
+| Branche de travail | API GitHub | RÉUSSI | feat/gpt-site-complet ; PR #1 vers main |
+| Photos et logo | Liste GitHub assets/originals | RÉUSSI | 8 sources uniques : 7 photos et 1 logo ; preview (9) doublon de preview (5) |
+| Pages et langues | Inspection code / locales | RÉUSSI AU NIVEAU CODE | FR/EN/DE/ES ; pages accueil, lieu, événements, décorations, galerie, réservation, contact, mentions légales, confidentialité |
+| Formulaire | Inspection app.js | RÉUSSI AU NIVEAU CODE | Validation navigateur, composition du message, ouverture wa.me/22967674681 ; aucun POST vers serveur |
+| Backend | Inspection server.js et package.json | RÉUSSI AU NIVEAU CODE | Express statique ; aucune connexion PostgreSQL, route de réservation ou envoi e-mail |
+| Images dans les pages | Inspection app.js | RÉUSSI AU NIVEAU CODE | Photos référencées dans accueil, lieu, décorations et galerie ; logo dans header/footer |
+| Contrôle syntaxique | GitHub Actions / npm run check | EN ATTENTE | Exécution sur le dernier commit |
+| Déploiement Render | Dashboard Render | NON EXÉCUTÉ | PR non fusionnée ; Render auto-déploie main |
+| Test réel WhatsApp | Navigateur / téléphone | NON EXÉCUTÉ | À confirmer avec le numéro du propriétaire |
+| Parcours sur 4 langues | Navigateur | NON EXÉCUTÉ | À tester sur l'URL publique après déploiement |
+| Thèmes clair/sombre et confort | Navigateur | NON EXÉCUTÉ | À tester après déploiement |
+| Viewports 360, 390, 768, 1024, 1440 | Navigateur | NON EXÉCUTÉ | À tester après déploiement |
+| Chrome, Firefox, Safari/WebKit | Navigateurs | NON EXÉCUTÉ | À tester après déploiement |
+| Headers et sécurité | curl / inspection HTTP | NON EXÉCUTÉ | À tester après déploiement |
+| Lighthouse et axe | Audit navigateur | NON EXÉCUTÉ | À mesurer après déploiement |
 
-Aucun test non exécuté n'est déclaré réussi. La recette de production ne commence qu'après correction des accès et téléversement des ressources originales.
+Les résultats « au niveau code » ne remplacent pas les tests dans un navigateur de production. Aucun résultat non exécuté n'est présenté comme réussi.
