@@ -1,119 +1,23 @@
-const express = require("express");
-const helmet = require("helmet");
-const compression = require("compression");
-const rateLimit = require("express-rate-limit");
-const { Pool } = require("pg");
-const path = require("path");
-
-const app = express();
-const port = process.env.PORT || 10000;
-const pool = process.env.DATABASE_URL
-  ? new Pool({
-      connectionString: process.env.DATABASE_URL,
-      ssl: process.env.DATABASE_URL.includes("sslmode=require")
-        ? { rejectUnauthorized: false }
-        : undefined,
-      max: 5,
-      idleTimeoutMillis: 30000,
-      connectionTimeoutMillis: 10000
-    })
-  : null;
-
-app.disable("x-powered-by");
-app.use(helmet({
-  contentSecurityPolicy: {
-    directives: {
-      defaultSrc: ["'self'"],
-      imgSrc: ["'self'", "https://images.unsplash.com", "data:"],
-      styleSrc: ["'self'", "'unsafe-inline'"],
-      scriptSrc: ["'self'"],
-      connectSrc: ["'self'"],
-      fontSrc: ["'self'", "data:"],
-      upgradeInsecureRequests: []
-    }
-  }
-}));
-app.use(compression());
-app.use(express.json({ limit: "20kb" }));
-app.use(express.static(path.join(__dirname, "public"), { maxAge: "1h" }));
-
-const enquiryLimiter = rateLimit({
-  windowMs: 15 *  60 * 1000,
-  limit: 5,
-  standardHeaders: "draft-7",
-  legacyHeaders: false,
-  message: { error: "Trop de demandes. Réessayez dans quelques minutes." }
-});
-
-async function ensureTable() {
-  if (!pool) return;
-  await pool.query(`
-    CREATE TABLE IF NOT EXISTS reservation_requests (
-      id BIGSERIAL PRIMARY KEY,
-      full_name VARCHAR(120) NOT NULL,
-      phone VARCHAR(40) NOT NULL,
-      email VARCHAR(160),
-      event_type VARCHAR(80) NOT NULL,
-      event_date DATE NOT NULL,
-      guest_count INTEGER NOT NULL CHECK (guest_count BETWEEN 1 AND 10000),
-      message TEXT,
-      status VARCHAR(20) NOT NULL DEFAULT 'new',
-      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-    )
-  `);
-}
-
-app.get("/api/health", async (_req, res) => {
-  try {
-    if (!pool) return res.status(503).json({ status: "degraded", database: "not_configured" });
-    await pool.query("SELECT 1");
-    res.json({ status: "ok", database: "connected" });
-  } catch (error) {
-    console.error("Database health check failed:", error.code || "NO_CODE", error.message);
-    res.status(503).json({ status: "degraded", database: "unavailable" });
-  }
-});
-
-app.post("/api/reservations", enquiryLimiter, async (req, res) => {
-  if (!pool) return res.status(503).json({ error: "Le formulaire est temporairement indisponible." });
-
-  const { fullName, phone, email = "", eventType, eventDate, guestCount, message = "", website = "" } = req.body || {};
-  if (website) return res.status(200).json({ message: "Demande reçue." }); // honeypot
-  const guests = Number(guestCount);
-  const date = new Date(eventDate);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  if (typeof fullName !== "string" || fullName.trim().length < 2 || fullName.length > 120 ||
-      typeof phone !== "string" || !/^[+0-9() .-]{7,40}$/.test(phone.trim()) ||
-      typeof eventType !== "string" || eventType.trim().length < 2 || eventType.length > 80 ||
-      !eventDate || Number.isNaN(date.getTime()) || date.toISOString().slice(0,10) !== eventDate ||
-      date < today || !Number.isInteger(guests) || guests < 1 || guests > 10000 ||
-      typeof email !== "string" || email.length > 160 ||
-      (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ||
-      typeof message !== "string" || message.length > 2000) {
-    return res.status(400).json({ error: "Vérifiez les champs obligatoires et la date de votre événement." });
-  }
-
-  try {
-    await ensureTable();
-    await pool.query(
-      `INSERT INTO reservation_requests (full_name, phone, email, event_type, event_date, guest_count, message)
-       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-      [fullName.trim(), phone.trim(), email.trim() || null, eventType.trim(), eventDate, guests, message.trim() || null]
-    );
-    res.status(201).json({ message: "Votre demande a bien été transmise. L'équipe ELIM pourra vous recontacter pour confirmer les disponibilités." });
-  } catch (error) {
-    console.error("Reservation request error:", error.message);
-    res.status(500).json({ error: "Impossible d'envoyer votre demande pour le moment. Réessayez plus tard." });
-  }
-});
-
-app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
-
-app.listen(port, "0.0.0.0", () => console.log(`ELIM website listening on port ${port}`));
-
-process.on("SIGTERM", async () => {
-  if (pool) await pool.end();
-  process.exit(0);
-});
+"use strict";
+const express=require("express"),helmet=require("helmet"),compression=require("compression"),rateLimit=require("express-rate-limit"),{Pool}=require("pg"),path=require("path");
+const app=express(),port=process.env.PORT||10000;
+const pool=process.env.DATABASE_URL?new Pool({connectionString:process.env.DATABASE_URL,ssl:{rejectUnauthorized:false},max:5,idleTimeoutMillis:30000,connectionTimeoutMillis:10000}):null;
+app.disable("x-powered-by");app.set("trust proxy",1);
+app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'self'"],baseUri:["'self'"],fontSrc:["'self'"],imgSrc:["'self'","data:"],scriptSrc:["'self'"],styleSrc:["'self'"],connectSrc:["'self'"],formAction:["'self'"],frameAncestors:["'none'"],objectSrc:["'none'"],upgradeInsecureRequests:[]}},crossOriginEmbedderPolicy:false,strictTransportSecurity:{maxAge:31536000,includeSubDomains:true,preload:true},referrerPolicy:{policy:"strict-origin-when-cross-origin"},permissionsPolicy:{camera:[],microphone:[],geolocation:[]}}));
+app.use(compression());app.use(express.json({limit:"12kb",strict:true,type:"application/json"}));
+app.use((req,res,next)=>{if(req.method==="POST"&&req.path==="/api/reservations"){try{const origin=req.get("origin"),host=req.get("host");if(!origin||new URL(origin).host!==host)return res.status(403).json({error:"Requête refusée."});}catch(_){return res.status(403).json({error:"Requête refusée."});}}next();});
+app.use(express.static(path.join(__dirname,"public"),{maxAge:"1h",etag:true}));
+const limiter=rateLimit({windowMs:15*60*1000,limit:5,standardHeaders:"draft-7",legacyHeaders:false,message:{error:"Trop de demandes. Réessayez plus tard."}});
+const eventTypes=new Set(["wedding","birthday","family","gala","conference","professional","other"]),emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+async function ensureTable(){if(!pool)throw Error("DATABASE_NOT_CONFIGURED");await pool.query(`CREATE TABLE IF NOT EXISTS reservation_requests(id BIGSERIAL PRIMARY KEY,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),full_name VARCHAR(100) NOT NULL,phone VARCHAR(40) NOT NULL,email VARCHAR(160),event_type VARCHAR(24) NOT NULL CHECK(event_type IN ('wedding','birthday','family','gala','conference','professional','other')),event_date DATE NOT NULL,guest_count INTEGER NOT NULL CHECK(guest_count BETWEEN 1 AND 10000),message VARCHAR(1000),language VARCHAR(2) NOT NULL DEFAULT 'fr' CHECK(language IN ('fr','en','de','es')),status VARCHAR(20) NOT NULL DEFAULT 'new')`);}
+app.get("/api/health",async(_req,res)=>{try{if(!pool)return res.status(503).json({status:"degraded",database:"not_configured"});await pool.query("SELECT 1");return res.json({status:"ok",database:"connected"});}catch(e){console.error("DB health failure",e.code||"DB_ERROR");return res.status(503).json({status:"degraded",database:"unavailable"});}});
+app.post("/api/reservations",limiter,async(req,res)=>{if(!pool)return res.status(503).json({error:"Le formulaire est temporairement indisponible."});const b=req.body||{};if(b.website)return res.status(200).json({message:"Demande reçue."});
+const fullName=typeof b.fullName==="string"?b.fullName.trim():"",phone=typeof b.phone==="string"?b.phone.trim():"",email=typeof b.email==="string"?b.email.trim():"",eventType=b.eventType,eventDate=b.eventDate,guests=Number(b.guestCount),message=typeof b.message==="string"?b.message.trim():"",language=["fr","en","de","es"].includes(b.language)?b.language:"fr",startedAt=Number(b.startedAt);
+const now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-"),dateValid=typeof eventDate==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(eventDate)&&!Number.isNaN(Date.parse(eventDate+"T00:00:00Z"))&&new Date(eventDate+"T00:00:00Z").toISOString().slice(0,10)===eventDate;
+if(fullName.length<2||fullName.length>100||!/^[+0-9() .-]{7,40}$/.test(phone)||email.length>160||(email&&!emailPattern.test(email))||!eventTypes.has(eventType)||!dateValid||eventDate<today||!Number.isInteger(guests)||guests<1||guests>10000||message.length>1000||b.consent!=="on"||!Number.isFinite(startedAt)||Date.now()-startedAt<1800||Date.now()-startedAt>86400000)return res.status(400).json({error:"Vérifiez les champs obligatoires."});
+try{await ensureTable();const saved=await pool.query("INSERT INTO reservation_requests(full_name,phone,email,event_type,event_date,guest_count,message,language) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id", [fullName,phone,email||null,eventType,eventDate,guests,message||null,language]);const id=saved.rows[0].id;
+if(process.env.RESEND_API_KEY&&process.env.RESEND_FROM){try{const mail=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"Authorization":"Bearer "+process.env.RESEND_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({from:process.env.RESEND_FROM,to:["elimsalles@gmail.com"],subject:"Nouvelle demande de réservation ELIM",text:"Référence : "+id+"\nNom : "+fullName+"\nTéléphone : "+phone+"\nE-mail : "+(email||"Non renseigné")+"\nÉvénement : "+eventType+"\nDate : "+eventDate+"\nPersonnes : "+guests+"\nMessage : "+(message||"Aucun")})});if(!mail.ok)console.error("Email notification failed",mail.status);}catch(e){console.error("Email notification failed",e.name||"EMAIL_ERROR");}}else console.warn("Email notification not configured");
+return res.status(201).json({message:"Demande enregistrée",id});}catch(e){console.error("Reservation storage failed",e.code||"DB_ERROR");return res.status(500).json({error:"Impossible d'enregistrer la demande pour le moment."});}});
+app.get("*",(_req,res)=>res.sendFile(path.join(__dirname,"public","index.html")));
+app.listen(port,"0.0.0.0",()=>console.log("ELIM website listening on port "+port));
+process.on("SIGTERM",async()=>{if(pool)await pool.end();process.exit(0);});
