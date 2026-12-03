@@ -19,6 +19,18 @@ jobs:
       - name: Install from lockfile
         run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run check
+      - name: Smoke test HTTP routes and static assets
+        run: |
+          PORT=10000 node server.js >/tmp/elim-server.log 2>&1 &
+          pid=$!
+          trap 'kill $pid 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:10000/fr/ >/dev/null; then break; fi
+            sleep 0.5
+          done
+          curl -fsS http://127.0.0.1:10000/app.js >/dev/null
+          curl -fsS http://127.0.0.1:10000/locales/fr.js >/dev/null
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:10000/fr/not-a-page)" = "404"
       - name: Audit production dependencies
         run: npm audit --omit=dev
       - name: Commit generated lockfile
