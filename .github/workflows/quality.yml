@@ -18,6 +18,8 @@ jobs:
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - name: Install from lockfile
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Optimize original images
+        run: npm run images:build
       - run: npm run check
       - name: Smoke test HTTP routes and static assets
         run: |
@@ -30,6 +32,9 @@ jobs:
           done
           curl -fsS http://127.0.0.1:10000/app.js >/dev/null
           curl -fsS http://127.0.0.1:10000/locales/fr.js >/dev/null
+          curl -fsS http://127.0.0.1:10000/image-manifest.js >/dev/null
+          curl -fsS http://127.0.0.1:10000/images/facade-02-480.webp >/dev/null
+          curl -fsS http://127.0.0.1:10000/assets/originals/preview%20%286%29.webp >/dev/null
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:10000/fr/not-a-page)" = "404"
       - name: Audit production dependencies
-        run: npm audit --omit=dev
+        run: npm audit
