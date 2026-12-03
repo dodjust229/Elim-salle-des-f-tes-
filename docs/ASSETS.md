@@ -16,7 +16,7 @@ Huit fichiers sources uniques ont été reçus dans la conversation : sept photo
 | exterieur-facade-03.webp | Façade et entrée rouge, vue verticale rapprochée | Lieu / galerie |
 
 ## Fichiers binaires
-Les originaux sont conservés sans retouche dans l'archive ELIM-images-a-integrer.zip, sous assets/originals/. Ils doivent encore être téléversés dans le dépôt GitHub.
+Les aperçus ont été inventoriés, mais aucun fichier binaire original ni archive n'est présent dans le dépôt. Téléverser les fichiers sources dans assets/originals/.
 
 ## Traitement requis
 Conserver les originaux intacts. Générer ensuite des dérivés AVIF/WebP en 480, 800, 1280 et 1920 px, renseigner dimensions et srcset, précharger la photo hero et charger les autres images en différé. Aucun remplacement générique ou visuel généré.
