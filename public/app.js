@@ -1,5 +1,5 @@
 (()=>{"use strict";
-const D=window.ELIM_LOCALES;;
+const D=window.ELIM_LOCALES;
 const eventKeys=["wedding","birthday","family","gala","conference","professional","other"];
 const legalSlug={fr:["mentions-legales","confidentialite"],en:["legal-notice","privacy"],de:["impressum","datenschutz"],es:["aviso-legal","privacidad"]};
 const parts=location.pathname.split("/").filter(Boolean);const lang=D[parts[0]]?parts[0]:"fr";const t=D[lang];const p=parts[1]||"";let idx=t.slug.indexOf(p);if(p===legalSlug[lang][0])idx=7;else if(p===legalSlug[lang][1])idx=8;const notFound=parts.length>0&&(!D[parts[0]]||(parts.length>1&&idx<0));if(idx<0&&!notFound)idx=0;const notFoundText={fr:"Cette page n’existe pas.",en:"This page could not be found.",de:"Diese Seite wurde nicht gefunden.",es:"No se ha encontrado esta página."};
