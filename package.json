@@ -6,7 +6,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check public/app.js"
+    "check": "node --check server.js && node --check public/app.js && node --check public/locales/fr.js && node --check public/locales/en.js && node --check public/locales/de.js && node --check public/locales/es.js"
   },
   "engines": {
     "node": ">=20"
