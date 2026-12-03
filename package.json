@@ -2,7 +2,7 @@
   "name": "elim-salles-des-fetes",
   "version": "1.0.0",
   "private": true,
-  "description": "Official website prototype for ELIM Salles des Fêtes",
+  "description": "Official multilingual showcase website for ELIM Salle des Fêtes Cotonou",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -15,7 +15,6 @@
     "compression": "^1.7.4",
     "express": "^4.21.2",
     "express-rate-limit": "^7.5.0",
-    "helmet": "^8.0.0",
-    "pg": "^8.13.1"
+    "helmet": "^8.0.0"
   }
 }
