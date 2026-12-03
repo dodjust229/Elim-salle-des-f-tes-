@@ -1,45 +1,28 @@
-# ELIM — Salles des Fêtes
+# ELIM Salle des Fêtes Cotonou
 
-Website prototype for ELIM in Cotonou. French-language, responsive website with a reservation enquiry form.
+Site vitrine multilingue (français, anglais, allemand, espagnol) construit avec Node.js, Express, HTML, CSS et JavaScript.
 
-## Stack
-- Node.js 20+
-- Express
-- PostgreSQL (Neon)
-- Plain HTML, CSS and JavaScript
-
-## Run locally
+## Exécution locale
 ```bash
 npm install
 DATABASE_URL="postgresql://..." npm start
-``
-Open http://localhost:10000.
+```
+Contrôle de syntaxe : `npm run check`.
 
-## Environment variables
-- `DATABASE_URL`: Neon PostgreSQL connection string. Keep it private; never commit it.
-- `PORT`: provided by Render automatically.
-- `NODE_ENV`: set to `production` on Render.
+## Variables Render
+- `DATABASE_URL` : chaîne PostgreSQL Neon, à conserver secrète.
+- `RESEND_API_KEY` : clé API Resend pour les notifications.
+- `RESEND_FROM` : adresse expéditrice validée chez Resend.
+- `PORT` : fourni par Render.
 
-The API creates the `reservation_requests` table on first valid form submission. The reference schema is also available in `db/schema.sql`.
+Le formulaire enregistre les demandes dans `reservation_requests`. Les notifications sont envoyées à elimsalles@gmail.com lorsque Resend est configuré. Un échec d'e-mail ne supprime pas la demande stockée.
 
-## Deploy on Render
-Create a Node web service from this repository:
-- Runtime: Node
-- Build command: `npm install`
-- Start command: `npm start`
-- Region: Frankfurt
-- Plan: Free for prototype/testing
-- Environment variable: `DATABASE_URL` (add in Render Dashboard)
+## Routes
+Pour chaque langue : accueil, lieu, événements, décorations, galerie, réservation, contact, mentions légales et confidentialité. Les chemins traduits sont gérés dans `public/app.js`.
 
-Health endpoint: `/api/health`.
+## Infrastructure existante
+Render : https://elim-salles-des-fetes.onrender.com
+Neon PostgreSQL : connexion configurée dans Render. Le mot de passe actuellement déployé doit être corrigé avant de valider le formulaire en production.
 
-## Before public launch
-This is a demonstration build. Confirm the venue's authorization to publish its name, logo and photographs. Verify the address, telephone, event types and all operational details with ELIM. Replace demonstration photography with authorized venue photographs. Confirm privacy wording and the process for handling enquiries. The form submits an enquiry only; it does not confirm a booking.
-
-## Security notes
-- Parameterized SQL statements
-- Server-side field validation
-- Request rate limiting
-- Security headers and JSON body size limit
-- No public admin dashboard or guest login
-- Do not store payment-card data or sensitive identity documents
+## Ressources nécessaires avant livraison finale
+Placer le logo original et les huit photographies dans `assets/originals/`. Aucune image générique ne doit être utilisée comme photo du lieu. Confirmer les mentions d'identification légale et la durée de conservation des demandes.
