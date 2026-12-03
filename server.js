@@ -1,7 +1,7 @@
 "use strict";
 const express=require("express"),helmet=require("helmet"),compression=require("compression"),rateLimit=require("express-rate-limit"),{Pool}=require("pg"),path=require("path");
 const app=express(),port=process.env.PORT||10000;
-const pool=process.env.DATABASE_URL?new Pool({connectionString:process.env.DATABASE_URL,ssl:{rejectUnauthorized:false},max:5,idleTimeoutMillis:30000,connectionTimeoutMillis:10000}):null;
+const pool=process.env.DATABASE_URL?new Pool({connectionString:process.env.DATABASE_URL,ssl:{rejectUnauthorized:true},max:5,idleTimeoutMillis:30000,connectionTimeoutMillis:10000}):null;
 app.disable("x-powered-by");app.set("trust proxy",1);
 app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'self'"],baseUri:["'self'"],fontSrc:["'self'"],imgSrc:["'self'","data:"],scriptSrc:["'self'"],styleSrc:["'self'"],connectSrc:["'self'"],formAction:["'self'"],frameAncestors:["'none'"],objectSrc:["'none'"],upgradeInsecureRequests:[]}},crossOriginEmbedderPolicy:false,strictTransportSecurity:{maxAge:31536000,includeSubDomains:true,preload:true},referrerPolicy:{policy:"strict-origin-when-cross-origin"},permissionsPolicy:{camera:[],microphone:[],geolocation:[]}}));
 app.use(compression());app.use(express.json({limit:"12kb",strict:true,type:"application/json"}));
