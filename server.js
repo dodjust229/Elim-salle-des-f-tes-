@@ -68,7 +68,8 @@ app.get("/api/health", async (_req, res) => {
     if (!pool) return res.status(503).json({ status: "degraded", database: "not_configured" });
     await pool.query("SELECT 1");
     res.json({ status: "ok", database: "connected" });
-  } catch {
+  } catch (error) {
+    console.error("Database health check failed:", error.code || "NO_CODE", error.message);
     res.status(503).json({ status: "degraded", database: "unavailable" });
   }
 });
