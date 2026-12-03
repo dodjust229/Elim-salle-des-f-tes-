@@ -1,0 +1,91 @@
+{
+  "status": "original_files_committed",
+  "note": "Les fichiers sources présents dans assets/originals/ ont été inspectés visuellement. Les noms d'origine preview (n).webp sont conservés ; les dérivés responsives sont générés par scripts/optimize-images.js.",
+  "duplicate": "preview (9).webp est un doublon exact de preview (5).webp ; non intégré.",
+  "assets": [
+    {
+      "id": "EXT-01",
+      "source": "preview (1).webp",
+      "filename": "assets/originals/preview (1).webp",
+      "type": "photo",
+      "visible": "Façade avant avec entrée rouge, vue verticale depuis la rue",
+      "target": "venue.access",
+      "alt_fr": "Façade de la salle ELIM à Cotonou, avec son entrée encadrée de rouge",
+      "status": "original présent"
+    },
+    {
+      "id": "INT-01",
+      "source": "preview (2).webp",
+      "filename": "assets/originals/preview (2).webp",
+      "type": "photo",
+      "visible": "Grande salle aménagée en bleu et blanc, tables rondes et chaises",
+      "target": "decorations",
+      "alt_fr": "Salle ELIM aménagée en bleu et blanc pour une réception",
+      "status": "original présent"
+    },
+    {
+      "id": "INT-02",
+      "source": "preview (3).webp",
+      "filename": "assets/originals/preview (3).webp",
+      "type": "photo",
+      "visible": "Salle décorée en rose et bleu ciel, nappage et drapés",
+      "target": "decorations",
+      "alt_fr": "Salle ELIM décorée en rose et bleu ciel",
+      "status": "original présent"
+    },
+    {
+      "id": "INT-03",
+      "source": "preview (4).webp",
+      "filename": "assets/originals/preview (4).webp",
+      "type": "photo",
+      "visible": "Table dressée avec décoration argentée et dorée, chandelier",
+      "target": "gallery",
+      "alt_fr": "Table de réception dressée avec une décoration argentée et dorée",
+      "status": "original présent"
+    },
+    {
+      "id": "INT-04",
+      "source": "preview (5).webp",
+      "filename": "assets/originals/preview (5).webp",
+      "type": "photo",
+      "visible": "Salle claire, tables rondes blanches et chaises avec housses blanches et dorées",
+      "target": "home.decorations",
+      "alt_fr": "Salle ELIM aménagée en blanc et doré pour une réception",
+      "status": "original présent"
+    },
+    {
+      "id": "EXT-02",
+      "source": "preview (6).webp",
+      "filename": "assets/originals/preview (6).webp",
+      "type": "photo",
+      "visible": "Vue large de la façade et du bâtiment ELIM",
+      "target": "home.hero",
+      "alt_fr": "Vue extérieure du bâtiment ELIM Salle des Fêtes à Cotonou",
+      "status": "original présent"
+    },
+    {
+      "id": "LOGO",
+      "source": "preview (7).webp",
+      "filename": "assets/originals/preview (7).webp",
+      "type": "logo",
+      "visible": "Logo ELIM rouge et vert avec coordonnées et adresse sur fond gris clair",
+      "target": "header.footer.favicon.og",
+      "alt_fr": "Logo ELIM Salle des Fêtes Cotonou",
+      "status": "original présent",
+      "handling": "Conserver le fichier original intact ; dériver favicon, image Open Graph et palette à partir de ce fichier."
+    },
+    {
+      "id": "EXT-03",
+      "source": "preview (8).webp",
+      "filename": "assets/originals/preview (8).webp",
+      "type": "photo",
+      "visible": "Façade avec entrée rouge, vue verticale rapprochée",
+      "target": "venue.gallery",
+      "alt_fr": "Façade de la salle ELIM vue depuis la rue",
+      "status": "original présent"
+    }
+  ],
+  "pending": [
+    "Une huitième photographie distincte du lieu ou d'une salle est encore nécessaire pour atteindre les huit photos prévues."
+  ]
+}

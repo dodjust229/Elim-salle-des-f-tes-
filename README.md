@@ -1,45 +1,20 @@
-# ELIM — Salles des Fêtes
+# ELIM Salle des Fêtes Cotonou
 
-Website prototype for ELIM in Cotonou. French-language, responsive website with a reservation enquiry form.
+Site vitrine multilingue (français, anglais, allemand, espagnol), construit avec Node.js, Express, HTML, CSS et JavaScript.
 
-## Stack
-- Node.js 20+
-- Express
-- PostgreSQL (Neon)
-- Plain HTML, CSS and JavaScript
-
-## Run locally
+## Installation et lancement
 ```bash
-npm install
-DATABASE_URL="postgresql://..." npm start
-``
-Open http://localhost:10000.
+npm ci
+npm start
+```
+Le script `postinstall` génère les variantes d'images, le favicon, l'image Open Graph et les couleurs de marque. Pour relancer manuellement : `npm run images:build`. Contrôle de syntaxe : `npm run check`.
 
-## Environment variables
-- `DATABASE_URL`: Neon PostgreSQL connection string. Keep it private; never commit it.
-- `PORT`: provided by Render automatically.
-- `NODE_ENV`: set to `production` on Render.
+## Réservation
+Le formulaire valide les champs dans le navigateur puis prépare un message WhatsApp au +229 67 67 46 81. Le visiteur relit le message et l'envoie lui-même. Le site ne stocke aucune donnée, n'envoie aucun e-mail et ne confirme pas une réservation. Aucune variable Neon, PostgreSQL ou Resend n'est nécessaire.
 
-The API creates the `reservation_requests` table on first valid form submission. The reference schema is also available in `db/schema.sql`.
+## Ressources
+Les photos et le logo originaux sont conservés dans `assets/originals/`. Le script `scripts/optimize-images.js` génère les dérivés AVIF/WebP, le favicon, l'image Open Graph et les couleurs extraites du logo. Sept photos distinctes et le logo sont présents ; le dernier aperçu est un doublon de la photo blanc et doré.
 
-## Deploy on Render
-Create a Node web service from this repository:
-- Runtime: Node
-- Build command: `npm install`
-- Start command: `npm start`
-- Region: Frankfurt
-- Plan: Free for prototype/testing
-- Environment variable: `DATABASE_URL` (add in Render Dashboard)
-
-Health endpoint: `/api/health`.
-
-## Before public launch
-This is a demonstration build. Confirm the venue's authorization to publish its name, logo and photographs. Verify the address, telephone, event types and all operational details with ELIM. Replace demonstration photography with authorized venue photographs. Confirm privacy wording and the process for handling enquiries. The form submits an enquiry only; it does not confirm a booking.
-
-## Security notes
-- Parameterized SQL statements
-- Server-side field validation
-- Request rate limiting
-- Security headers and JSON body size limit
-- No public admin dashboard or guest login
-- Do not store payment-card data or sensitive identity documents
+## Infrastructure
+Render : https://elim-salles-des-fetes.onrender.com
+Dépôt : https://github.com/dodjust229/Elim-salle-des-f-tes-
