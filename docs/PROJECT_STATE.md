@@ -12,6 +12,11 @@
 Node.js, Express, Helmet, compression, express-rate-limit, pg, HTML/CSS/JavaScript. Infrastructure conservée.
 
 ## Construction
+- Pull request brouillon ouverte : https://github.com/dodjust229/Elim-salle-des-f-tes-/pull/1.
+- CI GitHub Actions : installation npm et contrôle de syntaxe réussis sur le commit de référence c3ddb240897d0f8376c94510daec9ad48980d05c.
+- Le déploiement Render reste volontairement sur main ; aucune modification de production n'a été faite.
+
+## Construction
 - Refonte front-end avec routes distinctes FR/EN/DE/ES.
 - Pages : accueil, lieu, événements, décorations, galerie, réservation, contact, mentions légales, confidentialité.
 - Formulaire avec validation serveur, consentement, honeypot, délai minimal, Origin strict, limitation de débit, requêtes SQL paramétrées.
