@@ -13,7 +13,7 @@ Node.js, Express, Helmet, compression, express-rate-limit, pg, HTML/CSS/JavaScri
 
 ## Construction
 - Pull request brouillon ouverte : https://github.com/dodjust229/Elim-salle-des-f-tes-/pull/1.
-- CI GitHub Actions : package-lock généré, npm ci, contrôle de syntaxe et npm audit --omit=dev réussis sur le commit 5d53a9877a20b07c89980e6cd1acec6a9eae9aa1.
+- CI GitHub Actions : package-lock généré, npm ci, contrôle de syntaxe et npm audit --omit=dev réussis sur le commit b00e7f410d071a075b52e4e491445d2b1c457f46 ; smoke test HTTP et ressources statiques réussis.
 - Le déploiement Render reste volontairement sur main ; aucune modification de production n'a été faite.
 
 ## Construction
