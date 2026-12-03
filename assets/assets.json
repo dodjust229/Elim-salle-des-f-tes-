@@ -1,0 +1,87 @@
+{
+  "status": "pending_original_files",
+  "source_note": "Aucun fichier photo ni logo n'a été trouvé dans le dépôt au moment de l'audit. Les contenus ci-dessous sont les descriptions de référence du cahier des charges, pas des observations visuelles.",
+  "assets": [
+    {
+      "id": "PHOTO1",
+      "filename": null,
+      "expected_content": "Façade complète du bâtiment, structure rouge centrale",
+      "target": "home.hero",
+      "alt_fr": null,
+      "crop": "À définir après inspection",
+      "processing": "Original intact ; dérivés AVIF/WebP 480/800/1280/1920 après réception"
+    },
+    {
+      "id": "PHOTO2",
+      "filename": null,
+      "expected_content": "Façade en angle, entrée rouge et rue",
+      "target": "venue.access",
+      "alt_fr": null,
+      "crop": "À définir après inspection",
+      "processing": "Original intact ; dérivés responsives après réception"
+    },
+    {
+      "id": "PHOTO3",
+      "filename": null,
+      "expected_content": "Extérieur, rue et panneau CANAL+",
+      "target": "venue.access",
+      "alt_fr": null,
+      "crop": "Éviter la mise en avant de la marque tierce",
+      "processing": "Original intact ; dérivés responsives après réception"
+    },
+    {
+      "id": "PHOTO4",
+      "filename": null,
+      "expected_content": "Salle bleu roi et blanc, ballons bleus",
+      "target": "decorations",
+      "alt_fr": null,
+      "crop": "À définir après inspection",
+      "processing": "Original intact ; dérivés responsives après réception"
+    },
+    {
+      "id": "PHOTO5",
+      "filename": null,
+      "expected_content": "Salle blanc et doré, fleurs blanches",
+      "target": "decorations",
+      "alt_fr": null,
+      "crop": "À définir après inspection",
+      "processing": "Original intact ; dérivés responsives après réception"
+    },
+    {
+      "id": "PHOTO6",
+      "filename": null,
+      "expected_content": "Salle rose et bleu ciel",
+      "target": "decorations",
+      "alt_fr": null,
+      "crop": "À définir après inspection",
+      "processing": "Original intact ; dérivés responsives après réception"
+    },
+    {
+      "id": "PHOTO7",
+      "filename": null,
+      "expected_content": "Décoration argentée et dorée, chandelier",
+      "target": "decorations",
+      "alt_fr": null,
+      "crop": "À définir après inspection",
+      "processing": "Original intact ; dérivés responsives après réception"
+    },
+    {
+      "id": "PHOTO8",
+      "filename": null,
+      "expected_content": "Salle dressée, serviettes rouges, buffet au fond",
+      "target": "home.venue.events",
+      "alt_fr": null,
+      "crop": "À définir après inspection",
+      "processing": "Original intact ; dérivés responsives après réception"
+    },
+    {
+      "id": "LOGO",
+      "filename": null,
+      "expected_content": "Logo original ELIM non fourni",
+      "target": "header.footer.favicon.og",
+      "alt_fr": null,
+      "crop": "Ne pas redessiner ni modifier",
+      "processing": "Créer favicon et image Open Graph à partir du fichier original"
+    }
+  ]
+}
