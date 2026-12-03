@@ -1,7 +1,7 @@
 {
-  "status": "source_images_received",
-  "note": "Les fichiers sources ont été transmis dans la conversation le 03/12/2026 et inspectés visuellement. Les noms ci-dessous sont les noms de destination prévus dans le dépôt ; les fichiers binaires doivent encore être ajoutés au dépôt.",
-  "duplicate": "preview (9).webp est un doublon visuel de preview (5).webp ; ne pas intégrer deux fois.",
+  "status": "source_images_received_files_pending_repository_upload",
+  "note": "Huit fichiers sources uniques transmis dans la conversation et inspectés visuellement le 03/12/2026. Les fichiers binaires sont fournis dans ELIM-images-a-integrer.zip ; dépôt GitHub à compléter par téléversement.",
+  "duplicate": "preview (9).webp est un doublon exact de preview (5).webp ; non intégré.",
   "assets": [
     {
       "id": "EXT-01",
@@ -11,7 +11,7 @@
       "visible": "Façade avant avec entrée rouge, vue verticale depuis la rue",
       "target": "venue.access",
       "alt_fr": "Façade de la salle ELIM à Cotonou, avec son entrée encadrée de rouge",
-      "status": "reçu"
+      "status": "source reçue, fichier à téléverser"
     },
     {
       "id": "INT-01",
@@ -21,7 +21,7 @@
       "visible": "Grande salle aménagée en bleu et blanc, tables rondes et chaises",
       "target": "decorations",
       "alt_fr": "Salle ELIM aménagée en bleu et blanc pour une réception",
-      "status": "reçu"
+      "status": "source reçue, fichier à téléverser"
     },
     {
       "id": "INT-02",
@@ -31,7 +31,7 @@
       "visible": "Salle décorée en rose et bleu ciel, nappage et drapés",
       "target": "decorations",
       "alt_fr": "Salle ELIM décorée en rose et bleu ciel",
-      "status": "reçu"
+      "status": "source reçue, fichier à téléverser"
     },
     {
       "id": "INT-03",
@@ -41,7 +41,7 @@
       "visible": "Table dressée avec décoration argentée et dorée, chandelier",
       "target": "gallery",
       "alt_fr": "Table de réception dressée avec une décoration argentée et dorée",
-      "status": "reçu"
+      "status": "source reçue, fichier à téléverser"
     },
     {
       "id": "INT-04",
@@ -51,7 +51,7 @@
       "visible": "Salle claire, tables rondes blanches et chaises avec housses blanches et dorées",
       "target": "home.decorations",
       "alt_fr": "Salle ELIM aménagée en blanc et doré pour une réception",
-      "status": "reçu"
+      "status": "source reçue, fichier à téléverser"
     },
     {
       "id": "EXT-02",
@@ -61,7 +61,7 @@
       "visible": "Vue large de la façade et du bâtiment ELIM",
       "target": "home.hero",
       "alt_fr": "Vue extérieure du bâtiment ELIM Salle des Fêtes à Cotonou",
-      "status": "reçu"
+      "status": "source reçue, fichier à téléverser"
     },
     {
       "id": "LOGO",
@@ -71,7 +71,7 @@
       "visible": "Logo ELIM rouge et vert avec coordonnées et adresse sur fond gris clair",
       "target": "header.footer.favicon.og",
       "alt_fr": "Logo ELIM Salle des Fêtes Cotonou",
-      "status": "reçu",
+      "status": "source reçue, fichier à téléverser",
       "handling": "Conserver le logo original intact ; créer les dérivés uniquement à partir de ce fichier."
     },
     {
@@ -82,10 +82,10 @@
       "visible": "Façade avec entrée rouge, vue verticale rapprochée",
       "target": "venue.gallery",
       "alt_fr": "Façade de la salle ELIM vue depuis la rue",
-      "status": "reçu"
+      "status": "source reçue, fichier à téléverser"
     }
   ],
   "pending": [
-    "Une huitième photo distincte de salle ou d'extérieur reste à fournir pour atteindre les huit photos prévues au cahier des charges."
+    "Les huit fichiers binaires doivent être téléversés dans le dépôt ; une huitième photo de salle distincte n'a pas été fournie."
   ]
 }
