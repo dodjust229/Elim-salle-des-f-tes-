@@ -4,7 +4,7 @@ const app=express(),port=process.env.PORT||10000;
 const pool=process.env.DATABASE_URL?new Pool({connectionString:process.env.DATABASE_URL,ssl:{rejectUnauthorized:true},max:5,idleTimeoutMillis:30000,connectionTimeoutMillis:10000}):null;
 app.disable("x-powered-by");app.set("trust proxy",1);
 app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'self'"],baseUri:["'self'"],fontSrc:["'self'"],imgSrc:["'self'","data:"],scriptSrc:["'self'"],styleSrc:["'self'"],connectSrc:["'self'"],formAction:["'self'"],frameAncestors:["'none'"],objectSrc:["'none'"],upgradeInsecureRequests:[]}},crossOriginEmbedderPolicy:false,strictTransportSecurity:{maxAge:31536000,includeSubDomains:true,preload:true},referrerPolicy:{policy:"strict-origin-when-cross-origin"},permissionsPolicy:{camera:[],microphone:[],geolocation:[]}}));
-app.use(compression());app.use(express.json({limit:"12kb",strict:true,type:"application/json"}));
+app.use((req,res,next)=>{res.setHeader("Permissions-Policy","camera=(), microphone=(), geolocation=()");next();});app.use(compression());app.use(express.json({limit:"12kb",strict:true,type:"application/json"}));
 app.use((req,res,next)=>{if(req.method==="POST"&&req.path==="/api/reservations"){try{const origin=req.get("origin"),host=req.get("host");if(!origin||new URL(origin).host!==host)return res.status(403).json({error:"Requête refusée."});}catch(_){return res.status(403).json({error:"Requête refusée."});}}next();});
 app.use(express.static(path.join(__dirname,"public"),{maxAge:"1h",etag:true}));
 const limiter=rateLimit({windowMs:15*60*1000,limit:5,standardHeaders:"draft-7",legacyHeaders:false,message:{error:"Trop de demandes. Réessayez plus tard."}});
