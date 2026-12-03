@@ -1,6 +1,6 @@
 {
   "status": "source_images_received_files_pending_repository_upload",
-  "note": "Huit fichiers sources uniques transmis dans la conversation et inspectés visuellement le 03/12/2026. Les fichiers binaires sont fournis dans ELIM-images-a-integrer.zip ; dépôt GitHub à compléter par téléversement.",
+  "note": "Huit fichiers sources uniques transmis dans la conversation et inspectés visuellement le 03/12/2026. Les fichiers binaires ne sont pas présents dans le dépôt et doivent être téléversés dans assets/originals/.",
   "duplicate": "preview (9).webp est un doublon exact de preview (5).webp ; non intégré.",
   "assets": [
     {
