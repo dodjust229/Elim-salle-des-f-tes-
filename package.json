@@ -6,7 +6,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check public/app.js && node --check public/locales/fr.js && node --check public/locales/en.js && node --check public/locales/de.js && node --check public/locales/es.js"
+    "check": "node --check server.js && node --check public/app.js && node --check scripts/optimize-images.js && node --check public/locales/fr.js && node --check public/locales/en.js && node --check public/locales/de.js && node --check public/locales/es.js",
+    "images:build": "node scripts/optimize-images.js"
   },
   "engines": {
     "node": ">=20"
@@ -16,5 +17,8 @@
     "express": "^4.21.2",
     "express-rate-limit": "^7.5.0",
     "helmet": "^8.0.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.3"
   }
 }
