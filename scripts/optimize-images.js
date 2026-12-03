@@ -5,6 +5,7 @@ const sharp=require("sharp");
 const root=path.resolve(__dirname,"..");
 const originals=path.join(root,"assets","originals");
 const output=path.join(root,"public","images");
+const publicOriginals=path.join(root,"public","assets","originals");
 const sources=[
 {id:"facade-01",file:"preview (1).webp"},
 {id:"blue-room",file:"preview (2).webp"},
@@ -34,11 +35,13 @@ async function dominantColor(buffer,mode){
 }
 async function main(){
  await fs.mkdir(output,{recursive:true});
+ await fs.mkdir(publicOriginals,{recursive:true});
  const manifest={};
  let logoPath,heroPath,logoMeta;
  for(const item of sources){
   const sourcePath=path.join(originals,item.file);
   const meta=await sharp(sourcePath).metadata();
+  await fs.copyFile(sourcePath,path.join(publicOriginals,item.file));
   if(!meta.width||!meta.height)throw new Error("Invalid image: "+item.file);
   if(item.kind==="logo"){logoPath=sourcePath;logoMeta=meta;}
   if(item.id==="facade-02")heroPath=sourcePath;
