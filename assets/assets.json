@@ -1,87 +1,91 @@
 {
-  "status": "pending_original_files",
-  "source_note": "Aucun fichier photo ni logo n'a été trouvé dans le dépôt au moment de l'audit. Les contenus ci-dessous sont les descriptions de référence du cahier des charges, pas des observations visuelles.",
+  "status": "source_images_received",
+  "note": "Les fichiers sources ont été transmis dans la conversation le 03/12/2026 et inspectés visuellement. Les noms ci-dessous sont les noms de destination prévus dans le dépôt ; les fichiers binaires doivent encore être ajoutés au dépôt.",
+  "duplicate": "preview (9).webp est un doublon visuel de preview (5).webp ; ne pas intégrer deux fois.",
   "assets": [
     {
-      "id": "PHOTO1",
-      "filename": null,
-      "expected_content": "Façade complète du bâtiment, structure rouge centrale",
+      "id": "EXT-01",
+      "source": "preview (1).webp",
+      "filename": "assets/originals/exterieur-facade-01.webp",
+      "type": "photo",
+      "visible": "Façade avant avec entrée rouge, vue verticale depuis la rue",
+      "target": "venue.access",
+      "alt_fr": "Façade de la salle ELIM à Cotonou, avec son entrée encadrée de rouge",
+      "status": "reçu"
+    },
+    {
+      "id": "INT-01",
+      "source": "preview (2).webp",
+      "filename": "assets/originals/salle-decoration-bleue.webp",
+      "type": "photo",
+      "visible": "Grande salle aménagée en bleu et blanc, tables rondes et chaises",
+      "target": "decorations",
+      "alt_fr": "Salle ELIM aménagée en bleu et blanc pour une réception",
+      "status": "reçu"
+    },
+    {
+      "id": "INT-02",
+      "source": "preview (3).webp",
+      "filename": "assets/originals/salle-decoration-rose-bleu.webp",
+      "type": "photo",
+      "visible": "Salle décorée en rose et bleu ciel, nappage et drapés",
+      "target": "decorations",
+      "alt_fr": "Salle ELIM décorée en rose et bleu ciel",
+      "status": "reçu"
+    },
+    {
+      "id": "INT-03",
+      "source": "preview (4).webp",
+      "filename": "assets/originals/table-decoration-argentee-doree.webp",
+      "type": "photo",
+      "visible": "Table dressée avec décoration argentée et dorée, chandelier",
+      "target": "gallery",
+      "alt_fr": "Table de réception dressée avec une décoration argentée et dorée",
+      "status": "reçu"
+    },
+    {
+      "id": "INT-04",
+      "source": "preview (5).webp",
+      "filename": "assets/originals/salle-decoration-blanc-dore.webp",
+      "type": "photo",
+      "visible": "Salle claire, tables rondes blanches et chaises avec housses blanches et dorées",
+      "target": "home.decorations",
+      "alt_fr": "Salle ELIM aménagée en blanc et doré pour une réception",
+      "status": "reçu"
+    },
+    {
+      "id": "EXT-02",
+      "source": "preview (6).webp",
+      "filename": "assets/originals/exterieur-facade-02.webp",
+      "type": "photo",
+      "visible": "Vue large de la façade et du bâtiment ELIM",
       "target": "home.hero",
-      "alt_fr": null,
-      "crop": "À définir après inspection",
-      "processing": "Original intact ; dérivés AVIF/WebP 480/800/1280/1920 après réception"
-    },
-    {
-      "id": "PHOTO2",
-      "filename": null,
-      "expected_content": "Façade en angle, entrée rouge et rue",
-      "target": "venue.access",
-      "alt_fr": null,
-      "crop": "À définir après inspection",
-      "processing": "Original intact ; dérivés responsives après réception"
-    },
-    {
-      "id": "PHOTO3",
-      "filename": null,
-      "expected_content": "Extérieur, rue et panneau CANAL+",
-      "target": "venue.access",
-      "alt_fr": null,
-      "crop": "Éviter la mise en avant de la marque tierce",
-      "processing": "Original intact ; dérivés responsives après réception"
-    },
-    {
-      "id": "PHOTO4",
-      "filename": null,
-      "expected_content": "Salle bleu roi et blanc, ballons bleus",
-      "target": "decorations",
-      "alt_fr": null,
-      "crop": "À définir après inspection",
-      "processing": "Original intact ; dérivés responsives après réception"
-    },
-    {
-      "id": "PHOTO5",
-      "filename": null,
-      "expected_content": "Salle blanc et doré, fleurs blanches",
-      "target": "decorations",
-      "alt_fr": null,
-      "crop": "À définir après inspection",
-      "processing": "Original intact ; dérivés responsives après réception"
-    },
-    {
-      "id": "PHOTO6",
-      "filename": null,
-      "expected_content": "Salle rose et bleu ciel",
-      "target": "decorations",
-      "alt_fr": null,
-      "crop": "À définir après inspection",
-      "processing": "Original intact ; dérivés responsives après réception"
-    },
-    {
-      "id": "PHOTO7",
-      "filename": null,
-      "expected_content": "Décoration argentée et dorée, chandelier",
-      "target": "decorations",
-      "alt_fr": null,
-      "crop": "À définir après inspection",
-      "processing": "Original intact ; dérivés responsives après réception"
-    },
-    {
-      "id": "PHOTO8",
-      "filename": null,
-      "expected_content": "Salle dressée, serviettes rouges, buffet au fond",
-      "target": "home.venue.events",
-      "alt_fr": null,
-      "crop": "À définir après inspection",
-      "processing": "Original intact ; dérivés responsives après réception"
+      "alt_fr": "Vue extérieure du bâtiment ELIM Salle des Fêtes à Cotonou",
+      "status": "reçu"
     },
     {
       "id": "LOGO",
-      "filename": null,
-      "expected_content": "Logo original ELIM non fourni",
+      "source": "preview (7).webp",
+      "filename": "assets/originals/logo-elim-original.webp",
+      "type": "logo",
+      "visible": "Logo ELIM rouge et vert avec coordonnées et adresse sur fond gris clair",
       "target": "header.footer.favicon.og",
-      "alt_fr": null,
-      "crop": "Ne pas redessiner ni modifier",
-      "processing": "Créer favicon et image Open Graph à partir du fichier original"
+      "alt_fr": "Logo ELIM Salle des Fêtes Cotonou",
+      "status": "reçu",
+      "handling": "Conserver le logo original intact ; créer les dérivés uniquement à partir de ce fichier."
+    },
+    {
+      "id": "EXT-03",
+      "source": "preview (8).webp",
+      "filename": "assets/originals/exterieur-facade-03.webp",
+      "type": "photo",
+      "visible": "Façade avec entrée rouge, vue verticale rapprochée",
+      "target": "venue.gallery",
+      "alt_fr": "Façade de la salle ELIM vue depuis la rue",
+      "status": "reçu"
     }
+  ],
+  "pending": [
+    "Une huitième photo distincte de salle ou d'extérieur reste à fournir pour atteindre les huit photos prévues au cahier des charges."
   ]
 }
