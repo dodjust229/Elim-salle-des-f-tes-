@@ -4,7 +4,7 @@ Site vitrine multilingue (français, anglais, allemand, espagnol) construit avec
 
 ## Exécution locale
 ```bash
-npm install
+npm ci
 DATABASE_URL="postgresql://..." npm start
 ```
 Contrôle de syntaxe : `npm run check`.
