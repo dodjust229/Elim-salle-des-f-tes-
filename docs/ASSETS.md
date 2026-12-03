@@ -1,25 +1,25 @@
 # Manifeste des ressources visuelles
 
-## Audit visuel du 3 décembre 2026
-Huit fichiers sources uniques ont été reçus dans la conversation : sept photographies et un fichier contenant le logo original avec ses coordonnées. Le dernier aperçu transmis est un doublon exact de la salle blanc et doré ; il n'est pas compté deux fois.
+## Fichiers originaux présents
+Les originaux ci-dessous sont stockés sans modification dans assets/originals/. Les aperçus preview (1) à preview (8) ont été inspectés visuellement. preview (9) est un doublon exact de preview (5) et n'est pas utilisé.
 
-## Inventaire
-| Fichier | Contenu réellement visible | Usage |
-|---|---|---|
-| exterieur-facade-01.webp | Façade avant avec entrée rouge, vue verticale depuis la rue | Lieu / accès |
-| salle-decoration-bleue.webp | Salle aménagée en bleu et blanc | Décorations |
-| salle-decoration-rose-bleu.webp | Salle décorée en rose et bleu ciel | Décorations |
-| table-decoration-argentee-doree.webp | Table dressée avec décoration argentée et dorée, chandelier | Galerie |
-| salle-decoration-blanc-dore.webp | Salle claire, tables rondes blanches et chaises blanches et dorées | Accueil / décorations |
-| exterieur-facade-02.webp | Vue large du bâtiment ELIM | Accueil |
-| logo-elim-original.webp | Logo rouge et vert, coordonnées et adresse intégrées à l'image | Identité visuelle |
-| exterieur-facade-03.webp | Façade et entrée rouge, vue verticale rapprochée | Lieu / galerie |
+| Fichier original | ID | Contenu visible | Usage |
+|---|---|---|---|
+| preview (1).webp | EXT-01 | Façade avant, entrée rouge, vue verticale depuis la rue | Le lieu / accès |
+| preview (2).webp | INT-01 | Salle aménagée en bleu et blanc, tables rondes et chaises | Décorations |
+| preview (3).webp | INT-02 | Salle décorée en rose et bleu ciel | Décorations |
+| preview (4).webp | INT-03 | Table dressée, décoration argentée et dorée, chandelier | Galerie |
+| preview (5).webp | INT-04 | Salle claire, blanc et doré, tables rondes et chaises | Accueil / décorations |
+| preview (6).webp | EXT-02 | Vue large de la façade et du bâtiment ELIM | Hero de l'accueil |
+| preview (7).webp | LOGO | Logo ELIM rouge et vert, coordonnées et adresse sur fond gris clair | En-tête, favicon, Open Graph |
+| preview (8).webp | EXT-03 | Façade et entrée rouge, vue verticale rapprochée | Le lieu / galerie |
 
-## Fichiers binaires
-Les aperçus ont été inventoriés, mais aucun fichier binaire original ni archive n'est présent dans le dépôt. Téléverser les fichiers sources dans assets/originals/.
+## Ressource manquante
+Le cahier des charges prévoit huit photographies distinctes. Sept photos distinctes sont actuellement disponibles ; une huitième photo différente de salle ou du lieu reste à fournir. preview (9) n'est pas une nouvelle photo.
 
-## Traitement requis
-Conserver les originaux intacts. Générer ensuite des dérivés AVIF/WebP en 480, 800, 1280 et 1920 px, renseigner dimensions et srcset, précharger la photo hero et charger les autres images en différé. Aucun remplacement générique ou visuel généré.
-
-## Écart restant
-Le cahier des charges initial prévoyait huit photographies et un logo. Sept photographies distinctes sont disponibles ; une huitième photo distincte de salle ou d'extérieur reste à fournir.
+## Optimisation
+- Les originaux restent intacts.
+- scripts/optimize-images.js génère AVIF et WebP aux largeurs 480, 800, 1280 et 1920 px, sans agrandir au-delà de la largeur source.
+- Les dimensions, srcset et tailles sont générés dans public/image-manifest.js.
+- Le logo fournit la palette CSS, le favicon et le visuel Open Graph. Les couleurs extraites sont utilisées comme couleurs d'accent de l'interface.
+- Le hero utilise la vue large de façade ; les vues avec marque tierce restent secondaires et ne sont pas utilisées en position dominante.
