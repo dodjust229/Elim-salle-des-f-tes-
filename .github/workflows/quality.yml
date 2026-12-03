@@ -19,6 +19,8 @@ jobs:
       - name: Install from lockfile
         run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run check
+      - name: Audit production dependencies
+        run: npm audit --omit=dev
       - name: Commit generated lockfile
         if: github.event_name == 'push'
         run: |
