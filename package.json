@@ -5,9 +5,12 @@
   "description": "Official website prototype for ELIM Salles des Fêtes",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "compression": "^1.7.4",
     "express": "^4.21.2",
