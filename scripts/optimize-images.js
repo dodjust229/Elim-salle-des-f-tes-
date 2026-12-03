@@ -17,7 +17,7 @@ const sources=[
 ];
 const widths=[480,800,1280,1920];
 const enc=v=>encodeURIComponent(v);
-const bucket=v=>Math.max(0,Math.min(255,Math.round(v/8)*8));
+
 async function dominantColor(buffer,mode){
  const {data,info}=await sharp(buffer).removeAlpha().raw().toBuffer({resolveWithObject:true});
  const counts=new Map();
@@ -25,7 +25,7 @@ async function dominantColor(buffer,mode){
   const r=data[i],g=data[i+1],b=data[i+2];
   const match=mode==="red"?(r>110&&r>g*1.35&&r>b*1.25):(g>70&&g>r*1.25&&g>b*1.05);
   if(!match)continue;
-  const key=[bucket(r),bucket(g),bucket(b)].join(",");
+  const key=[r,g,b].join(",");
   counts.set(key,(counts.get(key)||0)+1);
  }
  const best=[...counts.entries()].sort((a,b)=>b[1]-a[1])[0];
