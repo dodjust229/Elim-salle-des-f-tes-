@@ -681,3 +681,33 @@ main { flex: 1 0 auto; }
   body { background: #fff; color: #000; }
   a { text-decoration: underline; }
 }
+
+
+/* En-tête et panneau de réglages */
+:root { --header-h: 76px; --shadow-md: 0 10px 30px rgba(28,26,23,.09), 0 2px 8px rgba(28,26,23,.05); }
+.header-inner { min-height: var(--header-h); }
+.site-header { transition: background .32s var(--ease), border-color .32s var(--ease), box-shadow .32s var(--ease); }
+.header-actions { display:flex; align-items:center; gap:.6rem; margin-left:auto; }
+.settings-btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:42px; padding:.55rem .85rem; border:1px solid var(--line-strong); border-radius:999px; color:var(--ink); background:var(--bg-elev); font-size:.86rem; font-weight:600; transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease); }
+.settings-btn:hover { background:var(--gold-tint); border-color:var(--accent); }
+.settings-panel { position:fixed; z-index:150; top:calc(var(--header-h) + 12px); right:var(--gutter); width:min(520px,calc(100vw - 2 * var(--gutter))); padding:1.5rem; border:1px solid var(--line); border-radius:var(--radius-lg); background:var(--bg-elev); color:var(--ink); box-shadow:var(--shadow-lg); opacity:0; visibility:hidden; transform:translateY(-8px); transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),visibility var(--dur); }
+.settings-panel.is-open { opacity:1; visibility:visible; transform:translateY(0); }
+.settings-panel h2 { font-size:1.45rem; margin:0 2.5rem 1.2rem 0; }
+.settings-panel .controls { display:flex; flex-wrap:wrap; align-items:flex-start; gap:1rem; }
+.settings-close { position:absolute; top:.8rem; right:.8rem; display:grid; place-items:center; width:40px; height:40px; border:1px solid var(--line); border-radius:50%; color:var(--ink); }
+.settings-close:hover { background:var(--gold-tint); }
+.settings-panel .control-group { min-width:0; }
+.settings-panel .control-label { font-size:.65rem; }
+.settings-panel .lang-switch { flex-wrap:wrap; }
+@media(max-width:1100px) {
+  .header-actions { order:2; }
+  .header-inner { flex-wrap:wrap; }
+  .primary-nav { top:var(--header-h); max-height:calc(100dvh - var(--header-h)); }
+  .nav-actions .controls { align-items:flex-start; }
+}
+@media(max-width:560px) {
+  .settings-btn { width:42px; padding:0; }
+  .settings-btn-text { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .settings-panel { top:calc(var(--header-h) + 8px); padding:1.1rem; }
+}
+@media(prefers-reduced-motion:reduce) { .settings-panel,.settings-btn { transition:none; } }
