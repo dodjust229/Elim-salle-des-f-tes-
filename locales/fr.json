@@ -37,7 +37,10 @@
     "backHome": "Retour à l'accueil",
     "sendRequest": "Continuer sur WhatsApp",
     "sending": "Ouverture de WhatsApp…",
-    "learnMore": "En savoir plus"
+    "learnMore": "En savoir plus",
+    "whatsapp": "WhatsApp",
+    "bookShort": "Réserver",
+    "itinerary": "Itinéraire"
   },
   "theme": {
     "label": "Apparence",
@@ -398,5 +401,13 @@
     "title": "Préférences",
     "open": "Réglages",
     "close": "Fermer les réglages"
+  },
+  "quickbar": {
+    "label": "Contact rapide"
+  },
+  "carousel": {
+    "label": "Styles de décoration",
+    "prev": "Précédent",
+    "next": "Suivant"
   }
 }

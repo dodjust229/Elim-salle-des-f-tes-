@@ -37,7 +37,10 @@
     "backHome": "Zurück zur Startseite",
     "sendRequest": "Weiter zu WhatsApp",
     "sending": "WhatsApp wird geöffnet…",
-    "learnMore": "Mehr erfahren"
+    "learnMore": "Mehr erfahren",
+    "whatsapp": "WhatsApp",
+    "bookShort": "Anfragen",
+    "itinerary": "Route"
   },
   "theme": {
     "label": "Darstellung",
@@ -398,5 +401,13 @@
     "title": "Einstellungen",
     "open": "Einstellungen öffnen",
     "close": "Einstellungen schließen"
+  },
+  "quickbar": {
+    "label": "Schnellkontakt"
+  },
+  "carousel": {
+    "label": "Dekorationsstile",
+    "prev": "Zurück",
+    "next": "Weiter"
   }
 }

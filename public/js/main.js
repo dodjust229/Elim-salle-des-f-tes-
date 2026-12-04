@@ -77,6 +77,7 @@
   function closeNav() {
     if (!nav || !navToggle) return;
     nav.classList.remove('is-open');
+    root.classList.remove('nav-open');
     navToggle.setAttribute('aria-expanded', 'false');
     if (navLabel) navLabel.textContent = navLabel.getAttribute('data-open-label') || navLabel.textContent;
   }
@@ -89,6 +90,7 @@
       var open = navToggle.getAttribute('aria-expanded') === 'true';
       navToggle.setAttribute('aria-expanded', String(!open));
       nav.classList.toggle('is-open', !open);
+      root.classList.toggle('nav-open', !open);
       if (navLabel) {
         var openLabel = navLabel.getAttribute('data-open-label');
         var closeLabel = navLabel.getAttribute('data-close-label') || openLabel;
@@ -116,6 +118,81 @@
       closeNav();
     });
   }
+
+  if (window.matchMedia) {
+    var mqDesktop = window.matchMedia('(min-width: 1241px)');
+    var onDesktop = function (e) { if (e.matches) closeNav(); };
+    if (mqDesktop.addEventListener) mqDesktop.addEventListener('change', onDesktop);
+  }
+
+  /* ---------- En-tête : fond plein après défilement (accueil) ---------- */
+  var header = document.querySelector('[data-header]');
+  if (header) {
+    var ticking = false;
+    var updateHeader = function () {
+      header.classList.toggle('is-scrolled', window.scrollY > 24);
+      ticking = false;
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(updateHeader); }
+    }, { passive: true });
+    updateHeader();
+  }
+
+  /* ---------- Carrousel Décorations (mobile) ---------- */
+  document.querySelectorAll('[data-carousel]').forEach(function (car) {
+    var track = car.querySelector('[data-carousel-track]');
+    var items = Array.prototype.slice.call(car.querySelectorAll('[data-carousel-item]'));
+    var controls = car.querySelector('[data-carousel-controls]');
+    var btnP = car.querySelector('[data-carousel-prev]');
+    var btnN = car.querySelector('[data-carousel-next]');
+    var dotsBox = car.querySelector('[data-carousel-dots]');
+    if (!track || items.length < 2 || !controls) return;
+    var dots = items.map(function () {
+      var d = document.createElement('span');
+      d.className = 'carousel-dot';
+      dotsBox.appendChild(d);
+      return d;
+    });
+    function scrolls() { return track.scrollWidth > track.clientWidth + 4; }
+    function index() {
+      var center = track.scrollLeft + track.clientWidth / 2;
+      var best = 0, dist = Infinity;
+      items.forEach(function (it, i) {
+        var c = it.offsetLeft - track.offsetLeft + it.offsetWidth / 2;
+        var d = Math.abs(c - center);
+        if (d < dist) { dist = d; best = i; }
+      });
+      return best;
+    }
+    function update() {
+      controls.hidden = !scrolls();
+      var i = index();
+      dots.forEach(function (d, k) { d.classList.toggle('is-active', k === i); });
+      if (btnP) btnP.disabled = track.scrollLeft <= 2;
+      if (btnN) btnN.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    }
+    function go(i) {
+      i = Math.max(0, Math.min(items.length - 1, i));
+      var it = items[i];
+      var left = it.offsetLeft - track.offsetLeft - (track.clientWidth - it.offsetWidth) / 2;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    if (btnP) btnP.addEventListener('click', function () { go(index() - 1); });
+    if (btnN) btnN.addEventListener('click', function () { go(index() + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(index() + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(index() - 1); }
+    });
+    var raf = 0;
+    track.addEventListener('scroll', function () {
+      if (raf) return;
+      raf = window.requestAnimationFrame(function () { raf = 0; update(); });
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
 
   /* ---------- Lightbox galerie ---------- */
   var lightbox = document.querySelector('[data-lightbox]');

@@ -20,11 +20,11 @@
   <meta property="og:title" content="<%= meta.title %>">
   <meta property="og:description" content="<%= meta.description %>">
   <meta property="og:url" content="<%= meta.canonical %>">
-  <meta property="og:locale" content="<%= t.dict.lang.htmlLang %>">
+  <meta property="og:locale" content="<%= ({fr:'fr_FR',en:'en_US',de:'de_DE',es:'es_ES'})[t.dict.lang.htmlLang.slice(0,2)] || t.dict.lang.htmlLang %>">
   <% if (meta.ogImage) { %>
   <meta property="og:image" content="<%= meta.ogImage %>">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:width" content="1333">
+  <meta property="og:image:height" content="896">
   <meta property="og:image:alt" content="<%= t('gallery.items.facadeCour') %>">
   <% } %>
   <meta name="twitter:card" content="summary_large_image">
@@ -41,6 +41,9 @@
   <link rel="preload" as="image" href="<%= preloadImage %>" fetchpriority="high">
   <% } %>
 
+  <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts.css">
   <link rel="stylesheet" href="/assets/styles.css">
 
   <!-- Initialisation du thème avant peinture (évite le flash) -->
@@ -52,3 +55,8 @@
 </head>
 <body>
   <a class="skip-link" href="#main"><%= t('nav.skipToContent') %></a>
+  <% if (hasImage('salle-blanc-or')) { %>
+  <div class="page-watermark" aria-hidden="true">
+    <img src="<%= imgSrc('salle-blanc-or') %>" alt="" width="1008" height="1198" decoding="async" fetchpriority="low">
+  </div>
+  <% } %>

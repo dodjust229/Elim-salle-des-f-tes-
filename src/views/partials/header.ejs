@@ -1,4 +1,4 @@
-<header class="site-header" data-header>
+<header class="site-header<%= page === 'home' ? ' site-header--overlay' : '' %>" data-header>
   <div class="container header-inner">
     <a class="brand" href="/<%= lang %>/" aria-label="ELIM — <%= t('brand.sub') %>">
       <% if (hasImage('logo')) { %>

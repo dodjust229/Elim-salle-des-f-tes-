@@ -12,11 +12,12 @@
 
   <section class="section">
     <div class="container">
-      <div class="deco-grid">
+      <div class="deco-carousel" data-carousel role="group" aria-roledescription="carousel" aria-label="<%= t('carousel.label') %>">
+      <div class="deco-grid deco-rail" data-carousel-track tabindex="0">
         <% var decoImages = ['salle-bleu-blanc', 'salle-blanc-or', 'salle-rose-bleu-ciel', 'table-honneur-argent-or']; %>
         <% var decoAltKeys = ['gallery.items.salleBleuBlanc', 'gallery.items.salleBlancOr', 'gallery.items.salleRoseBleuCiel', 'gallery.items.tableHonneur']; %>
         <% t('decorations.styles').forEach(function(style, i){ %>
-        <article class="deco-card">
+        <article class="deco-card" data-carousel-item>
           <div class="deco-media">
             <%- img(decoImages[i], {
               alt: t(decoAltKeys[i]),
@@ -31,6 +32,12 @@
           </div>
         </article>
         <% }); %>
+      </div>
+      <div class="carousel-controls" data-carousel-controls hidden>
+        <button type="button" class="carousel-btn" data-carousel-prev aria-label="<%= t('carousel.prev') %>"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="carousel-dots" data-carousel-dots aria-hidden="true"></span>
+        <button type="button" class="carousel-btn" data-carousel-next aria-label="<%= t('carousel.next') %>"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
       </div>
       <p class="note"><%= t('decorations.note') %></p>
       <div class="actions-row">
