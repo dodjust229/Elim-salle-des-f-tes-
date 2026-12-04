@@ -393,5 +393,10 @@
   "brand": {
     "sub": "Salón de Fiestas · Cotonú",
     "logoAlt": "Logotipo de ELIM Salón de Fiestas"
+  },
+  "settings": {
+    "title": "Preferencias",
+    "open": "Ajustes",
+    "close": "Cerrar ajustes"
   }
 }
