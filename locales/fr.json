@@ -393,5 +393,10 @@
   "brand": {
     "sub": "Salle des Fêtes · Cotonou",
     "logoAlt": "Logo ELIM Salle des Fêtes"
+  },
+  "settings": {
+    "title": "Préférences",
+    "open": "Réglages",
+    "close": "Fermer les réglages"
   }
 }
