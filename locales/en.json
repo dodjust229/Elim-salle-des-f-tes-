@@ -393,5 +393,10 @@
   "brand": {
     "sub": "Function Hall · Cotonou",
     "logoAlt": "ELIM Function Hall logo"
+  },
+  "settings": {
+    "title": "Preferences",
+    "open": "Settings",
+    "close": "Close settings"
   }
 }
