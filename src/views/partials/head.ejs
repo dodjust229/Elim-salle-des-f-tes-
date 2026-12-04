@@ -21,15 +21,26 @@
   <meta property="og:description" content="<%= meta.description %>">
   <meta property="og:url" content="<%= meta.canonical %>">
   <meta property="og:locale" content="<%= t.dict.lang.htmlLang %>">
-  <% if (meta.ogImage) { %><meta property="og:image" content="<%= meta.ogImage %>"><% } %>
+  <% if (meta.ogImage) { %>
+  <meta property="og:image" content="<%= meta.ogImage %>">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="<%= t('gallery.items.facadeCour') %>">
+  <% } %>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="<%= meta.title %>">
   <meta name="twitter:description" content="<%= meta.description %>">
+  <% if (meta.ogImage) { %><meta name="twitter:image" content="<%= meta.ogImage %>"><% } %>
 
   <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#14110d" media="(prefers-color-scheme: dark)">
+  <meta name="format-detection" content="telephone=no">
 
-  <link rel="icon" type="image/webp" href="/venue-images/preview%20(7).webp">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <% if (typeof preloadImage !== 'undefined' && preloadImage) { %>
+  <link rel="preload" as="image" href="<%= preloadImage %>" fetchpriority="high">
+  <% } %>
+
   <link rel="stylesheet" href="/assets/styles.css">
 
   <!-- Initialisation du thème avant peinture (évite le flash) -->
