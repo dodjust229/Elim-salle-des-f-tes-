@@ -1,0 +1,20 @@
+REFONTE DESIGN — ELIM Salle des Fêtes (4 décembre 2026)
+
+Ce zip contient UNIQUEMENT les fichiers modifiés ou ajoutés, avec l'arborescence du dépôt.
+Copie-les dans le dépôt en remplaçant les existants, puis commit + push sur main (Render redéploie).
+Aucun fichier back-end (src/*.js, routes, validation, server) n'est modifié.
+
+MODIFIÉS
+ public/css/styles.css            couche premium, hero photo, menu plein écran, carrousel, mosaïque, barre mobile
+ public/js/main.js                menu (blocage du défilement), en-tête au défilement, carrousel
+ src/views/partials/head.ejs      polices, filigrane, og:locale corrigé, dimensions og:image exactes
+ src/views/partials/header.ejs    en-tête transparent sur l'accueil
+ src/views/partials/footer.ejs    doublon Contact retiré, lien Itinéraire, WhatsApp, barre Appeler/WhatsApp/Réserver
+ src/views/pages/home.ejs         hero plein cadre avec photo
+ src/views/pages/decorations.ejs  carrousel
+ locales/fr|en|de|es.json         clés ajoutées (actions.whatsapp, bookShort, itinerary, quickbar, carousel) — rien retiré
+AJOUTÉS
+ public/css/fonts.css, public/fonts/*.woff2 (Fraunces, Manrope), public/js/pro.js (apparitions discrètes)
+
+À TESTER SUR TÉLÉPHONE : fluidité du défilement avec le filigrane ; menu en mode clair sur l'accueil ; allemand.
+WhatsApp : le bouton utilise +229 67 67 46 81 (le même que le formulaire). À confirmer actif sur WhatsApp.
