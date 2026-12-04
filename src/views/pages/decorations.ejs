@@ -1,0 +1,44 @@
+<%- include('../partials/head', { t: t, meta: meta, lang: lang }) %>
+<%- include('../partials/header', { t: t, lang: lang, page: page }) %>
+
+<main id="main">
+  <div class="page-head">
+    <div class="container">
+      <span class="eyebrow"><%= t('nav.decorations') %></span>
+      <h1><%= t('decorations.title') %></h1>
+      <p class="lead"><%= t('decorations.lead') %></p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="deco-grid">
+        <% var decoImages = ['salle-bleu-blanc', 'salle-blanc-or', 'salle-rose-bleu-ciel', 'table-honneur-argent-or']; %>
+        <% var decoAltKeys = ['gallery.items.salleBleuBlanc', 'gallery.items.salleBlancOr', 'gallery.items.salleRoseBleuCiel', 'gallery.items.tableHonneur']; %>
+        <% t('decorations.styles').forEach(function(style, i){ %>
+        <article class="deco-card">
+          <div class="deco-media">
+            <%- img(decoImages[i], {
+              alt: t(decoAltKeys[i]),
+              sizes: '(max-width: 860px) 92vw, 46vw',
+              className: 'deco-picture',
+              imgClass: 'deco-img'
+            }) %>
+          </div>
+          <div class="deco-body">
+            <h3><%= style.name %></h3>
+            <p><%= style.text %></p>
+          </div>
+        </article>
+        <% }); %>
+      </div>
+      <p class="note"><%= t('decorations.note') %></p>
+      <div class="actions-row">
+        <a class="btn btn-primary" href="/<%= lang %>/booking"><%= t('actions.book') %></a>
+        <a class="btn btn-outline" href="/<%= lang %>/gallery"><%= t('actions.viewGallery') %></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer', { t: t, lang: lang, page: page }) %>

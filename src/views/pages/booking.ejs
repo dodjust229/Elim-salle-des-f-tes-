@@ -1,0 +1,139 @@
+<%- include('../partials/head', { t: t, meta: meta, lang: lang }) %>
+<%- include('../partials/header', { t: t, lang: lang, page: page }) %>
+
+<main id="main">
+  <div class="page-head">
+    <div class="container">
+      <span class="eyebrow"><%= t('nav.booking') %></span>
+      <h1><%= t('booking.title') %></h1>
+      <p class="lead"><%= t('booking.lead') %></p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <% if (success) { %>
+        <div class="success-panel">
+          <div class="success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" focusable="false"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h1><%= t('booking.success.title') %></h1>
+          <p><%= t('booking.success.text') %></p>
+          <p style="font-weight:600;color:var(--ink)"><%= t('booking.success.callTitle') %></p>
+          <div class="success-phones">
+            <a href="tel:+22967674681"><%= t('contact.phones.value1') %></a>
+            <a href="tel:+22966035953"><%= t('contact.phones.value2') %></a>
+          </div>
+          <a class="btn btn-outline" href="/<%= lang %>/booking"><%= t('booking.success.newRequest') %></a>
+        </div>
+      <% } else { %>
+        <div class="form-wrap">
+          <% if (formError) { %>
+            <div class="form-alert" role="alert">
+              <strong><%= formError %></strong>
+              <% var errKeys = Object.keys(errors || {}); %>
+              <% if (errKeys.length) { %>
+                <ul>
+                  <% errKeys.forEach(function(k){ %><li><%= t('booking.errors.' + errors[k]) %></li><% }); %>
+                </ul>
+              <% } %>
+            </div>
+          <% } %>
+
+          <form method="post" action="/<%= lang %>/booking" data-booking-form>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="form_rendered_at" value="<%= formRenderedAt %>">
+            <input type="hidden" name="language" value="<%= lang %>">
+            <div class="honeypot" aria-hidden="true">
+              <label for="website">Website</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-grid">
+              <div class="field field--full <%= errors.name ? 'has-error' : '' %>">
+                <label for="name"><%= t('booking.form.name') %> <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(<%= t('booking.form.required') %>)</span></label>
+                <input type="text" id="name" name="name" required minlength="2" maxlength="100"
+                       autocomplete="name" placeholder="<%= t('booking.form.namePlaceholder') %>"
+                       value="<%= values.name || '' %>"
+                       <%= errors.name ? 'aria-invalid="true" aria-describedby="name-error"' : '' %>>
+                <% if (errors.name) { %><span class="error-msg" id="name-error"><%= t('booking.errors.name') %></span><% } %>
+              </div>
+
+              <div class="field <%= errors.phone ? 'has-error' : '' %>">
+                <label for="phone"><%= t('booking.form.phone') %> <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(<%= t('booking.form.required') %>)</span></label>
+                <input type="tel" id="phone" name="phone" required inputmode="tel"
+                       autocomplete="tel" placeholder="<%= t('booking.form.phonePlaceholder') %>"
+                       value="<%= values.phone || '' %>"
+                       <%= errors.phone ? 'aria-invalid="true" aria-describedby="phone-error"' : 'aria-describedby="phone-hint"' %>>
+                <% if (errors.phone) { %><span class="error-msg" id="phone-error"><%= t('booking.errors.phone') %></span><% } else { %><span class="hint" id="phone-hint"><%= t('booking.form.phoneHint') %></span><% } %>
+              </div>
+
+              <div class="field <%= errors.email ? 'has-error' : '' %>">
+                <label for="email"><%= t('booking.form.email') %> <span class="opt">(<%= t('booking.form.optional') %>)</span></label>
+                <input type="email" id="email" name="email" maxlength="254"
+                       autocomplete="email" placeholder="<%= t('booking.form.emailPlaceholder') %>"
+                       value="<%= values.email || '' %>"
+                       <%= errors.email ? 'aria-invalid="true" aria-describedby="email-error"' : '' %>>
+                <% if (errors.email) { %><span class="error-msg" id="email-error"><%= t('booking.errors.email') %></span><% } %>
+              </div>
+
+              <div class="field <%= errors.eventType ? 'has-error' : '' %>">
+                <label for="event_type"><%= t('booking.form.eventType') %> <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(<%= t('booking.form.required') %>)</span></label>
+                <select id="event_type" name="event_type" required
+                        <%= errors.eventType ? 'aria-invalid="true" aria-describedby="event-type-error"' : '' %>>
+                  <option value=""><%= t('booking.form.eventTypePlaceholder') %></option>
+                  <% eventTypes.forEach(function(et){ %>
+                    <option value="<%= et %>" <%= values.event_type === et ? 'selected' : '' %>><%= t('booking.eventTypes.' + et) %></option>
+                  <% }); %>
+                </select>
+                <% if (errors.eventType) { %><span class="error-msg" id="event-type-error"><%= t('booking.errors.eventType') %></span><% } %>
+              </div>
+
+              <div class="field <%= errors.eventDate ? 'has-error' : '' %>">
+                <label for="event_date"><%= t('booking.form.eventDate') %> <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(<%= t('booking.form.required') %>)</span></label>
+                <input type="date" id="event_date" name="event_date" required min="<%= today %>"
+                       value="<%= values.event_date || '' %>"
+                       <%= errors.eventDate ? 'aria-invalid="true" aria-describedby="event-date-error"' : '' %>>
+                <% if (errors.eventDate) { %><span class="error-msg" id="event-date-error"><%= t('booking.errors.eventDate') %></span><% } %>
+              </div>
+
+              <div class="field <%= errors.guestCount ? 'has-error' : '' %>">
+                <label for="guest_count"><%= t('booking.form.guestCount') %> <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(<%= t('booking.form.required') %>)</span></label>
+                <input type="number" id="guest_count" name="guest_count" required min="1" step="1" inputmode="numeric"
+                       placeholder="<%= t('booking.form.guestCountPlaceholder') %>"
+                       value="<%= values.guest_count || '' %>"
+                       <%= errors.guestCount ? 'aria-invalid="true" aria-describedby="guest-count-error"' : '' %>>
+                <% if (errors.guestCount) { %><span class="error-msg" id="guest-count-error"><%= t('booking.errors.guestCount') %></span><% } %>
+              </div>
+
+              <div class="field field--full <%= errors.message ? 'has-error' : '' %>">
+                <label for="message"><%= t('booking.form.message') %> <span class="opt">(<%= t('booking.form.optional') %>)</span></label>
+                <textarea id="message" name="message" maxlength="1000" rows="5"
+                          placeholder="<%= t('booking.form.messagePlaceholder') %>"
+                          <%= errors.message ? 'aria-invalid="true" aria-describedby="message-error"' : 'aria-describedby="message-hint"' %>><%= values.message || '' %></textarea>
+                <% if (errors.message) { %><span class="error-msg" id="message-error"><%= t('booking.errors.message') %></span><% } else { %><span class="hint" id="message-hint"><%= t('booking.form.messageHint') %></span><% } %>
+              </div>
+
+              <div class="field field--full <%= errors.consent ? 'has-error' : '' %>">
+                <div class="checkbox-field">
+                  <input type="checkbox" id="consent" name="consent" required
+                         <%= values.consent ? 'checked' : '' %>
+                         <%= errors.consent ? 'aria-invalid="true" aria-describedby="consent-error"' : '' %>>
+                  <label for="consent"><%= t('booking.form.consent') %> <a href="/<%= lang %>/privacy"><%= t('booking.form.consentLink') %></a>.</label>
+                </div>
+                <% if (errors.consent) { %><span class="error-msg" id="consent-error"><%= t('booking.errors.consent') %></span><% } %>
+              </div>
+            </div>
+
+            <div style="margin-top:1.75rem;display:flex;flex-direction:column;gap:1rem">
+              <button type="submit" class="btn btn-primary btn-lg" data-sending-label="<%= t('actions.sending') %>"><%= t('actions.sendRequest') %></button>
+              <p class="hint" style="font-size:0.82rem;color:var(--muted)"><%= t('booking.privacyNote') %></p>
+            </div>
+          </form>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer', { t: t, lang: lang, page: page }) %>

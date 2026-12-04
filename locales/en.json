@@ -1,0 +1,397 @@
+{
+  "lang": {
+    "code": "en",
+    "name": "English",
+    "htmlLang": "en",
+    "dir": "ltr"
+  },
+  "meta": {
+    "siteName": "ELIM Salle des Fêtes",
+    "city": "Cotonou",
+    "defaultTitle": "ELIM Salle des Fêtes — Cotonou",
+    "defaultDescription": "Event venue in Cotonou for weddings, birthdays, christenings, gala dinners, conferences and corporate events. Discover the venue, the decorations and request a booking."
+  },
+  "nav": {
+    "home": "Home",
+    "venue": "The venue",
+    "events": "Events",
+    "decorations": "Decorations",
+    "gallery": "Gallery",
+    "booking": "Booking",
+    "contact": "Contact",
+    "legal": "Legal notice",
+    "privacy": "Privacy",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation",
+    "skipToContent": "Skip to main content"
+  },
+  "actions": {
+    "book": "Request a booking",
+    "call": "Call",
+    "viewGallery": "View the gallery",
+    "discoverVenue": "Discover the venue",
+    "seeEvents": "See the events",
+    "seeDecorations": "See the decorations",
+    "contactUs": "Contact us",
+    "backHome": "Back to home",
+    "sendRequest": "Continue on WhatsApp",
+    "sending": "Opening WhatsApp…",
+    "learnMore": "Learn more"
+  },
+  "theme": {
+    "label": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "comfort": "Visual comfort",
+    "comfortStandard": "Standard",
+    "comfortSoft": "Soft",
+    "comfortHigh": "High contrast",
+    "toggle": "Change theme"
+  },
+  "language": {
+    "label": "Language",
+    "switch": "Change language"
+  },
+  "home": {
+    "metaTitle": "ELIM Salle des Fêtes — Event venue in Cotonou",
+    "metaDescription": "ELIM Salle des Fêtes in Cotonou: a venue for your weddings, birthdays, christenings, gala dinners, conferences and corporate events. Discover the spaces and request a booking.",
+    "hero": {
+      "eyebrow": "Cotonou · SOBETEX Street",
+      "title": "A venue for your finest events",
+      "subtitle": "Weddings, birthdays, christenings, gala dinners, conferences and corporate events: ELIM Salle des Fêtes welcomes you in Cotonou, a few steps from the beach.",
+      "primary": "Request a booking",
+      "secondary": "View the gallery",
+      "fact1": "Rue SOBETEX, a short walk from the beach",
+      "fact2": "Weddings, receptions and corporate events",
+      "badge": "Cotonou · Benin"
+    },
+    "intro": {
+      "title": "A place designed to host",
+      "text": "Located on SOBETEX Street, the second-to-last street before the beach, ELIM Salle des Fêtes hosts your private, family and corporate events in a carefully prepared setting. We support you in organising your reception, from the first contact to the big day."
+    },
+    "highlights": {
+      "title": "What sets ELIM apart",
+      "items": [
+        {
+          "title": "A location in Cotonou",
+          "text": "On SOBETEX Street, right by the beach, with easy access for your guests."
+        },
+        {
+          "title": "A range of events",
+          "text": "Family ceremonies, private receptions and professional gatherings in one place."
+        },
+        {
+          "title": "Careful decorations",
+          "text": "Several decoration styles to give your reception the atmosphere you want."
+        },
+        {
+          "title": "Direct contact",
+          "text": "A team reachable by phone and email to answer your questions."
+        }
+      ]
+    },
+    "eventsTeaser": {
+      "title": "An event for every occasion",
+      "text": "Weddings and ceremonies, birthdays, christenings and family celebrations, gala dinners, conferences and corporate events: discover the types of events we host."
+    },
+    "galleryTeaser": {
+      "title": "Discover the venue in pictures",
+      "text": "Browse the gallery to discover the spaces and decorations of the venue."
+    },
+    "cta": {
+      "title": "Ready to plan your event?",
+      "text": "Send us your booking request: we will get back to you to discuss it. A request is not a confirmed booking."
+    },
+    "venueTeaser": {
+      "title": "A building designed for hosting",
+      "text": "A contemporary façade, fitted reception spaces and an easy-to-reach location in Cotonou. Discover the hall and its surroundings in pictures."
+    }
+  },
+  "venue": {
+    "metaTitle": "The venue — ELIM Salle des Fêtes Cotonou",
+    "metaDescription": "Discover ELIM Salle des Fêtes in Cotonou: a venue for your private, family and corporate receptions, on SOBETEX Street, near the beach.",
+    "title": "The venue",
+    "lead": "ELIM Salle des Fêtes is a reception venue in Cotonou dedicated to private, family and corporate events.",
+    "sections": [
+      {
+        "title": "A setting in Cotonou",
+        "text": "The venue is located on SOBETEX Street, the second-to-last street before the beach. This location makes access easy for your guests and offers a pleasant setting near the coast."
+      },
+      {
+        "title": "For your receptions",
+        "text": "The venue hosts ceremonies and receptions of various kinds: weddings, birthdays, christenings, family celebrations, gala dinners, conferences and corporate events."
+      },
+      {
+        "title": "Personal support",
+        "text": "Every event is different. We talk with you about your project so we can guide you as well as possible. Contact us by phone or email with any questions."
+      }
+    ],
+    "note": "Information about capacity, facilities and services is provided directly on request, so that we can give you accurate and up-to-date answers.",
+    "figureCaption": "Façade of ELIM Function Hall, Rue SOBETEX in Cotonou.",
+    "galleryTitle": "The hall and its surroundings",
+    "galleryText": "A few views of the venue, from the sign to the entrance."
+  },
+  "events": {
+    "metaTitle": "Events hosted — ELIM Salle des Fêtes",
+    "metaDescription": "Weddings, birthdays, christenings, gala dinners, conferences and corporate events: the types of events hosted by ELIM Salle des Fêtes in Cotonou.",
+    "title": "Events",
+    "lead": "ELIM Salle des Fêtes hosts private, family and corporate events. Here are the main occasions for which our venue is booked.",
+    "items": [
+      {
+        "title": "Weddings and ceremonies",
+        "text": "A place to celebrate your union and welcome your loved ones in a carefully prepared setting."
+      },
+      {
+        "title": "Birthdays",
+        "text": "Receptions to mark a birthday with family and friends."
+      },
+      {
+        "title": "Christenings and family celebrations",
+        "text": "Moments of sharing for christenings and major family occasions."
+      },
+      {
+        "title": "Gala dinners",
+        "text": "Dressed-up evenings for your dinners and prestigious receptions."
+      },
+      {
+        "title": "Conferences",
+        "text": "A space for your conferences, presentations and meetings."
+      },
+      {
+        "title": "Corporate events",
+        "text": "Seminars, meetings and company events in a dedicated setting."
+      }
+    ],
+    "cta": "Your event is not on this list? Contact us to discuss it.",
+    "galleryTitle": "Halls set up for your receptions",
+    "galleryText": "Round tables, tablecloths and decorations: a glimpse of the reception settings."
+  },
+  "decorations": {
+    "metaTitle": "Decorations — ELIM Salle des Fêtes",
+    "metaDescription": "Discover the decoration styles of ELIM Salle des Fêtes in Cotonou: blue and white, white and gold, pink and sky blue, silver and gold.",
+    "title": "Decorations",
+    "lead": "Decoration sets the tone of your reception. ELIM Salle des Fêtes offers several styles, presented below.",
+    "styles": [
+      {
+        "name": "Blue and white",
+        "text": "A fresh, luminous pairing, suited to elegant ceremonies and refined receptions."
+      },
+      {
+        "name": "White and gold",
+        "text": "A timeless duo that brings warmth and prestige to your big occasions."
+      },
+      {
+        "name": "Pink and sky blue",
+        "text": "Soft, joyful tones, ideal for christenings and family celebrations."
+      },
+      {
+        "name": "Silver and gold",
+        "text": "A sophisticated blend for gala dinners and prestigious evenings."
+      }
+    ],
+    "note": "The styles shown correspond to the decorations visible in the gallery. To find out what is possible for your event, contact us."
+  },
+  "gallery": {
+    "metaTitle": "Gallery — ELIM Salle des Fêtes",
+    "metaDescription": "Photo gallery of ELIM Salle des Fêtes in Cotonou: spaces, decorations and reception atmospheres.",
+    "title": "Gallery",
+    "lead": "Discover the venue and its decorations in pictures. Click a photo to enlarge it.",
+    "filters": {
+      "all": "All",
+      "venue": "The venue",
+      "decorations": "Decorations",
+      "events": "Events"
+    },
+    "items": {
+      "facadeCour": "Façade of ELIM Function Hall and its paved courtyard, in Cotonou",
+      "facadeEnseigne": "Building façade and ELIM sign, with the car park",
+      "facadeEntree": "Side entrance and façade of the ELIM building",
+      "salleBlancOr": "Reception hall set in white and gold, round tables and covered chairs",
+      "salleBleuBlanc": "Hall decorated in blue and white, balloon garlands and navy table runners",
+      "salleRoseBleuCiel": "Hall decorated in pink and sky blue, drapes and adorned pillars",
+      "tableHonneur": "Silver and gold head table with a golden candelabra and flowers"
+    },
+    "lightbox": {
+      "label": "Image viewer",
+      "close": "Close",
+      "prev": "Previous image",
+      "next": "Next image",
+      "counter": "Image {current} of {total}",
+      "hint": "Use the arrow keys to navigate and Escape to close."
+    },
+    "empty": "Photographs of the venue will be added soon."
+  },
+  "booking": {
+    "metaTitle": "Booking request — ELIM Salle des Fêtes",
+    "metaDescription": "Submit a booking request for your event at ELIM Salle des Fêtes, Cotonou. A request is not a confirmed booking.",
+    "title": "Booking request",
+    "lead": "Fill in this form to tell us about your project. We will contact you to discuss it. A booking request is not a confirmed booking.",
+    "form": {
+      "name": "Full name",
+      "namePlaceholder": "Your first and last name",
+      "phone": "Phone",
+      "phonePlaceholder": "+229 00 00 00 00",
+      "phoneHint": "Include the country code, for example +229.",
+      "email": "Email (optional)",
+      "emailPlaceholder": "you@example.com",
+      "eventType": "Type of event",
+      "eventTypePlaceholder": "Choose a type of event",
+      "eventDate": "Event date",
+      "guestCount": "Number of guests",
+      "guestCountPlaceholder": "E.g. 120",
+      "message": "Message (optional)",
+      "messagePlaceholder": "Tell us about your project, your needs or your questions.",
+      "messageHint": "1,000 characters maximum.",
+      "consent": "I agree that my information may be used to process my request, in accordance with the",
+      "consentLink": "privacy policy",
+      "required": "required",
+      "optional": "optional"
+    },
+    "eventTypes": {
+      "wedding": "Wedding / ceremony",
+      "birthday": "Birthday",
+      "baptism": "Christening / family celebration",
+      "gala": "Gala dinner",
+      "conference": "Conference",
+      "corporate": "Corporate event",
+      "other": "Other"
+    },
+    "errors": {
+      "name": "Enter a name between 2 and 100 characters.",
+      "phone": "Enter a valid phone number (international format, e.g. +229…).",
+      "email": "Enter a valid email address or leave the field empty.",
+      "eventType": "Choose a type of event.",
+      "eventDate": "Choose a date from today onwards.",
+      "guestCount": "Enter a positive whole number of guests.",
+      "message": "The message must not exceed 1,000 characters.",
+      "consent": "You must accept the privacy policy to send your request.",
+      "generic": "An error occurred. Please check the highlighted fields.",
+      "rateLimit": "Too many requests have been sent. Please try again in a few minutes.",
+      "server": "Your request could not be saved at the moment. Please try again or call us.",
+      "summary": "Please correct the following fields:"
+    },
+    "success": {
+      "title": "Request received",
+      "text": "We have received your booking request. It is not yet a confirmed booking: we will contact you to discuss it and confirm the details.",
+      "callTitle": "You can also reach us directly:",
+      "newRequest": "Send another request"
+    },
+    "privacyNote": "WhatsApp will open with your request pre-filled. Review the message and tap Send. This website does not store this information.",
+    "whatsappIntro": "Hello ELIM Salle des Fêtes, I would like to submit a booking enquiry:",
+    "whatsappFooter": "This enquiry is not a confirmed booking. Please contact me to check availability and discuss the details."
+  },
+  "contact": {
+    "metaTitle": "Contact and directions — ELIM Salle des Fêtes",
+    "metaDescription": "Contact ELIM Salle des Fêtes in Cotonou: SOBETEX Street address, phone numbers, email and Facebook.",
+    "title": "Contact and directions",
+    "lead": "We are here to answer any question about your event.",
+    "address": {
+      "title": "Address",
+      "value": "Cotonou, SOBETEX Street, second-to-last street before the beach",
+      "country": "Benin"
+    },
+    "phones": {
+      "title": "Phone",
+      "value1": "+229 67 67 46 81",
+      "value2": "+229 66 03 59 53"
+    },
+    "email": {
+      "title": "Email",
+      "value": "elimsalles@gmail.com"
+    },
+    "facebook": {
+      "title": "Facebook",
+      "value": "elimsalles",
+      "url": "https://www.facebook.com/elimsalles"
+    },
+    "access": {
+      "title": "Directions",
+      "text": "The venue is on SOBETEX Street, the second-to-last street before the beach, in Cotonou. For precise directions, contact us by phone."
+    },
+    "cta": "Request a booking"
+  },
+  "legal": {
+    "metaTitle": "Legal notice — ELIM Salle des Fêtes",
+    "metaDescription": "Legal notice for the ELIM Salle des Fêtes website, Cotonou.",
+    "title": "Legal notice",
+    "sections": [
+      {
+        "title": "Site publisher",
+        "text": "ELIM Salle des Fêtes — Cotonou, SOBETEX Street, second-to-last street before the beach, Benin. Phone: +229 67 67 46 81 / +229 66 03 59 53. Email: elimsalles@gmail.com."
+      },
+      {
+        "title": "Purpose of the site",
+        "text": "This is a showcase website presenting the venue, its spaces, its decorations and its events. It allows you to submit a booking request, which is not a confirmed booking."
+      },
+      {
+        "title": "Intellectual property",
+        "text": "The texts, photographs and graphic elements on this site are the property of the venue or are used with permission. Any reproduction without prior consent is prohibited."
+      },
+      {
+        "title": "Liability",
+        "text": "The information published is provided for guidance only. The precise terms of a rental are communicated directly by the venue."
+      },
+      {
+        "title": "Hosting",
+        "text": "The website is hosted on Render. Visitors send booking enquiries to ELIM through WhatsApp; the website does not store them."
+      }
+    ]
+  },
+  "privacy": {
+    "metaTitle": "Privacy policy — ELIM Salle des Fêtes",
+    "metaDescription": "Privacy policy of the ELIM Salle des Fêtes website: data collected, purposes, retention and rights.",
+    "title": "Privacy policy",
+    "sections": [
+      {
+        "title": "Data collected",
+        "text": "The details entered in the form (name, phone, optional email, event type and date, guest count and optional message) are placed in a WhatsApp message. The visitor chooses whether to send it to ELIM."
+      },
+      {
+        "title": "Purpose of processing",
+        "text": "Information sent through WhatsApp is used only to respond to the enquiry and contact the sender. The website does not store it. WhatsApp processes messages under its own terms and privacy policy."
+      },
+      {
+        "title": "Legal basis",
+        "text": "Processing is based on your consent, collected when you submit the form."
+      },
+      {
+        "title": "Retention",
+        "text": "The website does not retain enquiries. Messages sent are kept in WhatsApp conversations according to the settings and practices of the user and the venue."
+      },
+      {
+        "title": "Your rights",
+        "text": "You may request access to, correction of or deletion of your data by writing to elimsalles@gmail.com or calling +229 67 67 46 81."
+      },
+      {
+        "title": "Cookies",
+        "text": "This site does not use advertising cookies or trackers for profiling purposes. Only display preferences (theme, language) may be stored locally in your browser."
+      }
+    ]
+  },
+  "notFound": {
+    "metaTitle": "Page not found — ELIM Salle des Fêtes",
+    "metaDescription": "The requested page could not be found.",
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has been moved.",
+    "cta": "Back to home"
+  },
+  "footer": {
+    "about": "Event venue in Cotonou for your private, family and corporate events.",
+    "navTitle": "Navigation",
+    "contactTitle": "Contact",
+    "legalTitle": "Information",
+    "rights": "All rights reserved.",
+    "madeIn": "Cotonou, Benin"
+  },
+  "a11y": {
+    "externalLink": "opens in a new tab",
+    "requiredField": "required field",
+    "currentPage": "current page"
+  },
+  "brand": {
+    "sub": "Function Hall · Cotonou",
+    "logoAlt": "ELIM Function Hall logo"
+  }
+}

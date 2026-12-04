@@ -1,0 +1,254 @@
+/* ELIM Salle des Fêtes — interactions principales
+   - Menu mobile accessible
+   - Contrôles thème (clair/sombre/système) + confort visuel (3 niveaux)
+   - Mémorisation des préférences
+   - Lightbox galerie accessible (clavier, tactile, Échap)
+   - Soumission du formulaire (état d'envoi)
+   Aucune dépendance externe. */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  /* ---------- Préférences ---------- */
+  function getPref(key, fallback) {
+    try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
+  }
+  function setPref(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* ignore */ }
+  }
+
+  function applyTheme(pref) {
+    var resolved = pref === 'system' ? (mqDark.matches ? 'dark' : 'light') : pref;
+    root.setAttribute('data-theme', resolved);
+    root.setAttribute('data-theme-pref', pref);
+    syncSegments('[data-theme-group]', '[data-theme-value]', pref);
+  }
+
+  function applyComfort(value) {
+    root.setAttribute('data-comfort', value);
+    syncSegments('[data-comfort-group]', '[data-comfort-value]', value);
+  }
+
+  function syncSegments(groupSel, btnSel, active) {
+    document.querySelectorAll(groupSel).forEach(function (group) {
+      group.querySelectorAll(btnSel).forEach(function (btn) {
+        var val = btn.getAttribute(btnSel.slice(1, -1));
+        btn.setAttribute('aria-checked', String(val === active));
+      });
+    });
+  }
+
+  // Réagir au changement système si préférence = system
+  function onSystemChange() {
+    if (getPref('elim-theme', 'system') === 'system') applyTheme('system');
+  }
+  if (mqDark.addEventListener) mqDark.addEventListener('change', onSystemChange);
+  else if (mqDark.addListener) mqDark.addListener(onSystemChange);
+
+  // Boutons thème
+  document.querySelectorAll('[data-theme-value]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var val = btn.getAttribute('data-theme-value');
+      setPref('elim-theme', val);
+      applyTheme(val);
+    });
+  });
+
+  // Boutons confort
+  document.querySelectorAll('[data-comfort-value]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var val = btn.getAttribute('data-comfort-value');
+      setPref('elim-comfort', val);
+      applyComfort(val);
+    });
+  });
+
+  // État initial des segments
+  applyTheme(getPref('elim-theme', 'system'));
+  applyComfort(getPref('elim-comfort', 'standard'));
+
+  /* ---------- Menu mobile ---------- */
+  var navToggle = document.querySelector('[data-nav-toggle]');
+  var nav = document.querySelector('[data-nav]');
+  var navLabel = document.querySelector('[data-nav-toggle-label]');
+
+  function closeNav() {
+    if (!nav || !navToggle) return;
+    nav.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    if (navLabel) navLabel.textContent = navLabel.getAttribute('data-open-label') || navLabel.textContent;
+  }
+
+  if (navToggle && nav) {
+    // Mémorise le libellé d'ouverture
+    if (navLabel) navLabel.setAttribute('data-open-label', navLabel.textContent);
+
+    navToggle.addEventListener('click', function () {
+      var open = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!open));
+      nav.classList.toggle('is-open', !open);
+      if (navLabel) {
+        var openLabel = navLabel.getAttribute('data-open-label');
+        var closeLabel = navLabel.getAttribute('data-close-label') || openLabel;
+        navLabel.textContent = !open ? closeLabel : openLabel;
+      }
+    });
+
+    // Fermer au clic sur un lien
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', closeNav);
+    });
+
+    // Fermer avec Échap
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        closeNav();
+        navToggle.focus();
+      }
+    });
+
+    // Fermer au clic extérieur
+    document.addEventListener('click', function (e) {
+      if (!nav.classList.contains('is-open')) return;
+      if (nav.contains(e.target) || navToggle.contains(e.target)) return;
+      closeNav();
+    });
+  }
+
+  /* ---------- Lightbox galerie ---------- */
+  var lightbox = document.querySelector('[data-lightbox]');
+  if (lightbox) {
+    var lbImg = lightbox.querySelector('[data-lb-img]');
+    var lbCaption = lightbox.querySelector('[data-lb-caption]');
+    var lbCounter = lightbox.querySelector('[data-lb-counter]');
+    var btnClose = lightbox.querySelector('[data-lb-close]');
+    var btnPrev = lightbox.querySelector('[data-lb-prev]');
+    var btnNext = lightbox.querySelector('[data-lb-next]');
+    var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-gallery-trigger]'));
+    var current = 0;
+    var lastFocused = null;
+    var counterTpl = lightbox.getAttribute('data-counter-tpl') || '{current} / {total}';
+
+    function visibleTriggers() {
+      return triggers.filter(function (t) { return t.offsetParent !== null; });
+    }
+
+    function show(index) {
+      var list = visibleTriggers();
+      if (!list.length) return;
+      current = (index + list.length) % list.length;
+      var trigger = list[current];
+      var full = trigger.getAttribute('data-full');
+      var alt = trigger.getAttribute('data-alt') || '';
+      lbImg.setAttribute('src', full);
+      lbImg.setAttribute('alt', alt);
+      if (lbCaption) lbCaption.textContent = alt;
+      if (lbCounter) {
+        lbCounter.textContent = counterTpl
+          .replace('{current}', String(current + 1))
+          .replace('{total}', String(list.length));
+      }
+    }
+
+    function open(index) {
+      lastFocused = document.activeElement;
+      show(index);
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (btnClose) btnClose.focus();
+    }
+
+    function close() {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocused && lastFocused.focus) lastFocused.focus();
+    }
+
+    function next() { show(current + 1); }
+    function prev() { show(current - 1); }
+
+    triggers.forEach(function (trigger, i) {
+      trigger.addEventListener('click', function (e) {
+        e.preventDefault();
+        var list = visibleTriggers();
+        open(list.indexOf(trigger));
+      });
+    });
+
+    if (btnClose) btnClose.addEventListener('click', close);
+    if (btnNext) btnNext.addEventListener('click', next);
+    if (btnPrev) btnPrev.addEventListener('click', prev);
+
+    // Clic sur le fond ferme
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) close();
+    });
+
+    // Clavier
+    document.addEventListener('keydown', function (e) {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+      else if (e.key === 'Tab') {
+        // Piège de focus simple dans la lightbox
+        var focusables = lightbox.querySelectorAll('button');
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    // Tactile (swipe)
+    var touchStartX = 0;
+    var touchStartY = 0;
+    lightbox.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchend', function (e) {
+      if (e.changedTouches.length !== 1) return;
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      var dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) next(); else prev();
+      }
+    }, { passive: true });
+  }
+
+  /* ---------- Filtres galerie ---------- */
+  var filterBtns = document.querySelectorAll('[data-filter]');
+  if (filterBtns.length) {
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cat = btn.getAttribute('data-filter');
+        filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        document.querySelectorAll('[data-category]').forEach(function (item) {
+          var show = cat === 'all' || item.getAttribute('data-category') === cat;
+          item.hidden = !show;
+        });
+      });
+    });
+  }
+
+  /* ---------- Formulaire : état d'envoi ---------- */
+  var form = document.querySelector('[data-booking-form]');
+  if (form) {
+    form.addEventListener('submit', function () {
+      var btn = form.querySelector('[type="submit"]');
+      if (btn) {
+        btn.disabled = true;
+        var sending = btn.getAttribute('data-sending-label');
+        if (sending) btn.textContent = sending;
+      }
+    });
+  }
+})();

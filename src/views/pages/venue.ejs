@@ -1,0 +1,66 @@
+<%- include('../partials/head', { t: t, meta: meta, lang: lang }) %>
+<%- include('../partials/header', { t: t, lang: lang, page: page }) %>
+
+<main id="main">
+  <div class="page-head">
+    <div class="container">
+      <span class="eyebrow"><%= t('nav.venue') %></span>
+      <h1><%= t('venue.title') %></h1>
+      <p class="lead"><%= t('venue.lead') %></p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <figure class="feature-figure">
+        <%- img('facade-cour', {
+          alt: t('gallery.items.facadeCour'),
+          sizes: '(max-width: 1180px) 92vw, 1100px',
+          priority: true,
+          className: 'feature-picture',
+          imgClass: 'feature-img'
+        }) %>
+        <figcaption><%= t('venue.figureCaption') %></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--sunken">
+    <div class="container">
+      <div class="grid grid-3">
+        <% t('venue.sections').forEach(function(s){ %>
+        <article class="card">
+          <h3><%= s.title %></h3>
+          <p><%= s.text %></p>
+        </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2><%= t('venue.galleryTitle') %></h2>
+        <p class="lead"><%= t('venue.galleryText') %></p>
+      </div>
+      <div class="grid grid-2">
+        <figure class="media-card">
+          <%- img('facade-enseigne', { alt: t('gallery.items.facadeEnseigne'), sizes: '(max-width: 860px) 92vw, 46vw', className: 'media-picture', imgClass: 'media-img' }) %>
+          <figcaption><%= t('gallery.items.facadeEnseigne') %></figcaption>
+        </figure>
+        <figure class="media-card">
+          <%- img('facade-entree', { alt: t('gallery.items.facadeEntree'), sizes: '(max-width: 860px) 92vw, 46vw', className: 'media-picture', imgClass: 'media-img' }) %>
+          <figcaption><%= t('gallery.items.facadeEntree') %></figcaption>
+        </figure>
+      </div>
+      <p class="note"><%= t('venue.note') %></p>
+      <div class="actions-row">
+        <a class="btn btn-primary" href="/<%= lang %>/booking"><%= t('actions.book') %></a>
+        <a class="btn btn-outline" href="/<%= lang %>/gallery"><%= t('actions.viewGallery') %></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer', { t: t, lang: lang, page: page }) %>

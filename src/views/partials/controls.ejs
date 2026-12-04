@@ -1,0 +1,37 @@
+<div class="controls" role="group" aria-label="<%= t('theme.label') %>">
+  <div class="control-group">
+    <span class="control-label" id="theme-label"><%= t('theme.label') %></span>
+    <div class="segmented" role="radiogroup" aria-labelledby="theme-label" data-theme-group>
+      <button type="button" class="seg" data-theme-value="light" role="radio" aria-checked="false" title="<%= t('theme.light') %>">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="visually-hidden"><%= t('theme.light') %></span>
+      </button>
+      <button type="button" class="seg" data-theme-value="dark" role="radio" aria-checked="false" title="<%= t('theme.dark') %>">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span class="visually-hidden"><%= t('theme.dark') %></span>
+      </button>
+      <button type="button" class="seg" data-theme-value="system" role="radio" aria-checked="false" title="<%= t('theme.system') %>">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="visually-hidden"><%= t('theme.system') %></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="control-group">
+    <span class="control-label" id="comfort-label"><%= t('theme.comfort') %></span>
+    <div class="segmented" role="radiogroup" aria-labelledby="comfort-label" data-comfort-group>
+      <button type="button" class="seg seg-text" data-comfort-value="standard" role="radio" aria-checked="false"><%= t('theme.comfortStandard') %></button>
+      <button type="button" class="seg seg-text" data-comfort-value="soft" role="radio" aria-checked="false"><%= t('theme.comfortSoft') %></button>
+      <button type="button" class="seg seg-text" data-comfort-value="high" role="radio" aria-checked="false"><%= t('theme.comfortHigh') %></button>
+    </div>
+  </div>
+
+  <div class="control-group">
+    <span class="control-label" id="lang-label"><%= t('language.label') %></span>
+    <div class="lang-switch" role="group" aria-labelledby="lang-label">
+      <% supportedLangs.forEach(function(code){ %>
+        <a href="/<%= code %>/<%= page === 'home' ? '' : page %>" class="lang-link<%= code === lang ? ' is-active' : '' %>" hreflang="<%= code %>"<%= code === lang ? ' aria-current="true"' : '' %>><%= code.toUpperCase() %></a>
+      <% }); %>
+    </div>
+  </div>
+</div>

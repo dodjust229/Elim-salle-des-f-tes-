@@ -1,0 +1,55 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <% if (hasImage('logo')) { %>
+        <span class="footer-logo">
+          <%- img('logo', { alt: t('brand.logoAlt'), sizes: '56px', imgClass: 'footer-logo-img' }) %>
+        </span>
+      <% } %>
+      <span class="brand-name">ELIM</span>
+      <span class="brand-sub"><%= t('brand.sub') %></span>
+      <p class="footer-about"><%= t('footer.about') %></p>
+    </div>
+
+    <nav class="footer-col" aria-label="<%= t('footer.navTitle') %>">
+      <h2 class="footer-title"><%= t('footer.navTitle') %></h2>
+      <ul>
+        <li><a href="/<%= lang %>/"><%= t('nav.home') %></a></li>
+        <li><a href="/<%= lang %>/venue"><%= t('nav.venue') %></a></li>
+        <li><a href="/<%= lang %>/events"><%= t('nav.events') %></a></li>
+        <li><a href="/<%= lang %>/decorations"><%= t('nav.decorations') %></a></li>
+        <li><a href="/<%= lang %>/gallery"><%= t('nav.gallery') %></a></li>
+        <li><a href="/<%= lang %>/booking"><%= t('nav.booking') %></a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h2 class="footer-title"><%= t('footer.contactTitle') %></h2>
+      <ul class="footer-contact">
+        <li><%= t('contact.address.value') %></li>
+        <li><a href="tel:+22967674681"><%= t('contact.phones.value1') %></a></li>
+        <li><a href="tel:+22966035953"><%= t('contact.phones.value2') %></a></li>
+        <li><a href="mailto:elimsalles@gmail.com"><%= t('contact.email.value') %></a></li>
+        <li><a href="https://www.facebook.com/elimsalles" target="_blank" rel="noopener noreferrer">Facebook · elimsalles<span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-title"><%= t('footer.legalTitle') %></h2>
+      <ul>
+        <li><a href="/<%= lang %>/legal"><%= t('nav.legal') %></a></li>
+        <li><a href="/<%= lang %>/privacy"><%= t('nav.privacy') %></a></li>
+        <li><a href="/<%= lang %>/contact"><%= t('nav.contact') %></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© <%= currentYear %> ELIM Salle des Fêtes — <%= t('footer.rights') %></p>
+    <p><%= t('footer.madeIn') %></p>
+  </div>
+</footer>
+
+<script src="/assets/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="<%= t.dict.lang.htmlLang %>" dir="<%= t.dict.lang.dir %>" data-theme="light" data-comfort="standard">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title><%= meta.title %></title>
+  <meta name="description" content="<%= meta.description %>">
+  <% if (meta.noindex) { %><meta name="robots" content="noindex, nofollow"><% } else { %><meta name="robots" content="index, follow"><% } %>
+  <link rel="canonical" href="<%= meta.canonical %>">
+
+  <% if (meta.alternates) { %>
+  <% meta.alternates.forEach(function(a){ %>
+  <link rel="alternate" hreflang="<%= a.lang %>" href="<%= a.href %>">
+  <% }); %>
+  <% } %>
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="<%= t('meta.siteName') %>">
+  <meta property="og:title" content="<%= meta.title %>">
+  <meta property="og:description" content="<%= meta.description %>">
+  <meta property="og:url" content="<%= meta.canonical %>">
+  <meta property="og:locale" content="<%= t.dict.lang.htmlLang %>">
+  <% if (meta.ogImage) { %><meta property="og:image" content="<%= meta.ogImage %>"><% } %>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= meta.title %>">
+  <meta name="twitter:description" content="<%= meta.description %>">
+
+  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14110d" media="(prefers-color-scheme: dark)">
+
+  <link rel="icon" type="image/webp" href="/venue-images/preview%20(7).webp">
+  <link rel="stylesheet" href="/assets/styles.css">
+
+  <!-- Initialisation du thème avant peinture (évite le flash) -->
+  <script src="/assets/theme-init.js"></script>
+
+  <% if (typeof jsonLd !== 'undefined' && jsonLd) { %>
+  <script type="application/ld+json"><%- jsonLd %></script>
+  <% } %>
+</head>
+<body>
+  <a class="skip-link" href="#main"><%= t('nav.skipToContent') %></a>

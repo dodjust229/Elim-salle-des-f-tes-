@@ -1,0 +1,43 @@
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="/<%= lang %>/" aria-label="ELIM — <%= t('brand.sub') %>">
+      <% if (hasImage('logo')) { %>
+        <span class="brand-logo">
+          <%- img('logo', { alt: '', sizes: '48px', priority: true, imgClass: 'brand-logo-img' }) %>
+        </span>
+      <% } else { %>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="40" height="40" role="img" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="46" height="46" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M14 34V14h20v4H19v4h12v4H19v4h15v4z" fill="currentColor"/>
+          </svg>
+        </span>
+      <% } %>
+      <span class="brand-text">
+        <span class="brand-name">ELIM</span>
+        <span class="brand-sub"><%= t('brand.sub') %></span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
+      <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="visually-hidden" data-nav-toggle-label><%= t('nav.openMenu') %></span>
+    </button>
+
+    <nav id="primary-nav" class="primary-nav" aria-label="<%= t('nav.mainNav') %>" data-nav>
+      <ul class="nav-list">
+        <li><a href="/<%= lang %>/"<%= page === 'home' ? ' aria-current="page"' : '' %>><%= t('nav.home') %></a></li>
+        <li><a href="/<%= lang %>/venue"<%= page === 'venue' ? ' aria-current="page"' : '' %>><%= t('nav.venue') %></a></li>
+        <li><a href="/<%= lang %>/events"<%= page === 'events' ? ' aria-current="page"' : '' %>><%= t('nav.events') %></a></li>
+        <li><a href="/<%= lang %>/decorations"<%= page === 'decorations' ? ' aria-current="page"' : '' %>><%= t('nav.decorations') %></a></li>
+        <li><a href="/<%= lang %>/gallery"<%= page === 'gallery' ? ' aria-current="page"' : '' %>><%= t('nav.gallery') %></a></li>
+        <li><a href="/<%= lang %>/contact"<%= page === 'contact' ? ' aria-current="page"' : '' %>><%= t('nav.contact') %></a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="/<%= lang %>/booking"><%= t('actions.book') %></a>
+        <%- include('controls', { lang: lang, t: t }) %>
+      </div>
+    </nav>
+  </div>
+</header>

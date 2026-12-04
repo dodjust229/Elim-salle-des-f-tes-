@@ -1,0 +1,15 @@
+<%- include('../partials/head', { t: t, meta: meta, lang: lang }) %>
+<%- include('../partials/header', { t: t, lang: lang, page: page }) %>
+
+<main id="main">
+  <section class="error-page">
+    <div class="container">
+      <p class="error-code" aria-hidden="true"><%= status %></p>
+      <h1><%= t('notFound.title') %></h1>
+      <p><%= t('notFound.text') %></p>
+      <a class="btn btn-primary" href="/<%= lang %>/"><%= t('notFound.cta') %></a>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer', { t: t, lang: lang, page: page }) %>

@@ -1,0 +1,23 @@
+<%- include('../partials/head', { t: t, meta: meta, lang: lang }) %>
+<%- include('../partials/header', { t: t, lang: lang, page: page }) %>
+
+<main id="main">
+  <div class="page-head">
+    <div class="container">
+      <h1><%= t('privacy.title') %></h1>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="prose" style="max-width:72ch">
+        <% t('privacy.sections').forEach(function(s){ %>
+          <h2><%= s.title %></h2>
+          <p><%= s.text %></p>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer', { t: t, lang: lang, page: page }) %>

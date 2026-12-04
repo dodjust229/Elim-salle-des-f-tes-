@@ -1,0 +1,57 @@
+<%- include('../partials/head', { t: t, meta: meta, lang: lang }) %>
+<%- include('../partials/header', { t: t, lang: lang, page: page }) %>
+
+<main id="main">
+  <div class="page-head">
+    <div class="container">
+      <span class="eyebrow"><%= t('nav.events') %></span>
+      <h1><%= t('events.title') %></h1>
+      <p class="lead"><%= t('events.lead') %></p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3">
+        <% t('events.items').forEach(function(item){ %>
+        <article class="card">
+          <h3><%= item.title %></h3>
+          <p><%= item.text %></p>
+        </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken">
+    <div class="container">
+      <div class="section-head">
+        <h2><%= t('events.galleryTitle') %></h2>
+        <p class="lead"><%= t('events.galleryText') %></p>
+      </div>
+      <div class="grid grid-2">
+        <figure class="media-card">
+          <%- img('salle-blanc-or', { alt: t('gallery.items.salleBlancOr'), sizes: '(max-width: 860px) 92vw, 46vw', className: 'media-picture', imgClass: 'media-img' }) %>
+          <figcaption><%= t('gallery.items.salleBlancOr') %></figcaption>
+        </figure>
+        <figure class="media-card">
+          <%- img('salle-bleu-blanc', { alt: t('gallery.items.salleBleuBlanc'), sizes: '(max-width: 860px) 92vw, 46vw', className: 'media-picture', imgClass: 'media-img' }) %>
+          <figcaption><%= t('gallery.items.salleBleuBlanc') %></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2><%= t('events.cta') %></h2>
+        </div>
+        <a class="btn btn-primary" href="/<%= lang %>/contact"><%= t('actions.contactUs') %></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer', { t: t, lang: lang, page: page }) %>

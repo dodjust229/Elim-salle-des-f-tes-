@@ -1,0 +1,19 @@
+# Configuration indicative du service existant. Ne pas créer un second service Blueprint.
+services:
+  - type: web
+    name: elim-salles-des-fetes
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /fr/
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SITE_URL
+        value: https://elim-salles-des-fetes.onrender.com
+      - key: TRUST_PROXY
+        value: "1"
