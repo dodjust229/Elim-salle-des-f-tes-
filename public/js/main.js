@@ -251,4 +251,46 @@
       }
     });
   }
+
+  /* ---------- Panneau de réglages ---------- */
+  var settingsToggle = document.querySelector('[data-settings-toggle]');
+  var settingsPanel = document.querySelector('[data-settings-panel]');
+  var settingsClose = document.querySelector('[data-settings-close]');
+  function closeSettings() {
+    if (!settingsToggle || !settingsPanel) return;
+    settingsPanel.classList.remove('is-open');
+    settingsPanel.setAttribute('aria-hidden', 'true');
+    settingsPanel.setAttribute('inert', '');
+    settingsToggle.setAttribute('aria-expanded', 'false');
+  }
+  function openSettings() {
+    if (!settingsToggle || !settingsPanel) return;
+    settingsPanel.classList.add('is-open');
+    settingsPanel.setAttribute('aria-hidden', 'false');
+    settingsPanel.removeAttribute('inert');
+    settingsToggle.setAttribute('aria-expanded', 'true');
+    if (settingsClose) settingsClose.focus();
+  }
+  if (settingsToggle && settingsPanel) {
+    settingsToggle.addEventListener('click', function () {
+      if (settingsToggle.getAttribute('aria-expanded') === 'true') closeSettings();
+      else openSettings();
+    });
+    if (settingsClose) settingsClose.addEventListener('click', function () {
+      closeSettings();
+      settingsToggle.focus();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && settingsToggle.getAttribute('aria-expanded') === 'true') {
+        closeSettings();
+        settingsToggle.focus();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (settingsToggle.getAttribute('aria-expanded') !== 'true') return;
+      if (settingsPanel.contains(e.target) || settingsToggle.contains(e.target)) return;
+      closeSettings();
+    });
+  }
+
 })();
