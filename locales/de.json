@@ -393,5 +393,10 @@
   "brand": {
     "sub": "Festsaal · Cotonou",
     "logoAlt": "Logo ELIM Festsaal"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "open": "Einstellungen öffnen",
+    "close": "Einstellungen schließen"
   }
 }
