@@ -194,36 +194,6 @@
     update();
   });
 
-  /* ---------- Décor d'arrière-plan : reprise entre pages, ancrage au défilement, barre de lecture ---------- */
-  (function () {
-    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var spinners = document.querySelectorAll('[data-motif-spin]');
-    if (spinners.length && !reduceMotion) {
-      var t0 = Date.now();
-      try {
-        var saved = parseInt(window.sessionStorage.getItem('elim-motif-t0'), 10);
-        if (saved > 0) t0 = saved; else window.sessionStorage.setItem('elim-motif-t0', String(t0));
-      } catch (e) { /* stockage indisponible : l'animation repart simplement de zéro */ }
-      var elapsed = ((Date.now() - t0) / 1000).toFixed(2);
-      spinners.forEach(function (el) { el.style.animationDelay = '-' + elapsed + 's'; });
-    }
-    var bar = document.querySelector('[data-scroll-progress]');
-    var par = document.querySelector('[data-motif-parallax]');
-    if (!bar && !par) return;
-    var ticking = false;
-    function frame() {
-      ticking = false;
-      var y = window.scrollY || 0;
-      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      if (bar) bar.style.setProperty('--p', Math.min(1, y / max).toFixed(4));
-      if (par && !reduceMotion) par.style.setProperty('--sy', String(Math.round(y)));
-    }
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; window.requestAnimationFrame(frame); }
-    }, { passive: true });
-    frame();
-  })();
-
   /* ---------- Lightbox galerie ---------- */
   var lightbox = document.querySelector('[data-lightbox]');
   if (lightbox) {

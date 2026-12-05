@@ -17,7 +17,7 @@
 
     // 2. Apparition discrète au défilement : titres de section, images, formulaire
     var targets = document.querySelectorAll(
-      'main section h2, main section h2 + p, main picture, main figure, main form, main .index-row, main .eyebrow'
+      'main section h2, main section h2 + p, main picture, main figure, main form'
     );
     var items = Array.prototype.filter.call(targets, function (el) {
       return !el.classList.contains('seq-in')
@@ -28,38 +28,20 @@
 
     items.forEach(function (el, i) {
       el.setAttribute('data-reveal', '');
-      var d = (i % 3) * 70;
-      if (el.classList.contains('index-row') && el.parentElement) {
-        d = Math.min(Array.prototype.indexOf.call(el.parentElement.children, el), 5) * 80;
-      }
-      el.style.setProperty('--rd', d + 'ms');
+      el.style.setProperty('--rd', ((i % 3) * 70) + 'ms');
     });
     root.classList.add('reveal-on');
 
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {
-          e.target.classList.add('is-in', 'is-vis');
+          e.target.classList.add('is-in');
           io.unobserve(e.target);
         }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
 
     items.forEach(function (el) { io.observe(el); });
-
-    // Filet de sécurité : si l'observateur rate un élément (saut d'ancre, défilement très rapide),
-    // on révèle tout ce qui est déjà à l'écran ou au-dessus.
-    var pending = items.slice();
-    var sweep = function () {
-      var vh = window.innerHeight || 800;
-      pending = pending.filter(function (el) {
-        if (el.getBoundingClientRect().top < vh * 0.95) { el.classList.add('is-in', 'is-vis'); return false; }
-        return true;
-      });
-    };
-    var t = 0;
-    window.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(sweep, 140); }, { passive: true });
-    window.addEventListener('load', sweep);
   } catch (err) {
     root.classList.remove('reveal-on'); // en cas d'erreur, le contenu reste visible
   }

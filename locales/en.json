@@ -16,7 +16,7 @@
     "venue": "The venue",
     "events": "Events",
     "decorations": "Decorations",
-    "gallery": "Catalogue",
+    "gallery": "Gallery",
     "booking": "Booking",
     "contact": "Contact",
     "legal": "Legal notice",
@@ -27,12 +27,12 @@
     "skipToContent": "Skip to main content"
   },
   "actions": {
-    "book": "Book a date",
+    "book": "Request a booking",
     "call": "Call",
-    "viewGallery": "Browse the catalogue",
+    "viewGallery": "View the gallery",
     "discoverVenue": "Discover the venue",
-    "seeEvents": "Discover the events",
-    "seeDecorations": "Discover the styles",
+    "seeEvents": "See the events",
+    "seeDecorations": "See the decorations",
     "contactUs": "Contact us",
     "backHome": "Back to home",
     "sendRequest": "Continue on WhatsApp",
@@ -64,8 +64,8 @@
       "eyebrow": "Cotonou · SOBETEX Street",
       "title": "A venue for your finest events",
       "subtitle": "Weddings, birthdays, christenings, gala dinners, conferences and corporate events: ELIM Salle des Fêtes welcomes you in Cotonou, a few steps from the beach.",
-      "primary": "Book a date",
-      "secondary": "Browse the catalogue",
+      "primary": "Request a booking",
+      "secondary": "View the gallery",
       "fact1": "Rue SOBETEX, a short walk from the beach",
       "fact2": "Weddings, receptions and corporate events",
       "badge": "Cotonou · Benin"
@@ -100,8 +100,8 @@
       "text": "Weddings and ceremonies, birthdays, christenings and family celebrations, gala dinners, conferences and corporate events: discover the types of events we host."
     },
     "galleryTeaser": {
-      "title": "The catalogue in pictures",
-      "text": "Browse the catalogue to discover the spaces and decorations of the venue."
+      "title": "Discover the venue in pictures",
+      "text": "Browse the gallery to discover the spaces and decorations of the venue."
     },
     "cta": {
       "title": "Ready to plan your event?",
@@ -194,13 +194,13 @@
         "text": "A sophisticated blend for gala dinners and prestigious evenings."
       }
     ],
-    "note": "The styles shown correspond to the decorations visible in the catalogue. To find out what is possible for your event, contact us."
+    "note": "The styles shown correspond to the decorations visible in the gallery. To find out what is possible for your event, contact us."
   },
   "gallery": {
-    "metaTitle": "Catalogue — ELIM Salle des Fêtes",
-    "metaDescription": "Photo catalogue of ELIM Salle des Fêtes in Cotonou: spaces, decorations and reception atmospheres.",
-    "title": "Catalogue",
-    "lead": "Browse the spaces and decorations of the venue. Tap a photo to enlarge it.",
+    "metaTitle": "Gallery — ELIM Salle des Fêtes",
+    "metaDescription": "Photo gallery of ELIM Salle des Fêtes in Cotonou: spaces, decorations and reception atmospheres.",
+    "title": "Gallery",
+    "lead": "Discover the venue and its decorations in pictures. Click a photo to enlarge it.",
     "filters": {
       "all": "All",
       "venue": "The venue",
@@ -313,7 +313,7 @@
       "title": "Directions",
       "text": "The venue is on SOBETEX Street, the second-to-last street before the beach, in Cotonou. For precise directions, contact us by phone."
     },
-    "cta": "Book a date"
+    "cta": "Request a booking"
   },
   "legal": {
     "metaTitle": "Legal notice — ELIM Salle des Fêtes",

@@ -16,7 +16,7 @@
     "venue": "El salón",
     "events": "Eventos",
     "decorations": "Decoraciones",
-    "gallery": "Catálogo",
+    "gallery": "Galería",
     "booking": "Reserva",
     "contact": "Contacto",
     "legal": "Aviso legal",
@@ -27,12 +27,12 @@
     "skipToContent": "Ir al contenido principal"
   },
   "actions": {
-    "book": "Reservar una fecha",
+    "book": "Solicitar una reserva",
     "call": "Llamar",
-    "viewGallery": "Ver el catálogo",
+    "viewGallery": "Ver la galería",
     "discoverVenue": "Descubrir el salón",
-    "seeEvents": "Descubrir los eventos",
-    "seeDecorations": "Descubrir los estilos",
+    "seeEvents": "Ver los eventos",
+    "seeDecorations": "Ver las decoraciones",
     "contactUs": "Contactar",
     "backHome": "Volver al inicio",
     "sendRequest": "Continuar por WhatsApp",
@@ -64,8 +64,8 @@
       "eyebrow": "Cotonú · Calle SOBETEX",
       "title": "Un salón para sus eventos más especiales",
       "subtitle": "Bodas, cumpleaños, bautizos, cenas de gala, conferencias y eventos profesionales: ELIM Salle des Fêtes le recibe en Cotonú, a pocos pasos de la playa.",
-      "primary": "Reservar una fecha",
-      "secondary": "Ver el catálogo",
+      "primary": "Solicitar una reserva",
+      "secondary": "Ver la galería",
       "fact1": "Rue SOBETEX, a pocos pasos de la playa",
       "fact2": "Bodas, recepciones y eventos corporativos",
       "badge": "Cotonú · Benín"
@@ -100,8 +100,8 @@
       "text": "Bodas y ceremonias, cumpleaños, bautizos y fiestas familiares, cenas de gala, conferencias y eventos profesionales: descubra los tipos de eventos que acogemos."
     },
     "galleryTeaser": {
-      "title": "El catálogo en imágenes",
-      "text": "Recorra el catálogo para descubrir los espacios y las decoraciones del establecimiento."
+      "title": "Descubra el salón en imágenes",
+      "text": "Recorra la galería para descubrir los espacios y las decoraciones del establecimiento."
     },
     "cta": {
       "title": "¿Listo para organizar su evento?",
@@ -194,13 +194,13 @@
         "text": "Una mezcla sofisticada para cenas de gala y veladas de prestigio."
       }
     ],
-    "note": "Los estilos presentados corresponden a las decoraciones visibles en el catálogo. Para conocer las posibilidades adaptadas a su evento, contáctenos."
+    "note": "Los estilos presentados corresponden a las decoraciones visibles en la galería. Para conocer las posibilidades adaptadas a su evento, contáctenos."
   },
   "gallery": {
-    "metaTitle": "Catálogo — ELIM Salle des Fêtes",
-    "metaDescription": "Catálogo de fotos de ELIM Salle des Fêtes en Cotonú: espacios, decoraciones y ambientes de recepción.",
-    "title": "Catálogo",
-    "lead": "Recorra los espacios y las decoraciones del establecimiento. Toque una foto para ampliarla.",
+    "metaTitle": "Galería — ELIM Salle des Fêtes",
+    "metaDescription": "Galería de fotos de ELIM Salle des Fêtes en Cotonú: espacios, decoraciones y ambientes de recepción.",
+    "title": "Galería",
+    "lead": "Descubra el salón y sus decoraciones en imágenes. Haga clic en una foto para ampliarla.",
     "filters": {
       "all": "Todo",
       "venue": "El salón",
@@ -313,7 +313,7 @@
       "title": "Acceso",
       "text": "El establecimiento se encuentra en la calle SOBETEX, la penúltima calle antes de la playa, en Cotonú. Para una ruta precisa, contáctenos por teléfono."
     },
-    "cta": "Reservar una fecha"
+    "cta": "Solicitar una reserva"
   },
   "legal": {
     "metaTitle": "Aviso legal — ELIM Salle des Fêtes",

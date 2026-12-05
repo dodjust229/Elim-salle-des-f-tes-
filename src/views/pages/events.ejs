@@ -12,15 +12,14 @@
 
   <section class="section">
     <div class="container">
-      <ol class="index-list index-list--wide">
-        <% t('events.items').forEach(function(item, idx){ %>
-        <li class="index-row">
-          <span class="index-num" aria-hidden="true"><%= String(idx + 1).padStart(2, '0') %></span>
+      <div class="grid grid-3">
+        <% t('events.items').forEach(function(item){ %>
+        <article class="card">
           <h3><%= item.title %></h3>
           <p><%= item.text %></p>
-        </li>
+        </article>
         <% }); %>
-      </ol>
+      </div>
     </div>
   </section>
 

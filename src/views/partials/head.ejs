@@ -14,7 +14,6 @@
   <% }); %>
   <% } %>
 
-
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="<%= t('meta.siteName') %>">
@@ -44,8 +43,8 @@
 
   <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/fonts.css">
-  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/fonts.css?v=20261204-2">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261204-2">
 
   <!-- Initialisation du thème avant peinture (évite le flash) -->
   <script src="/assets/theme-init.js"></script>
@@ -61,39 +60,3 @@
     <img src="<%= imgSrc('salle-blanc-or') %>" alt="" width="1008" height="1198" decoding="async" fetchpriority="low">
   </div>
   <% } %>
-  <div class="bg-motif" aria-hidden="true">
-    <div class="motif-parallax" data-motif-parallax>
-      <div class="motif-orbit">
-        <svg class="motif-ring motif-ring--a" data-motif-spin viewBox="0 0 1000 1000" focusable="false">
-          <g fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke">
-            <polygon points="500,40 960,500 500,960 40,500" vector-effect="non-scaling-stroke"/>
-            <polygon points="500,150 850,500 500,850 150,500" vector-effect="non-scaling-stroke"/>
-            <polygon points="500,260 740,500 500,740 260,500" vector-effect="non-scaling-stroke"/>
-          </g>
-          <circle cx="500" cy="40" r="7" fill="#3f8f4f"/>
-          <circle cx="960" cy="500" r="7" fill="#c43b3b"/>
-        </svg>
-        <svg class="motif-ring motif-ring--b" data-motif-spin viewBox="0 0 1000 1000" focusable="false">
-          <g fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke">
-            <polygon points="500,200 800,500 500,800 200,500" vector-effect="non-scaling-stroke"/>
-            <polygon points="500,330 670,500 500,670 330,500" vector-effect="non-scaling-stroke"/>
-          </g>
-          <circle cx="200" cy="500" r="6" fill="#c43b3b"/>
-          <circle cx="500" cy="800" r="6" fill="#3f8f4f"/>
-        </svg>
-      </div>
-      <svg class="motif-crown" data-motif-spin viewBox="0 0 320 250" focusable="false">
-        <g fill="none" stroke="#3f8f4f" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke">
-          <path d="M22 62C92 70 150 150 160 232" vector-effect="non-scaling-stroke"/>
-          <path d="M298 62C228 70 170 150 160 232" vector-effect="non-scaling-stroke"/>
-          <path d="M160 232V22" vector-effect="non-scaling-stroke"/>
-        </g>
-        <circle cx="22" cy="62" r="8" fill="#3f8f4f"/><circle cx="298" cy="62" r="8" fill="#3f8f4f"/><circle cx="160" cy="14" r="8" fill="#3f8f4f"/>
-      </svg>
-      <div class="motif-building">
-        <span class="motif-pillar"></span>
-        <span class="motif-win"></span><span class="motif-win"></span><span class="motif-win"></span><span class="motif-win"></span><span class="motif-win"></span><span class="motif-win"></span>
-      </div>
-    </div>
-  </div>
-  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
