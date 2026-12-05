@@ -4,6 +4,8 @@
 // On les sert directement pour éviter une étape de build d'images ou une dépendance à sharp.
 const ASSETS = {
   logo: { file: 'preview (7).webp', width: 1120, height: 1071 },
+  // Recadrage dérivé du logo (zone « Elim · Salle des fêtes · Cotonou ») : l'original reste intact.
+  'logo-crop': { file: 'elim-logo.webp', url: '/images/elim-logo.webp', width: 640, height: 439 },
   'facade-cour': { file: 'preview (6).webp', width: 1333, height: 896 },
   'facade-enseigne': { file: 'preview (8).webp', width: 896, height: 1344 },
   'facade-entree': { file: 'preview (1).webp', width: 864, height: 1400 },
@@ -26,7 +28,7 @@ function get(id) { return ASSETS[id] || null; }
 function has(id) { return Boolean(ASSETS[id]); }
 function src(id) {
   const asset = get(id);
-  return asset ? `/venue-images/${encodeURIComponent(asset.file)}` : '';
+  return asset ? (asset.url || `/venue-images/${encodeURIComponent(asset.file)}`) : '';
 }
 function srcset(id) {
   const asset = get(id);

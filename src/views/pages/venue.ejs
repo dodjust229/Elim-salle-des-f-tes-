@@ -12,7 +12,7 @@
 
   <section class="section">
     <div class="container">
-      <figure class="feature-figure">
+      <figure class="feature-figure frame">
         <%- img('facade-cour', {
           alt: t('gallery.items.facadeCour'),
           sizes: '(max-width: 1180px) 92vw, 1100px',
@@ -27,14 +27,15 @@
 
   <section class="section section--sunken">
     <div class="container">
-      <div class="grid grid-3">
-        <% t('venue.sections').forEach(function(s){ %>
-        <article class="card">
+      <ol class="index-list index-list--wide">
+        <% t('venue.sections').forEach(function(s, idx){ %>
+        <li class="index-row">
+          <span class="index-num" aria-hidden="true"><%= String(idx + 1).padStart(2, '0') %></span>
           <h3><%= s.title %></h3>
           <p><%= s.text %></p>
-        </article>
+        </li>
         <% }); %>
-      </div>
+      </ol>
     </div>
   </section>
 

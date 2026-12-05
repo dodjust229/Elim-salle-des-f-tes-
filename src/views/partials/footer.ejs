@@ -1,13 +1,14 @@
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <% if (hasImage('logo')) { %>
+      <% if (hasImage('logo-crop')) { %>
         <span class="footer-logo">
-          <%- img('logo', { alt: t('brand.logoAlt'), sizes: '56px', imgClass: 'footer-logo-img' }) %>
+          <%- img('logo-crop', { alt: t('brand.logoAlt'), sizes: '160px', imgClass: 'footer-logo-img' }) %>
         </span>
+      <% } else { %>
+        <span class="brand-name">ELIM</span>
+        <span class="brand-sub"><%= t('brand.sub') %></span>
       <% } %>
-      <span class="brand-name">ELIM</span>
-      <span class="brand-sub"><%= t('brand.sub') %></span>
       <p class="footer-about"><%= t('footer.about') %></p>
     </div>
 
@@ -67,7 +68,7 @@
 </nav>
 <% } %>
 
-<script src="/assets/main.js?v=20261204-2" defer></script>
-<script src="/assets/pro.js?v=20261204-2" defer></script>
+<script src="/assets/main.js" defer></script>
+<script src="/assets/pro.js" defer></script>
 </body>
 </html>

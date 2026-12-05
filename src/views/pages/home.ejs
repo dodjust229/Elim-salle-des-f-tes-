@@ -46,27 +46,28 @@
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
+  <section class="section section--ed">
+    <div class="container ed-grid">
+      <div class="ed-lead">
+        <span class="eyebrow">ELIM</span>
         <h2><%= t('home.intro.title') %></h2>
         <p class="lead"><%= t('home.intro.text') %></p>
       </div>
-      <div class="grid grid-4">
+      <ol class="index-list">
         <% t('home.highlights.items').forEach(function(item, idx){ %>
-        <article class="card card--num">
-          <span class="card-num" aria-hidden="true"><%= String(idx + 1).padStart(2, '0') %></span>
+        <li class="index-row">
+          <span class="index-num" aria-hidden="true"><%= String(idx + 1).padStart(2, '0') %></span>
           <h3><%= item.title %></h3>
           <p><%= item.text %></p>
-        </article>
+        </li>
         <% }); %>
-      </div>
+      </ol>
     </div>
   </section>
 
   <section class="section section--sunken">
     <div class="container split">
-      <div class="split-media">
+      <div class="split-media frame">
         <%- img('facade-enseigne', {
           alt: t('gallery.items.facadeEnseigne'),
           sizes: '(max-width: 860px) 92vw, 46vw',
@@ -86,17 +87,19 @@
   <section class="section">
     <div class="container">
       <div class="section-head">
+        <span class="eyebrow"><%= t('nav.events') %></span>
         <h2><%= t('home.eventsTeaser.title') %></h2>
         <p class="lead"><%= t('home.eventsTeaser.text') %></p>
       </div>
-      <div class="grid grid-3">
-        <% t('events.items').slice(0, 6).forEach(function(item){ %>
-        <article class="card">
+      <ol class="index-list index-list--wide">
+        <% t('events.items').slice(0, 6).forEach(function(item, idx){ %>
+        <li class="index-row">
+          <span class="index-num" aria-hidden="true"><%= String(idx + 1).padStart(2, '0') %></span>
           <h3><%= item.title %></h3>
           <p><%= item.text %></p>
-        </article>
+        </li>
         <% }); %>
-      </div>
+      </ol>
       <p class="section-more"><a class="btn btn-outline" href="/<%= lang %>/events"><%= t('actions.seeEvents') %></a></p>
     </div>
   </section>
@@ -104,6 +107,7 @@
   <section class="section section--sunken">
     <div class="container">
       <div class="section-head">
+        <span class="eyebrow"><%= t('nav.gallery') %></span>
         <h2><%= t('home.galleryTeaser.title') %></h2>
         <p class="lead"><%= t('home.galleryTeaser.text') %></p>
       </div>

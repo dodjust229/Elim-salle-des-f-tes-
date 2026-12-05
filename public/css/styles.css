@@ -935,3 +935,191 @@ html.reveal-on [data-reveal].is-in { opacity: 1; transform: none; }
 .brand { flex-shrink: 0; }
 .primary-nav { gap: 0.9rem; }
 @media (min-width: 1241px) { .nav-list { gap: 0; } .nav-list a { padding: 0.5rem 0.55rem; font-size: 0.9rem; } .nav-list a::after { left: 0.55rem; right: 0.55rem; } .brand-sub { overflow: visible; } }
+
+
+/* =============================================================================
+   SIGNATURE ELIM — losange (repris du fond de la carte de visite), filet d'or,
+   listes éditoriales numérotées, cadres décalés, logo recadré.
+   ============================================================================= */
+:root { --lattice: color-mix(in srgb, var(--gold) 20%, transparent); }
+.section { padding-block: clamp(3.75rem, 8.5vw, 7rem); }
+
+/* Logo recadré (zone « Elim · Salle des fêtes · Cotonou »), original intact */
+.brand-logo { display: block; width: auto; height: auto; flex-shrink: 0; }
+.brand-logo-img { height: 54px; width: auto; border-radius: 9px; display: block; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.55), 0 8px 20px -10px rgb(0 0 0 / 0.55); }
+@media (max-width: 560px) { .brand-logo-img { height: 46px; } }
+.footer-logo { display: block; width: auto; height: auto; margin-bottom: 1rem; }
+.footer-logo-img { width: 168px; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); }
+
+/* Filet d'or devant les surtitres */
+.eyebrow { display: inline-flex; align-items: center; gap: 0.75rem; }
+.eyebrow::before { content: ""; width: 2rem; height: 1px; background: currentColor; opacity: 0.8; flex-shrink: 0; }
+
+/* Titres de pages */
+.page-head { position: relative; overflow: hidden; isolation: isolate; padding-block: calc(var(--header-h) * 0.4 + 2.5rem) clamp(2.5rem, 6vw, 4.5rem); }
+.page-head h1 { font-size: clamp(2.7rem, 1.7rem + 4.4vw, 5rem); max-width: 14ch; }
+.page-head .lead { max-width: 52ch; }
+.page-head::before {
+  content: ""; position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: min(55%, 640px); pointer-events: none;
+  background:
+    linear-gradient(to right, var(--bg), transparent 70%),
+    repeating-linear-gradient(45deg, var(--lattice) 0 1px, transparent 1px 38px),
+    repeating-linear-gradient(-45deg, var(--lattice) 0 1px, transparent 1px 38px);
+}
+.page-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(to right, var(--gold), transparent 60%); opacity: 0.6; }
+@media (max-width: 640px) { .page-head::before { width: 70%; opacity: 0.55; } }
+
+.section-head h2, .ed-lead h2, .split-copy h2 { font-size: clamp(2rem, 1.35rem + 2.6vw, 3.2rem); }
+.section-head { margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+
+/* Composition éditoriale : titre fixe à gauche, liste numérotée à droite */
+.ed-grid { display: grid; gap: clamp(2rem, 5vw, 5rem); grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 900px) {
+  .ed-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); }
+  .ed-lead { position: sticky; top: calc(var(--header-h) + 2rem); }
+}
+.ed-lead .eyebrow { margin-bottom: 1rem; }
+
+/* Liste d'index numérotée (remplace les cartes génériques) */
+.index-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); counter-reset: none; }
+.index-row {
+  display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); column-gap: 0.75rem; row-gap: 0.3rem; align-items: baseline;
+  padding: clamp(1.1rem, 2.4vw, 1.7rem) 0; border-bottom: 1px solid var(--line); position: relative;
+  transition: border-color 0.4s var(--ease);
+}
+.index-row::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease-out); }
+.index-num { font-family: var(--font-serif); font-size: 1.5rem; color: var(--gold); line-height: 1; font-feature-settings: "lnum"; grid-row: 1 / span 2; align-self: start; padding-top: 0.2rem; }
+.index-row h3 { font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.65rem); margin: 0; transition: transform 0.45s var(--ease-out); }
+.index-row p { margin: 0; color: var(--muted); grid-column: 2; max-width: 56ch; }
+@media (hover: hover) { .index-row:hover::after { transform: scaleX(1); } .index-row:hover h3 { transform: translateX(6px); } }
+@media (min-width: 900px) {
+  .index-list--wide .index-row { grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; column-gap: 2rem; }
+  .index-list--wide .index-num { grid-row: auto; align-self: center; font-size: 1.9rem; padding: 0; }
+  .index-list--wide .index-row h3 { font-size: 1.75rem; }
+  .index-list--wide .index-row p { grid-column: 3; }
+}
+
+/* Cadre doré décalé derrière les photographies */
+.frame { position: relative; isolation: isolate; overflow: visible !important; }
+.frame::before { content: ""; position: absolute; inset: 14px -14px -14px 14px; border: 1px solid var(--gold); border-radius: var(--radius-lg, 14px); z-index: -1; pointer-events: none; }
+.frame picture, .frame img { border-radius: var(--radius-lg, 14px); }
+@media (max-width: 640px) { .frame::before { inset: 9px -7px -9px 9px; } }
+.media-card.frame figcaption { padding-top: 0.75rem; }
+
+/* Page contact : carte de visite complète du logo */
+.contact-card { margin: 0; }
+.contact-card-picture, .contact-card-img { display: block; width: 100%; height: auto; }
+.contact-card-img { box-shadow: 0 24px 50px -28px rgb(28 26 23 / 0.45); }
+.actions-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+@media (max-width: 560px) { .actions-row .btn { width: 100%; } }
+
+/* Bandeau sombre : losanges dorés très discrets */
+.cta-band {
+  background-image:
+    repeating-linear-gradient(45deg, rgb(201 162 74 / 0.12) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(-45deg, rgb(201 162 74 / 0.12) 0 1px, transparent 1px 34px),
+    linear-gradient(135deg, #24201b, #14110d);
+  border-radius: var(--radius-lg, 14px);
+}
+.cta-band h2 { font-size: clamp(1.7rem, 1.2rem + 2vw, 2.6rem); max-width: 22ch; }
+
+/* Pied de page : filet d'or et losanges */
+.site-footer { position: relative; }
+.site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(to right, #8a6522, #e0bb67 50%, #8a6522); }
+
+/* Catalogue : filtres en pilules plus fines */
+.filter-btn { font-weight: 650; letter-spacing: 0.02em; }
+
+
+/* =============================================================================
+   MOTION DESIGN — décor ancré (losanges du logo, couronne, piliers et fenêtres
+   du bâtiment), apparitions discrètes. Uniquement transform / opacity.
+   ============================================================================= */
+:root { --motif-o: 0.34; }
+:root[data-theme="dark"] { --motif-o: 0.46; }
+.section--sunken { background: color-mix(in srgb, var(--bg-sunken) 78%, transparent); }
+
+.bg-motif { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: layout paint; }
+.motif-parallax { position: absolute; inset: 0; transform: translate3d(0, calc(var(--sy, 0) * -0.05px), 0); will-change: transform; }
+.motif-orbit { position: absolute; right: -24vmin; top: -6vmin; width: max(92vmin, 540px); aspect-ratio: 1; color: var(--gold); opacity: var(--motif-o); }
+.motif-ring { position: absolute; display: block; will-change: transform; }
+.motif-ring--a { inset: 0; width: 100%; height: 100%; animation: motif-cw 300s linear infinite; }
+.motif-ring--b { inset: 0; width: 100%; height: 100%; animation: motif-ccw 220s linear infinite; }
+@keyframes motif-cw { to { transform: rotate(360deg); } }
+@keyframes motif-ccw { to { transform: rotate(-360deg); } }
+
+.motif-crown { position: absolute; left: max(-6vmin, -40px); bottom: -2vmin; width: min(46vmin, 380px); height: auto; opacity: calc(var(--motif-o) * 0.9); animation: motif-float 16s ease-in-out infinite alternate; will-change: transform; }
+@keyframes motif-float { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-18px) rotate(2deg); } }
+
+.motif-building { position: absolute; right: 3.5vw; top: 0; bottom: 0; width: 64px; opacity: var(--motif-o); display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 22px 14px; }
+.motif-pillar { grid-column: 1 / -1; justify-self: center; width: 6px; height: 26vh; background: #c43b3b; opacity: 0.55; border-radius: 2px; }
+.motif-win { height: 26px; border: 1px solid #3f8f4f; border-radius: 2px; animation: motif-win 9s ease-in-out infinite; }
+.motif-win:nth-of-type(2) { animation-delay: -2s; } .motif-win:nth-of-type(3) { animation-delay: -4s; }
+.motif-win:nth-of-type(4) { animation-delay: -6s; } .motif-win:nth-of-type(5) { animation-delay: -1s; } .motif-win:nth-of-type(6) { animation-delay: -7s; }
+@keyframes motif-win { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; background: color-mix(in srgb, #3f8f4f 25%, transparent); } }
+@media (max-width: 860px) {
+  .motif-orbit { right: -48vmin; top: 4vh; width: 130vmin; }
+  .motif-building { display: none; }
+  .motif-crown { width: 44vmin; left: -8vmin; }
+}
+
+/* Hero : losanges dorés qui tournent lentement au-dessus de la photo */
+.hero-pro::before, .hero-pro::after {
+  content: ""; position: absolute; z-index: 0; pointer-events: none; aspect-ratio: 1; border: 1px solid rgb(236 212 156 / 0.4);
+  right: 5vw; top: 16%; width: min(62vmin, 520px); transform: rotate(45deg); animation: hero-dia 120s linear infinite; will-change: transform;
+}
+.hero-pro::after { width: min(40vmin, 340px); right: calc(5vw + min(11vmin, 90px)); top: calc(16% + min(11vmin, 90px)); border-color: rgb(236 212 156 / 0.28); animation-direction: reverse; animation-duration: 90s; }
+@keyframes hero-dia { from { transform: rotate(45deg); } to { transform: rotate(405deg); } }
+.hero-content { position: relative; z-index: 1; }
+@media (max-width: 860px) {
+  .hero-pro::before { right: -22vw; top: 10%; width: 80vw; }
+  .hero-pro::after { right: -6vw; top: calc(10% + 16vw); width: 50vw; }
+}
+
+/* CTA : grand losange en rotation lente */
+.cta-band > * { position: relative; z-index: 1; }
+.cta-band::after { content: ""; position: absolute; z-index: 0; right: -60px; top: 50%; width: 320px; aspect-ratio: 1; margin-top: -160px; border: 1px solid rgb(224 187 103 / 0.35); animation: hero-dia 100s linear infinite; pointer-events: none; }
+
+/* Barre de lecture */
+.scroll-progress { position: fixed; left: 0; top: 0; height: 2px; width: 100%; z-index: 120; pointer-events: none; background: linear-gradient(90deg, #8a6522, #e0bb67); transform: scaleX(var(--p, 0)); transform-origin: left; }
+
+/* Apparitions : images qui se posent, lignes d'index, filet d'or qui se trace */
+html.reveal-on picture[data-reveal] { display: block; overflow: hidden; }
+html.reveal-on picture[data-reveal] img { transform: scale(1.07); transition: transform 1.5s var(--ease-out); }
+html.reveal-on picture[data-reveal].is-in img { transform: none; }
+html.reveal-on .eyebrow::before { transform: scaleX(0); transform-origin: left; transition: transform 0.9s var(--ease-out) 0.2s; }
+html.reveal-on .is-vis .eyebrow::before, html.reveal-on .eyebrow.is-vis::before { transform: scaleX(1); }
+.hero-pro .eyebrow::before { animation: line-in 1s var(--ease-out) 0.5s both; }
+@keyframes line-in { from { transform: scaleX(0); transform-origin: left; } to { transform: scaleX(1); transform-origin: left; } }
+
+/* Boutons : reflet doré au survol (pointeurs précis uniquement) */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.3) 50%, transparent 70%); transform: translateX(-130%); pointer-events: none; }
+@media (hover: hover) { .btn-primary:hover::after { transform: translateX(130%); transition: transform 0.9s var(--ease-out); } }
+
+/* Transitions entre pages (Chrome Android / ordinateur ; ignoré ailleurs) */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+.quickbar { view-transition-name: quickbar; }
+.page-watermark { view-transition-name: watermark; }
+.bg-motif { view-transition-name: motif; }
+::view-transition-old(root) { animation: vt-out 0.22s var(--ease) both; }
+::view-transition-new(root) { animation: vt-in 0.42s var(--ease-out) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .motif-ring, .motif-crown, .motif-win, .hero-pro::before, .hero-pro::after, .cta-band::after, .hero-pro .eyebrow::before { animation: none !important; }
+  .motif-parallax { transform: none; }
+  .btn-primary::after { display: none; }
+  .scroll-progress { display: none; }
+  @view-transition { navigation: none; }
+  html.reveal-on picture[data-reveal] img { transform: none; transition: none; }
+}
+:root[data-comfort="high"] .bg-motif { display: none; }
+.hero-pro { overflow: hidden; overflow: clip; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } .split-media { order: -1; } .split-img { aspect-ratio: 4 / 3.4; } }
+/* Réglage final : décor plus discret derrière le texte */
+:root { --motif-o: 0.28; }
+:root[data-theme="dark"] { --motif-o: 0.34; }
+.motif-crown { opacity: calc(var(--motif-o) * 0.6); left: max(-12vmin, -90px); }
