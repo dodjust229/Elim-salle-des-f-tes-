@@ -1,0 +1,140 @@
+<%- include('../partials/head', { t: t, meta: meta, lang: lang }) %>
+<%- include('../partials/header', { t: t, lang: lang, page: page }) %>
+
+<main id="main">
+  <div class="page-head">
+    <div class="container">
+      <span class="eyebrow"><%= t('catalogue.eyebrow') %></span>
+      <h1><%= t('catalogue.title') %></h1>
+      <p class="lead"><%= t('catalogue.lead') %></p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <!-- Onglets mobiles pour filtrer rapidement par espace -->
+      <div class="catalogue-tabs" role="tablist" aria-label="<%= t('catalogue.title') %>">
+        <button type="button" class="cat-tab" role="tab" aria-selected="true" data-space-tab="all"><%= t('catalogue.allSpacesTab') %></button>
+        <% catalog.SPACES.forEach(function(space){ %>
+          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-space-tab="<%= space.id %>">
+            <%= t('catalogue.spaces.' + space.key + '.name') %>
+          </button>
+        <% }); %>
+      </div>
+
+      <% catalog.SPACES.forEach(function(space){ %>
+      <article class="space-block" id="space-<%= space.id %>" data-space-block="<%= space.id %>">
+        <div class="space-header">
+          <div class="space-header-copy">
+            <div class="space-badges">
+              <span class="badge"><%= t('catalogue.spaces.' + space.key + '.floorTag') %></span>
+              <span class="badge badge--green tabular-num"><%= t('catalogue.capacityPrefix') %> <%= space.capacityDisplay %> <%= t('catalogue.capacityUnit') %></span>
+              <% if (space.climateControl === 'included') { %>
+                <span class="badge badge--gold"><%= t('catalogue.climate.included') %></span>
+              <% } else if (space.climateControl === 'outdoor') { %>
+                <span class="badge"><%= t('catalogue.climate.outdoor') %></span>
+              <% } else { %>
+                <span class="badge"><%= t('catalogue.climate.to_confirm') %></span>
+              <% } %>
+            </div>
+            <h2><%= t('catalogue.spaces.' + space.key + '.name') %></h2>
+            <p class="lead"><%= t('catalogue.spaces.' + space.key + '.shortDesc') %></p>
+          </div>
+        </div>
+
+        <% if (space.options.length > 1) { %>
+          <!-- Sélecteur d'option sur mobile pour comparer facilement -->
+          <div class="option-switch-mobile" data-option-switcher role="tablist" aria-label="<%= t('catalogue.spaces.' + space.key + '.name') %>">
+            <% space.options.forEach(function(opt, idx){ %>
+              <button type="button" class="opt-tab" role="tab" aria-selected="<%= idx === 0 ? 'true' : 'false' %>" data-opt-target="<%= opt.id %>">
+                <%= t('catalogue.options.' + opt.key) %> · <%= formatPrice(opt.price) %>
+              </button>
+            <% }); %>
+          </div>
+        <% } %>
+
+        <div class="options-compare<%= space.options.length === 1 ? ' options-compare--single' : '' %>">
+          <% space.options.forEach(function(opt, idx){ %>
+          <section class="formula-card<%= idx === 0 ? ' formula-card--featured' : '' %>" data-opt-card="<%= opt.id %>">
+            <div>
+              <div class="formula-head">
+                <div class="formula-title-row">
+                  <h3><%= t('catalogue.options.' + opt.key) %></h3>
+                  <% if (opt.provisional) { %>
+                    <span class="badge badge--gold"><%= t('catalogue.provisionalBadge') %></span>
+                  <% } %>
+                </div>
+                <div class="formula-price-row">
+                  <span class="price-prefix"><%= t('catalogue.fromLabel') %></span>
+                  <span class="price-value"><%= formatPrice(opt.price) %></span>
+                </div>
+              </div>
+
+              <div style="margin-top:1.25rem">
+                <p class="formula-subtitle"><%= t('catalogue.includedTitle') %></p>
+                <ul class="included-list">
+                  <% opt.includedKeys.forEach(function(incKey){ %>
+                  <li>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span><%= t('catalogue.included.' + incKey) %></span>
+                  </li>
+                  <% }); %>
+                </ul>
+              </div>
+            </div>
+
+            <a class="btn btn-primary btn-block" href="/<%= lang %>/booking?space=<%= encodeURIComponent(space.id) %>&amp;option=<%= encodeURIComponent(opt.id) %>">
+              <%= t('actions.selectFormula') %>
+            </a>
+          </section>
+          <% }); %>
+
+          <% if (space.photosStatus === 'coming_soon') { %>
+          <div class="esplanade-placeholder" aria-label="<%= t('catalogue.esplanadePlaceholder.title') %>">
+            <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8.5" cy="10" r="1.5" fill="currentColor"/><path d="M4 17l5-4 4 3 3-2 4 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            <h3><%= t('catalogue.esplanadePlaceholder.title') %></h3>
+            <p><%= t('catalogue.esplanadePlaceholder.text') %></p>
+          </div>
+          <% } %>
+        </div>
+      </article>
+      <% }); %>
+
+      <!-- Conditions communes -->
+      <div class="conditions-panel" aria-label="<%= t('catalogue.conditionsTitle') %>">
+        <div class="cond-item">
+          <span class="cond-label"><%= t('catalogue.standardDurationLabel') %></span>
+          <span class="cond-val tabular-num"><%= t('catalogue.standardDurationValue') %></span>
+        </div>
+        <div class="cond-item">
+          <span class="cond-label"><%= t('catalogue.extraHourLabel') %></span>
+          <span class="cond-val tabular-num"><%= formatPrice(catalog.COMMON_CONDITIONS.extraHourPrice) %></span>
+        </div>
+        <div class="cond-item">
+          <span class="cond-label"><%= t('catalogue.conditionsTitle') %></span>
+          <span class="cond-val" style="font-size:0.98rem;font-weight:600"><%= t('catalogue.indicativeNotice') %></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exemples de mises en place réelles (jamais présentés comme une formule commerciale) -->
+  <section class="section section--sunken">
+    <div class="container">
+      <div class="section-head">
+        <h2><%= t('catalogue.setupsTitle') %></h2>
+        <p class="lead"><%= t('catalogue.setupsText') %></p>
+      </div>
+      <div class="grid grid-2">
+        <% tableSetupItems.forEach(function(item){ %>
+        <figure class="media-card">
+          <%- img(item.id, { alt: t(item.altKey), className: 'media-picture', imgClass: 'media-img' }) %>
+          <figcaption><%= t('gallery.tableSetupCaption') %> — <%= t(item.altKey) %></figcaption>
+        </figure>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer', { t: t, lang: lang, page: page }) %>

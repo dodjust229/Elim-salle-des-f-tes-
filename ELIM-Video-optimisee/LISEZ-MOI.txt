@@ -1,0 +1,7 @@
+ELIM — médias fournis pour intégration au site
+
+Photos : classées par dossier d'origine (rez-de-chaussée, premier étage, bâtiment, galerie, logo, prospectus).
+Vidéos : deux fichiers originaux et une version optimisée du troisième (portrait 360x640), destinée à alléger le dépôt GitHub.
+
+Important : ces archives contiennent les médias, pas le code source du site. Décompresser avant intégration dans le projet.
+Ne pas utiliser la photo de capture montrant une voiture. Vérifier les légendes et l'affectation des photos de la galerie avant publication.
