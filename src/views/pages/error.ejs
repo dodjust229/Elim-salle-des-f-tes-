@@ -1,15 +1,22 @@
-<%- include('../partials/head', { t: t, meta: meta, lang: lang }) %>
-<%- include('../partials/header', { t: t, lang: lang, page: page }) %>
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
 
 <main id="main">
   <section class="error-page">
     <div class="container">
       <p class="error-code" aria-hidden="true"><%= status %></p>
-      <h1><%= t('notFound.title') %></h1>
-      <p><%= t('notFound.text') %></p>
-      <a class="btn btn-primary" href="/<%= lang %>/"><%= t('notFound.cta') %></a>
+      <h1><%= t('errorPage.' + reason + '.title') %></h1>
+      <p><%= t('errorPage.' + reason + '.text') %></p>
+      <div class="actions-row actions-row--center">
+        <% if (reason === 'csrf') { %>
+        <a class="btn btn-primary" href="/<%= lang %>/booking"><%= t('errorPage.csrf.cta') %></a>
+        <% } else { %>
+        <a class="btn btn-primary" href="/<%= lang %>/"><%= t('notFound.cta') %></a>
+        <% } %>
+        <a class="btn btn-outline" href="tel:<%= business.phones.primary.tel %>"><%= t('actions.call') %> · <%= business.phones.primary.display %></a>
+      </div>
     </div>
   </section>
 </main>
 
-<%- include('../partials/footer', { t: t, lang: lang, page: page }) %>
+<%- include('../partials/footer') %>

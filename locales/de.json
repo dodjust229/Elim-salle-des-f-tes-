@@ -3,7 +3,8 @@
     "code": "de",
     "name": "Deutsch",
     "htmlLang": "de",
-    "dir": "ltr"
+    "dir": "ltr",
+    "ogLocale": "de_DE"
   },
   "meta": {
     "siteName": "ELIM Salle des Fêtes",
@@ -24,7 +25,8 @@
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen",
     "mainNav": "Hauptnavigation",
-    "skipToContent": "Zum Hauptinhalt springen"
+    "skipToContent": "Zum Hauptinhalt springen",
+    "about": "Über uns"
   },
   "actions": {
     "book": "Buchungsanfrage stellen",
@@ -40,7 +42,8 @@
     "learnMore": "Mehr erfahren",
     "whatsapp": "WhatsApp",
     "bookShort": "Anfragen",
-    "itinerary": "Route"
+    "itinerary": "Route",
+    "seeCatalogue": "Zum Katalog"
   },
   "theme": {
     "label": "Darstellung",
@@ -65,14 +68,12 @@
       "title": "Ein Saal für Ihre schönsten Anlässe",
       "subtitle": "Hochzeiten, Geburtstage, Taufen, Galadinner, Konferenzen und Firmenveranstaltungen: ELIM Salle des Fêtes empfängt Sie in Cotonou, nur wenige Schritte vom Strand entfernt.",
       "primary": "Buchungsanfrage stellen",
-      "secondary": "Galerie ansehen",
-      "fact1": "Rue SOBETEX, nur wenige Schritte vom Strand",
-      "fact2": "Hochzeiten, Empfänge und Firmenveranstaltungen",
-      "badge": "Cotonou · Benin"
+      "secondary": "Galerie ansehen"
     },
     "intro": {
       "title": "Ein Ort, der zum Empfangen geschaffen ist",
-      "text": "In der SOBETEX-Straße gelegen, der vorletzten Straße vor dem Strand, empfängt ELIM Salle des Fêtes Ihre privaten, familiären und beruflichen Veranstaltungen in einem gepflegten Rahmen. Wir begleiten Sie bei der Organisation Ihres Empfangs – vom ersten Kontakt bis zum großen Tag."
+      "text": "In der SOBETEX-Straße gelegen, der vorletzten Straße vor dem Strand, empfängt ELIM Salle des Fêtes Ihre privaten, familiären und beruflichen Veranstaltungen in einem gepflegten Rahmen. Wir begleiten Sie bei der Organisation Ihres Empfangs – vom ersten Kontakt bis zum großen Tag.",
+      "eyebrow": "Willkommen bei ELIM"
     },
     "highlights": {
       "title": "Was ELIM auszeichnet",
@@ -96,51 +97,100 @@
       ]
     },
     "eventsTeaser": {
-      "title": "Ein Anlass für jeden Rahmen",
-      "text": "Hochzeiten und Zeremonien, Geburtstage, Taufen und Familienfeiern, Galadinner, Konferenzen und Firmenveranstaltungen: entdecken Sie die Anlässe, die wir ausrichten."
+      "title": "Für jeden Anlass die passende Feier",
+      "text": "Wählen Sie Ihre Veranstaltungsart, um die passenden Fotos zu sehen, sofern vorhanden."
     },
     "galleryTeaser": {
-      "title": "Entdecken Sie den Saal in Bildern",
-      "text": "Durchstöbern Sie die Galerie, um die Räume und Dekorationen des Hauses zu entdecken."
+      "title": "Der Saal in Bildern",
+      "text": "Echte Fotos der Räume von ELIM, eingedeckt für Empfänge."
     },
     "cta": {
       "title": "Bereit, Ihre Veranstaltung zu planen?",
-      "text": "Senden Sie uns Ihre Buchungsanfrage: Wir melden uns bei Ihnen, um darüber zu sprechen. Eine Anfrage ist keine bestätigte Buchung."
+      "text": "Senden Sie uns Ihre Anfrage: Wir prüfen die Verfügbarkeit und melden uns, um alles zu besprechen. Eine Anfrage ist keine bestätigte Reservierung."
     },
-    "venueTeaser": {
-      "title": "Ein Gebäude zum Empfangen",
-      "text": "Eine moderne Fassade, eingerichtete Empfangsräume und eine gut erreichbare Lage in Cotonou. Entdecken Sie den Saal und seine Umgebung in Bildern."
+    "spaces": {
+      "title": "Drei Räume für Ihre Gäste",
+      "text": "Zwei klimatisierte Säle und eine Außenterrasse für 150 bis 300 Gäste, mit Paketen passend zu Ihrem Empfang."
     }
   },
   "venue": {
     "metaTitle": "Raumkatalog — ELIM Salle des Fêtes Cotonou",
     "metaDescription": "Die Räume von ELIM Salle des Fêtes in Cotonou: klimatisiertes Erdgeschoss für 200 Personen, klimatisierter erster Stock für 150 Personen und eine Esplanade im Freien für 200 bis 300 Personen. SOBETEX-Straße, nahe dem Strand.",
     "title": "Raumkatalog",
-    "lead": "Drei Empfangsräume in Cotonou: zwei klimatisierte Säle und eine Esplanade im Freien, für Ihre privaten, familiären und beruflichen Veranstaltungen.",
-    "sections": [
-      {
-        "title": "Ein Rahmen in Cotonou",
-        "text": "Das Haus liegt in der SOBETEX-Straße, der vorletzten Straße vor dem Strand. Diese Lage erleichtert Ihren Gästen den Zugang und bietet einen angenehmen Rahmen nahe der Küste."
+    "lead": "Zwei klimatisierte Säle und eine Außenterrasse in Cotonou. Vergleichen Sie Kapazitäten, enthaltene Leistungen und Einstiegspreise.",
+    "jumpLabel": "Direkt zu einem Raum",
+    "spaces": {
+      "ground": {
+        "name": "Erdgeschoss",
+        "tagline": "Der große klimatisierte Saal für bis zu 200 Gäste.",
+        "text": "Geräumig und hell: Der Saal im Erdgeschoss empfängt Hochzeiten, Galas und große Feiern. Runde Tische, Tischwäsche und Dekoration passen sich der Stimmung Ihrer Veranstaltung an."
       },
-      {
-        "title": "Für Ihre Empfänge",
-        "text": "Unsere Räume empfangen Zeremonien und Empfänge verschiedener Art: Hochzeiten, Geburtstage, Taufen, Familienfeiern, Galadinner, Konferenzen und Firmenveranstaltungen."
+      "first": {
+        "name": "Erster Stock",
+        "tagline": "Ein intimerer klimatisierter Saal für bis zu 150 Gäste.",
+        "text": "Der erste Stock eignet sich für Familienfeiern, Kommunionen, Geburtstage und mittelgroße Empfänge in einem hellen, gepflegten Rahmen."
       },
-      {
-        "title": "Persönliche Begleitung",
-        "text": "Jede Veranstaltung ist anders. Wir sprechen mit Ihnen über Ihr Projekt, um Sie bestmöglich zu beraten. Kontaktieren Sie uns telefonisch oder per E-Mail bei Fragen."
+      "esplanade": {
+        "name": "Außenterrasse",
+        "tagline": "Ein Bereich unter freiem Himmel für 200 bis 300 Gäste.",
+        "text": "Die Außenterrasse bietet Platz für viele Gäste im Freien. Fotos dieses Bereichs folgen in Kürze: Kontaktieren Sie uns für weitere Informationen oder eine Besichtigung.",
+        "whatsapp": "Guten Tag ELIM, ich hätte gerne Informationen zur Außenterrasse."
       }
-    ],
-    "note": "Klimatisiertes Erdgeschoss: 200 Personen. Klimatisierter erster Stock: 150 Personen. Esplanade im Freien: 200 bis 300 Personen. Standarddauer einer Veranstaltung: 7 Stunden.",
-    "figureCaption": "Fassade des ELIM Festsaals, Rue SOBETEX in Cotonou.",
-    "galleryTitle": "Das Haus und seine Umgebung",
-    "galleryText": "Einige Ansichten des Gebäudes, vom Schild bis zum Eingang."
+    },
+    "labels": {
+      "capacity": "Kapazität",
+      "setting": "Rahmen",
+      "guests": "Gäste",
+      "guestsShort": "Pers.",
+      "airConditioned": "Klimatisierter Saal",
+      "outdoor": "Im Freien",
+      "from": "Ab",
+      "viewPhotos": "Fotos ansehen",
+      "photosSoon": "Fotos der Außenterrasse folgen",
+      "requestSpace": "Diesen Raum anfragen",
+      "askWhatsapp": "Per WhatsApp anfragen"
+    },
+    "formulas": {
+      "essential": "Basispaket",
+      "complete": "Komplettpaket",
+      "single": "Terrassenpaket"
+    },
+    "inclusions": {
+      "linens": "Tischdecken und Stuhlhussen",
+      "sound": "Komplette Beschallung",
+      "lighting": "Lichteffekte",
+      "tableware": "Teller und Besteck"
+    },
+    "priceNote": {
+      "title": "Einstiegspreise, Konditionen nach Absprache",
+      "text": "Die angegebenen Beträge sind Ab-Preise. Die Konditionen werden je nach Art der Veranstaltung, Datum und Ihren Wünschen besprochen: Sprechen wir darüber.",
+      "short": "Unverbindliche Einstiegspreise: Die Konditionen werden je nach Veranstaltung und Bedarf besprochen."
+    },
+    "conditions": {
+      "duration": "Standarddauer einer Veranstaltung: {hours} Stunden.",
+      "extraHour": "Zusätzliche Stunde: {price}."
+    },
+    "compare": {
+      "short": "Vergleichen",
+      "title": "Die Räume im Vergleich",
+      "lead": "Kapazität, Rahmen, Leistungen und Einstiegspreis auf einen Blick.",
+      "caption": "Vergleich der drei Räume von ELIM Salle des Fêtes",
+      "space": "Raum",
+      "yes": "Inklusive",
+      "formula": "Komplettpaket",
+      "no": "Nicht enthalten",
+      "note": "„Komplettpaket“: Leistung im höheren Paket des Raums enthalten."
+    },
+    "cta": {
+      "title": "Interesse an einem Raum?",
+      "text": "Nennen Sie uns Datum, Gästezahl und gewünschten Raum: Wir antworten mit Verfügbarkeit und Konditionen."
+    }
   },
   "events": {
     "metaTitle": "Veranstaltungen — ELIM Salle des Fêtes",
     "metaDescription": "Hochzeiten, Geburtstage, Taufen, Galadinner, Konferenzen und Firmenveranstaltungen: die Anlässe bei ELIM Salle des Fêtes in Cotonou.",
     "title": "Veranstaltungen",
-    "lead": "ELIM Salle des Fêtes empfängt private, familiäre und berufliche Veranstaltungen. Hier sind die wichtigsten Anlässe, für die unser Saal gebucht wird.",
+    "lead": "ELIM empfängt private, familiäre und geschäftliche Veranstaltungen. Wählen Sie einen Anlass, um die passenden Fotos zu sehen, sofern vorhanden.",
     "items": [
       {
         "title": "Hochzeiten und Zeremonien",
@@ -168,8 +218,16 @@
       }
     ],
     "cta": "Ihre Veranstaltung ist nicht in dieser Liste? Kontaktieren Sie uns, um darüber zu sprechen.",
-    "galleryTitle": "Für Ihre Empfänge gedeckte Säle",
-    "galleryText": "Runde Tische, Tischdecken und Dekorationen: ein Einblick in die Empfangsatmosphäre."
+    "card": {
+      "photos": "Fotos ansehen",
+      "gallery": "Zur Galerie"
+    },
+    "galleryNote": "Wenn wir von einer Veranstaltungsart noch keine Fotos haben, öffnet die Karte die gesamte Galerie.",
+    "spaces": {
+      "eyebrow": "Unsere Räume",
+      "title": "Der passende Raum für jeden Empfang",
+      "text": "Von 150 Gästen im ersten Stock bis zu 300 Gästen auf der Außenterrasse: Jeder Raum hat seine Kapazität und seine Pakete."
+    }
   },
   "decorations": {
     "metaTitle": "Dekorationen — ELIM Salle des Fêtes",
@@ -198,23 +256,16 @@
   },
   "gallery": {
     "metaTitle": "Galerie — ELIM Salle des Fêtes",
-    "metaDescription": "Fotogalerie von ELIM Salle des Fêtes in Cotonou: Räume, Dekorationen und Empfangsatmosphären.",
+    "metaDescription": "Echte Fotos von ELIM Salle des Fêtes in Cotonou: Erdgeschoss, erster Stock, Empfangsdekorationen und Gebäude.",
     "title": "Galerie",
-    "lead": "Entdecken Sie den Saal und seine Dekorationen in Bildern. Klicken Sie auf ein Foto, um es zu vergrößern.",
+    "lead": "Echte Fotos unserer Räume. Filtern Sie nach Raum oder Anlass und tippen Sie auf ein Foto, um es zu vergrößern.",
     "filters": {
       "all": "Alle",
-      "venue": "Der Saal",
-      "decorations": "Dekorationen",
-      "events": "Veranstaltungen"
-    },
-    "items": {
-      "facadeCour": "Fassade des ELIM Festsaals mit gepflastertem Hof in Cotonou",
-      "facadeEnseigne": "Gebäudefassade und ELIM-Schild mit Parkplatz",
-      "facadeEntree": "Seiteneingang und Fassade des ELIM-Gebäudes",
-      "salleBlancOr": "Empfangssaal in Weiß und Gold gedeckt, runde Tische und überzogene Stühle",
-      "salleBleuBlanc": "Saal in Blau und Weiß dekoriert, Ballongirlanden und marineblaue Tischläufer",
-      "salleRoseBleuCiel": "Saal in Rosa und Himmelblau dekoriert, Drapierungen und geschmückte Säulen",
-      "tableHonneur": "Ehrentisch in Silber und Gold mit goldenem Kandelaber und Blumen"
+      "decorations": "Dekorationen und Empfänge",
+      "ground": "Erdgeschoss",
+      "first": "Erster Stock",
+      "family": "Familienfeiern",
+      "building": "Das Gebäude"
     },
     "lightbox": {
       "label": "Bildbetrachter",
@@ -224,33 +275,45 @@
       "counter": "Bild {current} von {total}",
       "hint": "Verwenden Sie die Pfeiltasten zum Navigieren und Escape zum Schließen."
     },
-    "empty": "Fotografien des Hauses werden in Kürze hinzugefügt."
+    "filtersLabel": "Fotos filtern",
+    "intros": {
+      "all": "Alle Fotos des Hauses.",
+      "ground": "Der klimatisierte Saal im Erdgeschoss für bis zu 200 Gäste.",
+      "first": "Der klimatisierte Saal im ersten Stock für bis zu 150 Gäste.",
+      "decorations": "Eingedeckte Tische, Buffets und Dekorationen für Empfänge.",
+      "family": "Familien- und religiöse Feiern: der erste Stock, eingedeckt für eine Erstkommunion.",
+      "building": "Das ELIM-Gebäude in der SOBETEX-Straße, Cotonou."
+    },
+    "footerText": "Gefällt Ihnen ein Ambiente? Erzählen Sie uns von Ihrem Vorhaben."
   },
   "booking": {
     "metaTitle": "Buchungsanfrage — ELIM Salle des Fêtes",
     "metaDescription": "Senden Sie eine Buchungsanfrage für Ihre Veranstaltung bei ELIM Salle des Fêtes, Cotonou. Eine Anfrage ist keine bestätigte Buchung.",
     "title": "Buchungsanfrage",
-    "lead": "Füllen Sie dieses Formular aus, um uns Ihr Projekt mitzuteilen. Wir kontaktieren Sie, um darüber zu sprechen. Eine Buchungsanfrage ist keine bestätigte Buchung.",
+    "lead": "Beschreiben Sie Ihr Vorhaben in wenigen Feldern. WhatsApp öffnet sich mit Ihrer vorausgefüllten Anfrage; wir melden uns, um die Verfügbarkeit zu bestätigen. Eine Anfrage ist keine bestätigte Reservierung.",
     "form": {
       "name": "Vollständiger Name",
       "namePlaceholder": "Ihr Vor- und Nachname",
       "phone": "Telefon",
       "phonePlaceholder": "+229 00 00 00 00",
       "phoneHint": "Geben Sie die Ländervorwahl an, zum Beispiel +229.",
-      "email": "E-Mail (optional)",
+      "email": "E-Mail",
       "emailPlaceholder": "sie@beispiel.com",
       "eventType": "Art der Veranstaltung",
       "eventTypePlaceholder": "Wählen Sie eine Art der Veranstaltung",
       "eventDate": "Datum der Veranstaltung",
       "guestCount": "Anzahl der Gäste",
       "guestCountPlaceholder": "Z. B. 120",
-      "message": "Nachricht (optional)",
+      "message": "Nachricht",
       "messagePlaceholder": "Beschreiben Sie Ihr Projekt, Ihre Wünsche oder Ihre Fragen.",
       "messageHint": "Maximal 1.000 Zeichen.",
       "consent": "Ich stimme zu, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden, gemäß der",
       "consentLink": "Datenschutzerklärung",
       "required": "Pflichtfeld",
-      "optional": "optional"
+      "optional": "optional",
+      "space": "Gewünschter Raum",
+      "spacePlaceholder": "Raum wählen",
+      "spaceHint": "Optional: Wir beraten Sie gerne."
     },
     "eventTypes": {
       "wedding": "Hochzeit / Zeremonie",
@@ -273,7 +336,8 @@
       "generic": "Ein Fehler ist aufgetreten. Bitte prüfen Sie die markierten Felder.",
       "rateLimit": "Es wurden zu viele Anfragen gesendet. Bitte versuchen Sie es in einigen Minuten erneut.",
       "server": "Ihre Anfrage konnte derzeit nicht gespeichert werden. Bitte versuchen Sie es erneut oder rufen Sie uns an.",
-      "summary": "Bitte korrigieren Sie die folgenden Felder:"
+      "summary": "Bitte korrigieren Sie die folgenden Felder:",
+      "space": "Wählen Sie einen Raum aus der Liste oder lassen Sie das Feld leer."
     },
     "success": {
       "title": "Anfrage erhalten",
@@ -283,13 +347,28 @@
     },
     "privacyNote": "WhatsApp öffnet sich mit Ihrer vorausgefüllten Anfrage. Prüfen Sie die Nachricht und tippen Sie auf Senden. Diese Website speichert diese Angaben nicht.",
     "whatsappIntro": "Guten Tag ELIM Salle des Fêtes, ich möchte eine Buchungsanfrage senden:",
-    "whatsappFooter": "Diese Anfrage ist keine bestätigte Buchung. Bitte kontaktieren Sie mich, um Verfügbarkeit und Einzelheiten zu klären."
+    "whatsappFooter": "Diese Anfrage ist keine bestätigte Buchung. Bitte kontaktieren Sie mich, um Verfügbarkeit und Einzelheiten zu klären.",
+    "spaces": {
+      "ground": "Erdgeschoss (200 Pers.)",
+      "first": "Erster Stock (150 Pers.)",
+      "esplanade": "Außenterrasse (200 bis 300 Pers.)",
+      "undecided": "Noch nicht entschieden"
+    },
+    "submitNote": "Sie werden zu WhatsApp weitergeleitet, um Ihre Nachricht zu prüfen und zu senden.",
+    "steps": {
+      "title": "So funktioniert es",
+      "items": [
+        "Sie füllen das Formular aus.",
+        "WhatsApp öffnet sich mit Ihrer vorausgefüllten Anfrage: Sie prüfen und senden sie.",
+        "ELIM prüft die Verfügbarkeit und meldet sich, um die Konditionen zu bestätigen."
+      ]
+    }
   },
   "contact": {
     "metaTitle": "Kontakt und Anfahrt — ELIM Salle des Fêtes",
     "metaDescription": "Kontaktieren Sie ELIM Salle des Fêtes in Cotonou: Adresse in der SOBETEX-Straße, Telefonnummern, E-Mail und Facebook.",
     "title": "Kontakt und Anfahrt",
-    "lead": "Wir sind für alle Fragen zu Ihrer Veranstaltung für Sie da.",
+    "lead": "Rufen Sie uns an oder schreiben Sie uns per WhatsApp oder E-Mail: Wir beantworten alle Fragen zu Ihrer Veranstaltung.",
     "address": {
       "title": "Adresse",
       "value": "Cotonou, SOBETEX-Straße, vorletzte Straße vor dem Strand",
@@ -297,8 +376,8 @@
     },
     "phones": {
       "title": "Telefon",
-      "value1": "+229 01 92 08 65 48",
-      "value2": "+229 01 67 67 46 81"
+      "primaryLabel": "Haupttelefon",
+      "secondaryLabel": "Zweittelefon"
     },
     "email": {
       "title": "E-Mail",
@@ -313,7 +392,9 @@
       "title": "Anfahrt",
       "text": "Das Haus liegt in der SOBETEX-Straße, der vorletzten Straße vor dem Strand, in Cotonou. Für eine genaue Wegbeschreibung kontaktieren Sie uns telefonisch."
     },
-    "cta": "Buchungsanfrage stellen"
+    "cta": "Buchungsanfrage stellen",
+    "whatsappMessage": "Guten Tag ELIM, ich hätte gerne Informationen zu einer Veranstaltung.",
+    "figureCaption": "Das ELIM-Gebäude in der SOBETEX-Straße, Cotonou."
   },
   "legal": {
     "metaTitle": "Impressum — ELIM Salle des Fêtes",
@@ -395,7 +476,8 @@
   },
   "brand": {
     "sub": "Festsaal · Cotonou",
-    "logoAlt": "Logo ELIM Festsaal"
+    "logoAlt": "Logo ELIM Festsaal",
+    "homeLabel": "ELIM Salle des Fêtes — Startseite"
   },
   "settings": {
     "title": "Einstellungen",
@@ -409,5 +491,99 @@
     "label": "Dekorationsstile",
     "prev": "Zurück",
     "next": "Weiter"
+  },
+  "media": {
+    "batimentFacade": "Fassade des ELIM-Gebäudes in Cotonou mit rotem Eingang und gepflastertem Hof",
+    "batimentEntree": "Haupteingang und Schild des ELIM-Gebäudes, SOBETEX-Straße",
+    "rdcSalle": "Erdgeschoss eingedeckt für einen Empfang: schwarze Tischdecken, transparente Stühle und Blumengestecke",
+    "rdcPerspective": "Blick ins Erdgeschoss: runde Tische mit schwarzen Tischdecken und transparenten Stühlen",
+    "rdcScene": "Erdgeschoss: runder Tisch und weiß bezogene Stühle vor einer marineblau drapierten Bühne",
+    "rdcTableMarine": "Runder Tisch im Erdgeschoss, weiße Stuhlhussen mit marineblauen Schleifen",
+    "rdcTableNoirOr": "Tisch mit schwarzer Tischdecke, goldenen Tellern und großem Rosenstrauß",
+    "etageSalle": "Erster Stock in Himmelblau für einen Empfang eingedeckt, Gesamtansicht",
+    "etagePerspective": "Erster Stock: runde Tische mit himmelblauen Tischdecken und transparenten Stühlen",
+    "etageCommunion": "Erster Stock: Ehrentisch und Dekoration einer Erstkommunionsfeier",
+    "etageTableHonneur": "Ehrentisch in Weiß und Himmelblau im ersten Stock",
+    "etageTableCharite": "Tisch „Charité“ in Blau eingedeckt im ersten Stock",
+    "etageTableBleue": "Runder Tisch mit himmelblauer Tischdecke und blauen Servietten im ersten Stock",
+    "etageTableLumiere": "Tisch im ersten Stock unter blauer Ambientebeleuchtung",
+    "etageVue": "Blick in den ersten Stock mit himmelblau eingedeckten Tischen",
+    "receptionEmeraudeSalle": "Saal in Weiß und Smaragdgrün eingedeckt, Buffet entlang der Wand",
+    "receptionEmeraudeTable": "Runder Tisch in Weiß mit smaragdgrünem Tischläufer und weißen Rosen",
+    "receptionEmeraudeFleurs": "Tisch in Weiß und Smaragdgrün mit Blumengesteck",
+    "receptionBuffet": "Buffet mit Warmhaltebehältern und transparenten Hauben",
+    "receptionCoeurs": "Tisch von oben: herzförmige Teller und rote Servietten",
+    "receptionCoeursTable": "Tisch mit pfirsichfarbener Tischdecke, herzförmigen Tellern und Rosenstrauß",
+    "decoBlancOr": "Festsaal in Weiß und Gold eingedeckt, runde Tische und bezogene Stühle",
+    "decoBleuBlanc": "Saal in Blau und Weiß dekoriert, mit Ballongirlanden und marineblauen Tischläufern",
+    "decoRoseBleuCiel": "Saal in Rosa und Himmelblau dekoriert, mit Stoffbahnen und geschmückten Säulen",
+    "decoArgentOr": "Ehrentisch in Silber und Gold mit goldenem Kerzenleuchter und Blumen"
+  },
+  "about": {
+    "metaTitle": "Über uns — ELIM Salle des Fêtes in Cotonou",
+    "metaDescription": "ELIM Salle des Fêtes in der SOBETEX-Straße, Cotonou: zwei klimatisierte Säle und eine Außenterrasse für private, familiäre und geschäftliche Veranstaltungen.",
+    "title": "Über ELIM",
+    "lead": "Ein Festsaal in Cotonou, gestaltet, um Ihre Gäste in einem gepflegten Rahmen zu empfangen.",
+    "story": {
+      "title": "Ein Ort für Ihre Empfänge",
+      "paragraphs": [
+        "ELIM Salle des Fêtes befindet sich in der SOBETEX-Straße, der vorletzten Straße vor dem Strand, in Cotonou. Das Gebäude vereint zwei klimatisierte Säle und eine Außenterrasse.",
+        "Hochzeiten, Geburtstage, Taufen und Kommunionen, Galadinner, Konferenzen oder Seminare: Jeder Raum passt sich Größe und Stil Ihrer Veranstaltung an."
+      ]
+    },
+    "values": {
+      "title": "Was wir Ihnen bieten",
+      "items": [
+        {
+          "title": "Ein Rahmen in Cotonou",
+          "text": "Eine Lage nahe der Küste, die Sie Ihren Gästen leicht beschreiben können."
+        },
+        {
+          "title": "Leistungen inklusive",
+          "text": "Tischdecken und Stuhlhussen, Beschallung und je nach Paket Lichteffekte, Teller und Besteck."
+        },
+        {
+          "title": "Ein direkter Ansprechpartner",
+          "text": "Wir sprechen mit Ihnen per Telefon, WhatsApp oder E-Mail, um Ihren Empfang vorzubereiten."
+        }
+      ]
+    },
+    "steps": {
+      "title": "So läuft eine Reservierung ab",
+      "lead": "Ein einfacher Ablauf, unverbindlich, bis ELIM die Reservierung bestätigt.",
+      "items": [
+        {
+          "title": "Ihre Anfrage",
+          "text": "Füllen Sie das Formular aus oder rufen Sie uns an: Datum, Gästezahl, gewünschter Raum."
+        },
+        {
+          "title": "Unsere Antwort",
+          "text": "Wir prüfen die Verfügbarkeit und besprechen Paket und Konditionen mit Ihnen."
+        },
+        {
+          "title": "Die Bestätigung",
+          "text": "Die Reservierung ist erst verbindlich, wenn ELIM sie zu den vereinbarten Konditionen bestätigt hat."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Entdecken Sie ELIM"
+    }
+  },
+  "errorPage": {
+    "metaTitle": "Ein Fehler ist aufgetreten — ELIM Salle des Fêtes",
+    "csrf": {
+      "title": "Die Formularseite ist abgelaufen",
+      "text": "Aus Sicherheitsgründen muss das Formular vor dem Senden neu geladen werden. Ihre Angaben wurden nicht übermittelt.",
+      "cta": "Formular neu laden"
+    },
+    "server": {
+      "title": "Ein Fehler ist aufgetreten",
+      "text": "Die Seite konnte nicht angezeigt werden. Bitte versuchen Sie es gleich noch einmal oder rufen Sie uns an."
+    },
+    "request": {
+      "title": "Ungültige Anfrage",
+      "text": "Die Anfrage konnte nicht verarbeitet werden. Kehren Sie zur Startseite zurück oder kontaktieren Sie uns direkt."
+    }
   }
 }

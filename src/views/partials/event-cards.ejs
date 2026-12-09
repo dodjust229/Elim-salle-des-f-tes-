@@ -1,0 +1,13 @@
+<%# Cartes événementielles cliquables : filtre de galerie réel ou galerie complète. %>
+<ul class="event-grid" role="list">
+  <% events.forEach(function (ev) { %>
+  <li>
+    <a class="event-card" href="<%= ev.href %>">
+      <span class="event-icon" aria-hidden="true"><%- include('event-icon', { key: ev.key }) %></span>
+      <span class="event-title"><%= ev.title %></span>
+      <span class="event-text"><%= ev.text %></span>
+      <span class="event-more"><%= ev.category ? t('events.card.photos') : t('events.card.gallery') %> <span aria-hidden="true">→</span></span>
+    </a>
+  </li>
+  <% }); %>
+</ul>

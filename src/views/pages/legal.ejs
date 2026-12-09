@@ -1,5 +1,5 @@
-<%- include('../partials/head', { t: t, meta: meta, lang: lang }) %>
-<%- include('../partials/header', { t: t, lang: lang, page: page }) %>
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
 
 <main id="main">
   <div class="page-head">
@@ -10,7 +10,7 @@
 
   <section class="section">
     <div class="container">
-      <div class="prose" style="max-width:72ch">
+      <div class="prose">
         <% t('legal.sections').forEach(function(s){ %>
           <h2><%= s.title %></h2>
           <p><%= s.text %></p>
@@ -20,4 +20,4 @@
   </section>
 </main>
 
-<%- include('../partials/footer', { t: t, lang: lang, page: page }) %>
+<%- include('../partials/footer') %>

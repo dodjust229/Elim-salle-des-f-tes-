@@ -1,5 +1,5 @@
-<%- include('../partials/head', { t: t, meta: meta, lang: lang }) %>
-<%- include('../partials/header', { t: t, lang: lang, page: page }) %>
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
 
 <main id="main">
   <div class="page-head">
@@ -10,55 +10,60 @@
     </div>
   </div>
 
-  <section class="section">
+  <section class="section section--tight" data-gallery data-active="<%= activeCategory %>">
     <div class="container">
-      <% if (galleryItems && galleryItems.length) { %>
-        <div class="gallery-filters" role="group" aria-label="<%= t('gallery.title') %>">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true"><%= t('gallery.filters.all') %></button>
-          <button type="button" class="filter-btn" data-filter="venue" aria-pressed="false"><%= t('gallery.filters.venue') %></button>
-          <button type="button" class="filter-btn" data-filter="decorations" aria-pressed="false"><%= t('gallery.filters.decorations') %></button>
-        </div>
+      <nav class="gallery-filters" aria-label="<%= t('gallery.filtersLabel') %>">
+        <a class="filter-btn" href="/<%= lang %>/gallery" data-filter="all"<%- activeCategory === 'all' ? ' aria-current="true"' : '' %>><%= t('gallery.filters.all') %> <span class="filter-count"><%= galleryPhotos.length %></span></a>
+        <% galleryCategories.forEach(function (c) { %>
+        <a class="filter-btn" href="/<%= lang %>/gallery?cat=<%= c.id %>" data-filter="<%= c.id %>"<%- activeCategory === c.id ? ' aria-current="true"' : '' %>><%= t('gallery.filters.' + c.id) %> <span class="filter-count"><%= c.count %></span></a>
+        <% }); %>
+      </nav>
 
-        <div class="gallery-grid">
-          <% galleryItems.forEach(function(item){ %>
-          <% var entry = imgSrc(item.id); %>
-          <button type="button" class="gallery-item" data-gallery-trigger data-category="<%= item.category %>"
-                  data-full="<%= entry %>" data-alt="<%= t(item.altKey) %>"
-                  aria-label="<%= t(item.altKey) %>">
-            <%- img(item.id, {
-              alt: t(item.altKey),
-              sizes: '(max-width: 600px) 92vw, (max-width: 1024px) 46vw, 30vw',
-              className: 'gallery-picture',
-              imgClass: 'gallery-img'
-            }) %>
-          </button>
-          <% }); %>
-        </div>
+      <p class="gallery-intro" data-gallery-intro aria-live="polite">
+        <% ['all'].concat(galleryCategories.map(function (c) { return c.id; })).forEach(function (id) { %>
+        <span data-intro="<%= id %>"<%- id === activeCategory ? '' : ' hidden' %>><%= t('gallery.intros.' + id) %></span>
+        <% }); %>
+      </p>
 
-        <div class="lightbox" data-lightbox aria-hidden="true" role="dialog" aria-modal="true" aria-label="<%= t('gallery.lightbox.label') %>" data-counter-tpl="<%= t('gallery.lightbox.counter') %>">
-          <button type="button" class="lightbox-btn lightbox-close" data-lb-close aria-label="<%= t('gallery.lightbox.close') %>">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-          <button type="button" class="lightbox-btn lightbox-prev" data-lb-prev aria-label="<%= t('gallery.lightbox.prev') %>">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <button type="button" class="lightbox-btn lightbox-next" data-lb-next aria-label="<%= t('gallery.lightbox.next') %>">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <figure class="lightbox-figure">
-            <img data-lb-img src="" alt="">
-            <figcaption class="lightbox-caption" data-lb-caption></figcaption>
-          </figure>
-          <span class="lightbox-counter" data-lb-counter></span>
+      <ul class="gallery-grid" role="list">
+        <% galleryPhotos.forEach(function (photo) {
+             var visible = activeCategory === 'all' || photo.gallery.indexOf(activeCategory) !== -1;
+             var alt = t('media.' + photo.altKey); %>
+        <li class="gallery-cell" data-categories="<%= photo.gallery.join(' ') %>"<%- visible ? '' : ' hidden' %>>
+          <a class="gallery-item" href="<%= imgSrc(photo.id) %>" data-gallery-trigger data-full="<%= imgSrc(photo.id) %>" data-alt="<%= alt %>">
+            <%- img(photo.id, { alt: alt, sizes: '(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 280px', className: 'gallery-picture', imgClass: 'gallery-img' }) %>
+            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          </a>
+        </li>
+        <% }); %>
+      </ul>
+
+      <div class="gallery-footer">
+        <p><%= t('gallery.footerText') %></p>
+        <div class="actions-row">
+          <a class="btn btn-primary" href="/<%= lang %>/booking"><%= t('actions.book') %></a>
+          <a class="btn btn-outline" href="/<%= lang %>/venue"><%= t('actions.seeCatalogue') %></a>
         </div>
-      <% } else { %>
-        <div class="gallery-empty">
-          <svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8.5" cy="10" r="1.6" fill="currentColor"/><path d="M4 17l5-4 4 3 3-2 4 3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
-          <p><%= t('gallery.empty') %></p>
-        </div>
-      <% } %>
+      </div>
+    </div>
+
+    <div class="lightbox" data-lightbox aria-hidden="true" role="dialog" aria-modal="true" aria-label="<%= t('gallery.lightbox.label') %>" data-counter-tpl="<%= t('gallery.lightbox.counter') %>">
+      <button type="button" class="lightbox-btn lightbox-close" data-lb-close aria-label="<%= t('gallery.lightbox.close') %>">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="lightbox-btn lightbox-prev" data-lb-prev aria-label="<%= t('gallery.lightbox.prev') %>">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="lightbox-btn lightbox-next" data-lb-next aria-label="<%= t('gallery.lightbox.next') %>">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <figure class="lightbox-figure">
+        <img data-lb-img src="data:," alt="">
+        <figcaption class="lightbox-caption" data-lb-caption></figcaption>
+      </figure>
+      <span class="lightbox-counter" data-lb-counter></span>
     </div>
   </section>
 </main>
 
-<%- include('../partials/footer', { t: t, lang: lang, page: page }) %>
+<%- include('../partials/footer') %>

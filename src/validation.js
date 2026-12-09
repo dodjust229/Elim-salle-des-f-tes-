@@ -3,12 +3,16 @@
 /**
  * Validation serveur de la demande de réservation.
  * Retourne { valid, errors, data } où `data` contient les valeurs nettoyées.
- * Aucune donnée n'est jamais injectée telle quelle en base : les requêtes
- * SQL sont paramétrées, et les chaînes sont normalisées/limitées ici.
+ * Les chaînes sont normalisées et limitées ici avant d'être placées dans le
+ * message WhatsApp ; le site n'enregistre aucune demande.
  */
+
+const { SPACE_IDS } = require('./catalog');
 
 const EVENT_TYPES = ['wedding', 'birthday', 'baptism', 'gala', 'conference', 'corporate', 'other'];
 const LANGUAGES = ['fr', 'en', 'de', 'es'];
+// Espace souhaité : facultatif ; « undecided » quand le visiteur ne sait pas encore.
+const SPACE_CHOICES = [...SPACE_IDS, 'undecided'];
 
 // Format international flexible : +, indicatif, chiffres, espaces, tirets, parenthèses.
 // 7 à 20 chiffres au total.
@@ -61,6 +65,13 @@ function validateReservation(body) {
   const eventDate = cleanString(body.event_date);
   if (!isValidISODate(eventDate) || eventDate < todayISO()) errors.eventDate = 'eventDate';
 
+  const spaceRaw = cleanString(body.space);
+  let space = null;
+  if (spaceRaw.length > 0) {
+    if (!SPACE_CHOICES.includes(spaceRaw)) errors.space = 'space';
+    else space = spaceRaw;
+  }
+
   const guestRaw = cleanString(body.guest_count);
   const guestCount = Number(guestRaw);
   if (!/^\d+$/.test(guestRaw) || !Number.isInteger(guestCount) || guestCount <= 0 || guestCount > 100000) {
@@ -88,6 +99,7 @@ function validateReservation(body) {
       email,
       event_type: eventType,
       event_date: eventDate,
+      space,
       guest_count: guestCount,
       message: message.length ? message : null,
       language,
@@ -95,4 +107,4 @@ function validateReservation(body) {
   };
 }
 
-module.exports = { validateReservation, EVENT_TYPES, LANGUAGES, todayISO, isValidISODate };
+module.exports = { validateReservation, EVENT_TYPES, LANGUAGES, SPACE_CHOICES, todayISO, isValidISODate };

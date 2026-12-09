@@ -1,4 +1,6 @@
-/* ELIM — animations discrètes. À charger avec "defer". Aucune dépendance. */
+/* ELIM — apparitions discrètes au défilement. Chargé avec « defer », sans dépendance.
+   Seuls les éléments situés sous la ligne de flottaison au chargement sont animés :
+   le contenu déjà visible n'est jamais masqué, et tout est affiché si le script échoue. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -6,29 +8,33 @@
   if (reduce || !('IntersectionObserver' in window)) return;
 
   try {
-    // 1. Séquence d'ouverture : les éléments autour du titre principal apparaissent l'un après l'autre
+    // Séquence d'ouverture autour du titre principal.
     var h1 = document.querySelector('main h1');
-    if (h1 && h1.parentElement) {
-      Array.prototype.slice.call(h1.parentElement.children, 0, 6).forEach(function (el, i) {
-        el.style.setProperty('--rd', (i * 90) + 'ms');
+    var intro = h1 && h1.parentElement;
+    if (intro) {
+      Array.prototype.slice.call(intro.children, 0, 6).forEach(function (el, i) {
+        el.style.setProperty('--rd', (i * 80) + 'ms');
         el.classList.add('seq-in');
       });
     }
 
-    // 2. Apparition discrète au défilement : titres de section, images, formulaire
-    var targets = document.querySelectorAll(
-      'main section h2, main section h2 + p, main picture, main figure, main form'
-    );
-    var items = Array.prototype.filter.call(targets, function (el) {
-      return !el.classList.contains('seq-in')
-        && !el.closest('.hero-pro, .lightbox, .deco-rail, .rail')
-        && !(h1 && h1.parentElement && h1.parentElement.contains(el));
+    var selector = [
+      'main section .section-head', 'main .space-media', 'main .space-body', 'main .price-note',
+      'main .compare-wrap', 'main .event-grid > li', 'main .space-cards > li', 'main .mosaic-item',
+      'main .grid > *', 'main .steps > li', 'main .split-media', 'main .split-copy', 'main .cta-band',
+      'main .contact-actions > li', 'main .deco-card', 'main form'
+    ].join(',');
+    var fold = window.innerHeight * 0.92;
+    var items = Array.prototype.filter.call(document.querySelectorAll(selector), function (el) {
+      return !(intro && intro.contains(el)) && !el.closest('.hero-pro, .lightbox, .deco-rail') && el.getBoundingClientRect().top > fold;
     });
     if (!items.length) return;
 
-    items.forEach(function (el, i) {
+    // Décalage léger entre éléments voisins d'une même rangée.
+    items.forEach(function (el) {
+      var siblings = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.setProperty('--rd', ((siblings % 3) * 70) + 'ms');
       el.setAttribute('data-reveal', '');
-      el.style.setProperty('--rd', ((i % 3) * 70) + 'ms');
     });
     root.classList.add('reveal-on');
 
@@ -39,10 +45,14 @@
           io.unobserve(e.target);
         }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
     items.forEach(function (el) { io.observe(el); });
+
+    // Saut direct vers une ancre ou impression : tout afficher.
+    var revealAll = function () { items.forEach(function (el) { el.classList.add('is-in'); }); };
+    window.addEventListener('beforeprint', revealAll);
+    window.addEventListener('hashchange', revealAll);
   } catch (err) {
-    root.classList.remove('reveal-on'); // en cas d'erreur, le contenu reste visible
+    root.classList.remove('reveal-on');
   }
 })();

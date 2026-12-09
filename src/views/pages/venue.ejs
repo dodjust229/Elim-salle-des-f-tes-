@@ -1,5 +1,5 @@
-<%- include('../partials/head', { t: t, meta: meta, lang: lang }) %>
-<%- include('../partials/header', { t: t, lang: lang, page: page }) %>
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
 
 <main id="main">
   <div class="page-head">
@@ -7,60 +7,164 @@
       <span class="eyebrow"><%= t('nav.venue') %></span>
       <h1><%= t('venue.title') %></h1>
       <p class="lead"><%= t('venue.lead') %></p>
+      <nav class="jump-nav" aria-label="<%= t('venue.jumpLabel') %>">
+        <% spaces.forEach(function (space) { %>
+        <a class="chip" href="#space-<%= space.id %>"><%= space.name %></a>
+        <% }); %>
+        <a class="chip chip--quiet" href="#compare"><%= t('venue.compare.short') %></a>
+      </nav>
     </div>
   </div>
 
-  <section class="section">
-    <div class="container">
-      <figure class="feature-figure">
-        <%- img('facade-cour', {
-          alt: t('gallery.items.facadeCour'),
-          sizes: '(max-width: 1180px) 92vw, 1100px',
-          priority: true,
-          className: 'feature-picture',
-          imgClass: 'feature-img'
-        }) %>
-        <figcaption><%= t('venue.figureCaption') %></figcaption>
-      </figure>
+  <% spaces.forEach(function (space, i) { %>
+  <section class="section space<%= i % 2 ? ' section--sunken space--reverse' : '' %>" id="space-<%= space.id %>" aria-labelledby="space-<%= space.id %>-title">
+    <div class="container space-grid">
+      <div class="space-media">
+        <% if (space.photo) { %>
+          <a class="space-photo" href="/<%= lang %>/gallery?cat=<%= space.id %>">
+            <%- img(space.photo, { alt: t('media.' + space.photoAlt), sizes: '(max-width: 960px) 92vw, 55vw', className: 'space-picture', imgClass: 'space-img', priority: i === 0 }) %>
+            <span class="space-photo-label"><%= t('venue.labels.viewPhotos') %></span>
+          </a>
+          <% if (space.photos.length) { %>
+          <ul class="space-thumbs" role="list">
+            <% space.photos.forEach(function (p) { %>
+            <li><%- img(p.id, { alt: t('media.' + p.altKey), sizes: '(max-width: 960px) 30vw, 18vw', className: 'space-thumb', imgClass: 'space-thumb-img' }) %></li>
+            <% }); %>
+          </ul>
+          <% } %>
+        <% } else { %>
+          <div class="space-placeholder" role="img" aria-label="<%= t('venue.labels.photosSoon') %>">
+            <span class="space-placeholder-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="48" height="48" focusable="false"><path d="M6 38h36M10 38V24l14-10 14 10v14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M4 30c6-3 10-3 14 0s10 3 14 0 8-3 12 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".55"/></svg>
+            </span>
+            <span class="space-placeholder-cap"><%= space.capacityLabel %></span>
+            <span class="space-placeholder-unit"><%= t('venue.labels.guests') %></span>
+            <span class="space-placeholder-note"><%= t('venue.labels.photosSoon') %></span>
+          </div>
+        <% } %>
+      </div>
+
+      <div class="space-body">
+        <span class="space-index" aria-hidden="true"><%= String(i + 1).padStart(2, '0') %></span>
+        <h2 id="space-<%= space.id %>-title"><%= space.name %></h2>
+        <p class="space-tagline"><%= t('venue.spaces.' + space.id + '.tagline') %></p>
+        <p><%= t('venue.spaces.' + space.id + '.text') %></p>
+
+        <ul class="space-facts" role="list">
+          <li>
+            <span class="fact-label"><%= t('venue.labels.capacity') %></span>
+            <span class="fact-value"><%= space.capacityLabel %> <%= t('venue.labels.guestsShort') %></span>
+          </li>
+          <li>
+            <span class="fact-label"><%= t('venue.labels.setting') %></span>
+            <span class="fact-value"><%= space.outdoor ? t('venue.labels.outdoor') : t('venue.labels.airConditioned') %></span>
+          </li>
+          <li>
+            <span class="fact-label"><%= t('venue.labels.from') %></span>
+            <span class="fact-value fact-value--price"><%= space.startingPrice %></span>
+          </li>
+        </ul>
+
+        <div class="formulas">
+          <% space.formulas.forEach(function (f) { %>
+          <article class="formula<%= f.id === 'complete' ? ' formula--featured' : '' %>">
+            <header class="formula-head">
+              <h3><%= t('venue.formulas.' + f.id) %></h3>
+              <p class="formula-price"><span class="formula-from"><%= t('venue.labels.from') %></span> <strong><%= f.priceLabel %></strong></p>
+            </header>
+            <ul class="formula-list" role="list">
+              <% f.inclusions.forEach(function (k) { %>
+              <li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><%= t('venue.inclusions.' + k) %></li>
+              <% }); %>
+            </ul>
+          </article>
+          <% }); %>
+        </div>
+
+        <div class="actions-row">
+          <a class="btn btn-primary" href="/<%= lang %>/booking?space=<%= space.id %>"><%= t('venue.labels.requestSpace') %></a>
+          <% if (space.photo) { %>
+          <a class="btn btn-outline" href="/<%= lang %>/gallery?cat=<%= space.id %>"><%= t('venue.labels.viewPhotos') %></a>
+          <% } else { %>
+          <a class="btn btn-outline" href="<%= whatsappUrl(t('venue.spaces.' + space.id + '.whatsapp')) %>" target="_blank" rel="noopener noreferrer"><%= t('venue.labels.askWhatsapp') %><span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a>
+          <% } %>
+        </div>
+      </div>
     </div>
   </section>
+  <% }); %>
 
-  <section class="section section--sunken">
+  <section class="section" aria-labelledby="price-note-title">
     <div class="container">
-      <div class="grid grid-3">
-        <% t('venue.sections').forEach(function(s){ %>
-        <article class="card">
-          <h3><%= s.title %></h3>
-          <p><%= s.text %></p>
-        </article>
-        <% }); %>
+      <div class="price-note">
+        <div>
+          <h2 id="price-note-title" class="price-note-title"><%= t('venue.priceNote.title') %></h2>
+          <p><%= t('venue.priceNote.text') %></p>
+        </div>
+        <ul class="price-note-facts" role="list">
+          <li><%= t('venue.conditions.duration', { hours: conditions.hours }) %></li>
+          <li><%= t('venue.conditions.extraHour', { price: conditions.extraHour }) %></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--sunken" id="compare" aria-labelledby="compare-title">
     <div class="container">
       <div class="section-head">
-        <h2><%= t('venue.galleryTitle') %></h2>
-        <p class="lead"><%= t('venue.galleryText') %></p>
+        <h2 id="compare-title"><%= t('venue.compare.title') %></h2>
+        <p class="lead"><%= t('venue.compare.lead') %></p>
       </div>
-      <div class="grid grid-2">
-        <figure class="media-card">
-          <%- img('facade-enseigne', { alt: t('gallery.items.facadeEnseigne'), sizes: '(max-width: 860px) 92vw, 46vw', className: 'media-picture', imgClass: 'media-img' }) %>
-          <figcaption><%= t('gallery.items.facadeEnseigne') %></figcaption>
-        </figure>
-        <figure class="media-card">
-          <%- img('facade-entree', { alt: t('gallery.items.facadeEntree'), sizes: '(max-width: 860px) 92vw, 46vw', className: 'media-picture', imgClass: 'media-img' }) %>
-          <figcaption><%= t('gallery.items.facadeEntree') %></figcaption>
-        </figure>
+      <div class="compare-wrap">
+        <table class="compare">
+          <caption class="visually-hidden"><%= t('venue.compare.caption') %></caption>
+          <thead>
+            <tr>
+              <th scope="col"><%= t('venue.compare.space') %></th>
+              <th scope="col"><%= t('venue.labels.capacity') %></th>
+              <th scope="col"><%= t('venue.labels.setting') %></th>
+              <% inclusionKeys.forEach(function (k) { %>
+              <th scope="col"><%= t('venue.inclusions.' + k) %></th>
+              <% }); %>
+              <th scope="col"><%= t('venue.labels.from') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% spaces.forEach(function (space) { %>
+            <tr>
+              <th scope="row"><a href="#space-<%= space.id %>"><%= space.name %></a></th>
+              <td data-label="<%= t('venue.labels.capacity') %>"><%= space.capacityLabel %> <%= t('venue.labels.guestsShort') %></td>
+              <td data-label="<%= t('venue.labels.setting') %>"><%= space.outdoor ? t('venue.labels.outdoor') : t('venue.labels.airConditioned') %></td>
+              <% inclusionKeys.forEach(function (k) {
+                   var state = space.allInclusions.indexOf(k) !== -1 ? 'yes' : (space.anyInclusions.indexOf(k) !== -1 ? 'formula' : 'no'); %>
+              <td data-label="<%= t('venue.inclusions.' + k) %>" class="cmp-<%= state %>">
+                <span class="cmp-val"><% if (state === 'yes') { %><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><% } %><%= t('venue.compare.' + state) %></span>
+              </td>
+              <% }); %>
+              <td data-label="<%= t('venue.labels.from') %>" class="cmp-price"><%= space.startingPrice %></td>
+            </tr>
+            <% }); %>
+          </tbody>
+        </table>
       </div>
-      <p class="note"><%= t('venue.note') %></p>
-      <div class="actions-row">
-        <a class="btn btn-primary" href="/<%= lang %>/booking"><%= t('actions.book') %></a>
-        <a class="btn btn-outline" href="/<%= lang %>/gallery"><%= t('actions.viewGallery') %></a>
+      <p class="note"><%= t('venue.compare.note') %></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2><%= t('venue.cta.title') %></h2>
+          <p><%= t('venue.cta.text') %></p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="/<%= lang %>/booking"><%= t('actions.book') %></a>
+          <a class="btn btn-glass btn-lg" href="tel:<%= business.phones.primary.tel %>"><%= t('actions.call') %> · <%= business.phones.primary.display %></a>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
-<%- include('../partials/footer', { t: t, lang: lang, page: page }) %>
+<%- include('../partials/footer') %>

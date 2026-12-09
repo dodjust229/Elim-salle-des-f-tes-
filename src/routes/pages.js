@@ -3,106 +3,119 @@
 const express = require('express');
 const config = require('../config');
 const i18n = require('../i18n');
-const { getAvailableItems } = require('../gallery');
+const media = require('../media');
+const catalog = require('../catalog');
+const { eventCards } = require('../events');
 
 const router = express.Router();
 
-// Pages statiques : slug → clé de contenu
+// Pages : slug d'URL → vue et clé de contenu. Les slugs historiques sont conservés.
 const PAGES = {
-  '': { view: 'home', key: 'home', path: '' },
-  venue: { view: 'venue', key: 'venue', path: 'venue' },
-  events: { view: 'events', key: 'events', path: 'events' },
-  decorations: { view: 'decorations', key: 'decorations', path: 'decorations' },
-  gallery: { view: 'gallery', key: 'gallery', path: 'gallery' },
-  booking: { view: 'booking', key: 'booking', path: 'booking' },
-  contact: { view: 'contact', key: 'contact', path: 'contact' },
-  legal: { view: 'legal', key: 'legal', path: 'legal' },
-  privacy: { view: 'privacy', key: 'privacy', path: 'privacy' },
+  '': { view: 'home', key: 'home' },
+  venue: { view: 'venue', key: 'venue' },
+  events: { view: 'events', key: 'events' },
+  decorations: { view: 'decorations', key: 'decorations' },
+  gallery: { view: 'gallery', key: 'gallery' },
+  about: { view: 'about', key: 'about' },
+  contact: { view: 'contact', key: 'contact' },
+  legal: { view: 'legal', key: 'legal' },
+  privacy: { view: 'privacy', key: 'privacy' },
 };
 
-/**
- * Construit les alternates hreflang pour une page donnée.
- */
-function buildAlternates(lang, pagePath) {
-  const alternates = i18n.SUPPORTED.map((code) => ({
-    lang: code,
-    href: `${config.siteUrl}/${code}/${pagePath}`.replace(/\/$/, '/'),
-  }));
-  alternates.push({
-    lang: 'x-default',
-    href: `${config.siteUrl}/${i18n.DEFAULT_LANG}/${pagePath}`.replace(/\/$/, '/'),
-  });
+// Alias lisibles → slug canonique.
+const ALIASES = { catalogue: 'venue' };
+
+function buildAlternates(pagePath) {
+  const alternates = i18n.SUPPORTED.map((code) => ({ lang: code, href: `${config.siteUrl}/${code}/${pagePath}` }));
+  alternates.push({ lang: 'x-default', href: `${config.siteUrl}/${i18n.DEFAULT_LANG}/${pagePath}` });
   return alternates;
 }
 
-/**
- * Middleware : résout la langue depuis le préfixe d'URL.
- */
 function resolveLang(req, res, next) {
-  const lang = req.params.lang;
-  if (!i18n.isSupported(lang)) {
-    return res.redirect(302, `/${i18n.DEFAULT_LANG}/${req.params[0] || ''}`);
-  }
+  const { lang } = req.params;
+  if (!i18n.isSupported(lang)) return next();
   req.lang = lang;
   req.t = i18n.createTranslator(lang);
-  res.locals.lang = lang;
-  res.locals.t = req.t;
   next();
 }
 
-// Redirections de commodité (sans préfixe) vers le français
-router.get('/venue', (req, res) => res.redirect(301, '/fr/venue'));
-router.get('/events', (req, res) => res.redirect(301, '/fr/events'));
-router.get('/decorations', (req, res) => res.redirect(301, '/fr/decorations'));
-router.get('/gallery', (req, res) => res.redirect(301, '/fr/gallery'));
-router.get('/booking', (req, res) => res.redirect(301, '/fr/booking'));
-router.get('/contact', (req, res) => res.redirect(301, '/fr/contact'));
-router.get('/legal', (req, res) => res.redirect(301, '/fr/legal'));
-router.get('/privacy', (req, res) => res.redirect(301, '/fr/privacy'));
+// Redirections de commodité (sans préfixe de langue).
+for (const slug of [...Object.keys(PAGES).filter(Boolean), 'booking']) {
+  router.get(`/${slug}`, (req, res) => res.redirect(301, `/${i18n.DEFAULT_LANG}/${slug}`));
+}
 
-// Route principale : /:lang/ et /:lang/:page
-router.get('/:lang/', resolveLang, (req, res) => {
-  renderPage(req, res, PAGES['']);
+router.get('/:lang', (req, res, next) => {
+  // Le routage non strict fait aussi correspondre « /fr/ » : seule « /fr » est redirigée.
+  if (!i18n.isSupported(req.params.lang) || req.path.endsWith('/')) return next();
+  res.redirect(301, `/${req.params.lang}/`);
 });
+
+router.get('/:lang/', resolveLang, (req, res) => renderPage(req, res, ''));
 
 router.get('/:lang/:page', resolveLang, (req, res, next) => {
-  const page = PAGES[req.params.page];
-  if (!page) return next();
-  renderPage(req, res, page);
+  const { page } = req.params;
+  if (ALIASES[page]) return res.redirect(301, `/${req.lang}/${ALIASES[page]}`);
+  if (!Object.prototype.hasOwnProperty.call(PAGES, page) || page === '') return next();
+  return renderPage(req, res, page);
 });
 
-function renderPage(req, res, page) {
+function catalogueData(t, lang) {
+  return catalog.SPACES.map((space) => ({
+    ...space,
+    name: t(`venue.spaces.${space.id}.name`),
+    photoAlt: space.photo ? media.getPhoto(space.photo).altKey : null,
+    photos: space.photos.map((id) => media.getPhoto(id)).filter(Boolean),
+    capacityLabel: catalog.capacityLabel(space),
+    startingPrice: catalog.formatAmount(catalog.startingPrice(space), lang),
+    formulas: space.formulas.map((f) => ({ ...f, priceLabel: catalog.formatAmount(f.price, lang) })),
+    // Prestations proposées par au moins une formule, et par toutes les formules.
+    anyInclusions: catalog.INCLUSIONS.filter((k) => space.formulas.some((f) => f.inclusions.includes(k))),
+    allInclusions: catalog.INCLUSIONS.filter((k) => space.formulas.every((f) => f.inclusions.includes(k))),
+  }));
+}
+
+function renderPage(req, res, slug) {
   const { lang, t } = req;
-  const pagePath = page.path ? `${page.path}/` : '';
-  const canonical = `${config.siteUrl}/${lang}/${pagePath}`.replace(/\/$/, '/');
-
-  const meta = {
-    title: t(`${page.key}.metaTitle`),
-    description: t(`${page.key}.metaDescription`),
-    canonical,
-    alternates: buildAlternates(lang, pagePath),
-    ogImage: `${config.siteUrl}/venue-images/preview%20(6).webp`,
-  };
-
+  const page = PAGES[slug];
+  const pagePath = slug;
   const data = {
     t,
     lang,
     page: page.key,
-    meta,
-    galleryItems: page.key === 'gallery' ? getAvailableItems() : [],
-    eventTypes: [
-      'wedding',
-      'birthday',
-      'baptism',
-      'gala',
-      'conference',
-      'corporate',
-      'other',
-    ],
-    today: new Date().toISOString().slice(0, 10),
+    meta: {
+      title: t(`${page.key}.metaTitle`),
+      description: t(`${page.key}.metaDescription`),
+      canonical: `${config.siteUrl}/${lang}/${pagePath}`,
+      alternates: buildAlternates(pagePath),
+    },
   };
+
+  if (page.key === 'home' || page.key === 'venue' || page.key === 'about') {
+    data.spaces = catalogueData(t, lang);
+    data.conditions = {
+      hours: catalog.CONDITIONS.standardHours,
+      extraHour: catalog.formatAmount(catalog.CONDITIONS.extraHourPrice, lang),
+    };
+    data.inclusionKeys = catalog.INCLUSIONS;
+    const prices = catalog.SPACES.flatMap((sp) => sp.formulas.map((f) => f.price));
+    data.priceRange = `${catalog.formatAmount(Math.min(...prices), lang)} – ${catalog.formatAmount(Math.max(...prices), lang)}`;
+  }
+
+  if (page.key === 'home' || page.key === 'events') {
+    data.events = eventCards(t, lang);
+  }
+
+  if (page.key === 'gallery') {
+    const requested = typeof req.query.cat === 'string' ? req.query.cat : '';
+    const active = media.isGalleryCategory(requested) ? requested : 'all';
+    data.galleryCategories = media.GALLERY_CATEGORIES.map((id) => ({ id, count: media.galleryPhotos(id).length }))
+      .filter((c) => c.count > 0);
+    data.galleryPhotos = media.galleryPhotos();
+    data.activeCategory = active;
+  }
 
   res.render(`pages/${page.view}`, data);
 }
 
 module.exports = router;
+module.exports.PAGE_SLUGS = [...Object.keys(PAGES), 'booking'];

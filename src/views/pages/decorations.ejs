@@ -1,5 +1,5 @@
-<%- include('../partials/head', { t: t, meta: meta, lang: lang }) %>
-<%- include('../partials/header', { t: t, lang: lang, page: page }) %>
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
 
 <main id="main">
   <div class="page-head">
@@ -14,8 +14,8 @@
     <div class="container">
       <div class="deco-carousel" data-carousel role="group" aria-roledescription="carousel" aria-label="<%= t('carousel.label') %>">
       <div class="deco-grid deco-rail" data-carousel-track tabindex="0">
-        <% var decoImages = ['salle-bleu-blanc', 'salle-blanc-or', 'salle-rose-bleu-ciel', 'table-honneur-argent-or']; %>
-        <% var decoAltKeys = ['gallery.items.salleBleuBlanc', 'gallery.items.salleBlancOr', 'gallery.items.salleRoseBleuCiel', 'gallery.items.tableHonneur']; %>
+        <% var decoImages = ['deco-bleu-blanc', 'deco-blanc-or', 'deco-rose-bleu-ciel', 'deco-argent-or']; %>
+        <% var decoAltKeys = ['media.decoBleuBlanc', 'media.decoBlancOr', 'media.decoRoseBleuCiel', 'media.decoArgentOr']; %>
         <% t('decorations.styles').forEach(function(style, i){ %>
         <article class="deco-card" data-carousel-item>
           <div class="deco-media">
@@ -42,10 +42,10 @@
       <p class="note"><%= t('decorations.note') %></p>
       <div class="actions-row">
         <a class="btn btn-primary" href="/<%= lang %>/booking"><%= t('actions.book') %></a>
-        <a class="btn btn-outline" href="/<%= lang %>/gallery"><%= t('actions.viewGallery') %></a>
+        <a class="btn btn-outline" href="/<%= lang %>/gallery?cat=decorations"><%= t('actions.viewGallery') %></a>
       </div>
     </div>
   </section>
 </main>
 
-<%- include('../partials/footer', { t: t, lang: lang, page: page }) %>
+<%- include('../partials/footer') %>

@@ -5,53 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title><%= meta.title %></title>
   <meta name="description" content="<%= meta.description %>">
-  <% if (meta.noindex) { %><meta name="robots" content="noindex, nofollow"><% } else { %><meta name="robots" content="index, follow"><% } %>
+  <meta name="robots" content="<%= meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large' %>">
   <link rel="canonical" href="<%= meta.canonical %>">
-
-  <% if (meta.alternates) { %>
-  <% meta.alternates.forEach(function(a){ %>
+  <% (meta.alternates || []).forEach(function (a) { %>
   <link rel="alternate" hreflang="<%= a.lang %>" href="<%= a.href %>">
   <% }); %>
-  <% } %>
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="<%= t('meta.siteName') %>">
   <meta property="og:title" content="<%= meta.title %>">
   <meta property="og:description" content="<%= meta.description %>">
   <meta property="og:url" content="<%= meta.canonical %>">
-  <meta property="og:locale" content="<%= ({fr:'fr_FR',en:'en_US',de:'de_DE',es:'es_ES'})[t.dict.lang.htmlLang.slice(0,2)] || t.dict.lang.htmlLang %>">
-  <% if (meta.ogImage) { %>
-  <meta property="og:image" content="<%= meta.ogImage %>">
-  <meta property="og:image:width" content="1333">
-  <meta property="og:image:height" content="896">
-  <meta property="og:image:alt" content="<%= t('gallery.items.facadeCour') %>">
-  <% } %>
+  <meta property="og:locale" content="<%= t.dict.lang.ogLocale %>">
+  <% if (ogImage) { %>
+  <meta property="og:image" content="<%= siteUrl + ogImage.url %>">
+  <meta property="og:image:width" content="<%= ogImage.width %>">
+  <meta property="og:image:height" content="<%= ogImage.height %>">
+  <meta property="og:image:alt" content="<%= t('media.batimentFacade') %>">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="<%= siteUrl + ogImage.url %>">
+  <% } %>
   <meta name="twitter:title" content="<%= meta.title %>">
   <meta name="twitter:description" content="<%= meta.description %>">
-  <% if (meta.ogImage) { %><meta name="twitter:image" content="<%= meta.ogImage %>"><% } %>
 
-  <%# Balise unique : theme-init.js la synchronise avec le thème appliqué (manuel ou système). %>
-  <meta name="theme-color" content="#f7f4ee" data-theme-color>
+  <%# Balise unique : theme-init.js la synchronise avec le thème appliqué. %>
+  <meta name="theme-color" content="#f6f1e7" data-theme-color>
   <meta name="format-detection" content="telephone=no">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <% if (typeof preloadImage !== 'undefined' && preloadImage) { %>
-  <link rel="preload" as="image" href="<%= preloadImage %>" fetchpriority="high">
-  <% } %>
-
+  <link rel="apple-touch-icon" href="/images/logo-240.png">
   <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/fonts.css?v=20261204-2">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261205-1">
-
-  <!-- Initialisation du thème avant peinture (évite le flash) -->
-  <script src="/assets/theme-init.js?v=20261205-1"></script>
-
+  <link rel="stylesheet" href="/assets/fonts.css?v=<%= assetVersion %>">
+  <link rel="stylesheet" href="/assets/styles.css?v=<%= assetVersion %>">
+  <script src="/assets/theme-init.js?v=<%= assetVersion %>"></script>
   <% if (typeof jsonLd !== 'undefined' && jsonLd) { %>
-  <script type="application/ld+json"><%- jsonLd %></script>
+  <script type="application/ld+json"><%- JSON.stringify(jsonLd).replace(/</g, '\\u003c') %></script>
   <% } %>
 </head>
-<body>
+<body class="page-<%= page %>">
   <a class="skip-link" href="#main"><%= t('nav.skipToContent') %></a>

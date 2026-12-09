@@ -1,5 +1,5 @@
-<%- include('../partials/head', { t: t, meta: meta, lang: lang }) %>
-<%- include('../partials/header', { t: t, lang: lang, page: page }) %>
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
 
 <main id="main">
   <div class="page-head">
@@ -17,16 +17,17 @@
           <div class="success-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="32" height="32" focusable="false"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <h1><%= t('booking.success.title') %></h1>
+          <h2><%= t('booking.success.title') %></h2>
           <p><%= t('booking.success.text') %></p>
-          <p style="font-weight:600;color:var(--ink)"><%= t('booking.success.callTitle') %></p>
+          <p class="success-call"><%= t('booking.success.callTitle') %></p>
           <div class="success-phones">
-            <a href="tel:+22967674681"><%= t('contact.phones.value1') %></a>
-            <a href="tel:+22966035953"><%= t('contact.phones.value2') %></a>
+            <a href="tel:<%= business.phones.primary.tel %>"><%= business.phones.primary.display %></a>
+            <a href="tel:<%= business.phones.secondary.tel %>"><%= business.phones.secondary.display %></a>
           </div>
           <a class="btn btn-outline" href="/<%= lang %>/booking"><%= t('booking.success.newRequest') %></a>
         </div>
       <% } else { %>
+        <div class="booking-layout">
         <div class="form-wrap">
           <% if (formError) { %>
             <div class="form-alert" role="alert">
@@ -97,6 +98,17 @@
                 <% if (errors.eventDate) { %><span class="error-msg" id="event-date-error"><%= t('booking.errors.eventDate') %></span><% } %>
               </div>
 
+              <div class="field <%= errors.space ? 'has-error' : '' %>">
+                <label for="space"><%= t('booking.form.space') %> <span class="opt">(<%= t('booking.form.optional') %>)</span></label>
+                <select id="space" name="space" aria-describedby="<%= errors.space ? 'space-error' : 'space-hint' %>"<%- errors.space ? ' aria-invalid="true"' : '' %>>
+                  <option value=""><%= t('booking.form.spacePlaceholder') %></option>
+                  <% spaceChoices.forEach(function (sp) { %>
+                    <option value="<%= sp %>"<%- values.space === sp ? ' selected' : '' %>><%= t('booking.spaces.' + sp) %></option>
+                  <% }); %>
+                </select>
+                <% if (errors.space) { %><span class="error-msg" id="space-error"><%= t('booking.errors.space') %></span><% } else { %><span class="hint" id="space-hint"><%= t('booking.form.spaceHint') %></span><% } %>
+              </div>
+
               <div class="field <%= errors.guestCount ? 'has-error' : '' %>">
                 <label for="guest_count"><%= t('booking.form.guestCount') %> <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(<%= t('booking.form.required') %>)</span></label>
                 <input type="number" id="guest_count" name="guest_count" required min="1" step="1" inputmode="numeric"
@@ -125,15 +137,31 @@
               </div>
             </div>
 
-            <div style="margin-top:1.75rem;display:flex;flex-direction:column;gap:1rem">
+            <div class="form-submit">
               <button type="submit" class="btn btn-primary btn-lg" data-sending-label="<%= t('actions.sending') %>"><%= t('actions.sendRequest') %></button>
-              <p class="hint" style="font-size:0.82rem;color:var(--muted)"><%= t('booking.privacyNote') %></p>
+              <p class="form-submit-note"><%= t('booking.submitNote') %></p>
+              <p class="hint"><%= t('booking.privacyNote') %></p>
             </div>
           </form>
+        </div>
+        <aside class="booking-aside" aria-labelledby="booking-steps-title">
+          <h2 id="booking-steps-title"><%= t('booking.steps.title') %></h2>
+          <ol class="booking-steps">
+            <% t('booking.steps.items').forEach(function (step) { %>
+            <li><%= step %></li>
+            <% }); %>
+          </ol>
+          <div class="booking-direct">
+            <p class="booking-direct-title"><%= t('booking.success.callTitle') %></p>
+            <a href="tel:<%= business.phones.primary.tel %>"><%= business.phones.primary.display %></a>
+            <a href="tel:<%= business.phones.secondary.tel %>"><%= business.phones.secondary.display %></a>
+            <a href="mailto:<%= business.email %>"><%= business.email %></a>
+          </div>
+        </aside>
         </div>
       <% } %>
     </div>
   </section>
 </main>
 
-<%- include('../partials/footer', { t: t, lang: lang, page: page }) %>
+<%- include('../partials/footer') %>
