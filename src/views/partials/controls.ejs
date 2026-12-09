@@ -23,7 +23,7 @@
     <span class="control-label" id="lang-label-<%= uid %>"><%= t('language.label') %></span>
     <div class="lang-switch" role="group" aria-labelledby="lang-label-<%= uid %>">
       <% supportedLangs.forEach(function(code){ %>
-        <a href="/<%= code %>/<%= page === 'home' ? '' : page %>" class="lang-link<%= code === lang ? ' is-active' : '' %>" hreflang="<%= code %>"<%= code === lang ? ' aria-current="page"' : '' %>><%= code.toUpperCase() %></a>
+        <a href="/<%= code %>/<%= page === 'home' ? '' : page %>" data-lang-link data-lang-home="/<%= code %>/" class="lang-link<%= code === lang ? ' is-active' : '' %>" hreflang="<%= code %>"<%= code === lang ? ' aria-current="page"' : '' %>><%= code.toUpperCase() %></a>
       <% }); %>
     </div>
   </div>
