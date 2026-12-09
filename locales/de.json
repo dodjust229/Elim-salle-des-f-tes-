@@ -13,7 +13,7 @@
   },
   "nav": {
     "home": "Startseite",
-    "venue": "Der Saal",
+    "venue": "Katalog",
     "events": "Veranstaltungen",
     "decorations": "Dekorationen",
     "gallery": "Galerie",
@@ -113,10 +113,10 @@
     }
   },
   "venue": {
-    "metaTitle": "Der Saal — ELIM Salle des Fêtes Cotonou",
-    "metaDescription": "Entdecken Sie ELIM Salle des Fêtes in Cotonou: ein Ort für Ihre privaten, familiären und beruflichen Empfänge, in der SOBETEX-Straße, nahe dem Strand.",
-    "title": "Der Saal",
-    "lead": "ELIM Salle des Fêtes ist ein Empfangsort in Cotonou für private, familiäre und berufliche Veranstaltungen.",
+    "metaTitle": "Raumkatalog — ELIM Salle des Fêtes Cotonou",
+    "metaDescription": "Die Räume von ELIM Salle des Fêtes in Cotonou: klimatisiertes Erdgeschoss für 200 Personen, klimatisierter erster Stock für 150 Personen und eine Esplanade im Freien für 200 bis 300 Personen. SOBETEX-Straße, nahe dem Strand.",
+    "title": "Raumkatalog",
+    "lead": "Drei Empfangsräume in Cotonou: zwei klimatisierte Säle und eine Esplanade im Freien, für Ihre privaten, familiären und beruflichen Veranstaltungen.",
     "sections": [
       {
         "title": "Ein Rahmen in Cotonou",
@@ -124,16 +124,16 @@
       },
       {
         "title": "Für Ihre Empfänge",
-        "text": "Der Saal empfängt Zeremonien und Empfänge verschiedener Art: Hochzeiten, Geburtstage, Taufen, Familienfeiern, Galadinner, Konferenzen und Firmenveranstaltungen."
+        "text": "Unsere Räume empfangen Zeremonien und Empfänge verschiedener Art: Hochzeiten, Geburtstage, Taufen, Familienfeiern, Galadinner, Konferenzen und Firmenveranstaltungen."
       },
       {
         "title": "Persönliche Begleitung",
         "text": "Jede Veranstaltung ist anders. Wir sprechen mit Ihnen über Ihr Projekt, um Sie bestmöglich zu beraten. Kontaktieren Sie uns telefonisch oder per E-Mail bei Fragen."
       }
     ],
-    "note": "Angaben zu Kapazität, Ausstattung und Leistungen erhalten Sie direkt auf Anfrage, damit wir Ihnen genaue und aktuelle Antworten geben können.",
+    "note": "Klimatisiertes Erdgeschoss: 200 Personen. Klimatisierter erster Stock: 150 Personen. Esplanade im Freien: 200 bis 300 Personen. Standarddauer einer Veranstaltung: 7 Stunden.",
     "figureCaption": "Fassade des ELIM Festsaals, Rue SOBETEX in Cotonou.",
-    "galleryTitle": "Der Saal und seine Umgebung",
+    "galleryTitle": "Das Haus und seine Umgebung",
     "galleryText": "Einige Ansichten des Gebäudes, vom Schild bis zum Eingang."
   },
   "events": {
@@ -297,8 +297,8 @@
     },
     "phones": {
       "title": "Telefon",
-      "value1": "+229 67 67 46 81",
-      "value2": "+229 66 03 59 53"
+      "value1": "+229 01 92 08 65 48",
+      "value2": "+229 01 67 67 46 81"
     },
     "email": {
       "title": "E-Mail",
@@ -322,7 +322,7 @@
     "sections": [
       {
         "title": "Anbieter der Website",
-        "text": "ELIM Salle des Fêtes — Cotonou, SOBETEX-Straße, vorletzte Straße vor dem Strand, Benin. Telefon: +229 67 67 46 81 / +229 66 03 59 53. E-Mail: elimsalles@gmail.com."
+        "text": "ELIM Salle des Fêtes — Cotonou, SOBETEX-Straße, vorletzte Straße vor dem Strand, Benin. Telefon: +229 01 92 08 65 48 / +229 01 67 67 46 81. E-Mail: elimsalles@gmail.com."
       },
       {
         "title": "Zweck der Website",
