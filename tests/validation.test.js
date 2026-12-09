@@ -17,7 +17,7 @@ function futureDate(days = 30) {
 
 const base = () => ({
   name: 'Awa Dossou',
-  phone: '+229 67 67 46 81',
+  phone: '+229 01 97 00 00 00',
   email: '',
   event_type: 'wedding',
   event_date: futureDate(),
@@ -55,7 +55,7 @@ test('Téléphone invalide rejeté', () => {
 });
 
 test('Téléphone international flexible accepté', () => {
-  for (const phone of ['+229 67 67 46 81', '+22967674681', '00229674681', '+33 6 12 34 56 78']) {
+  for (const phone of ['+229 01 97 00 00 00', '+2290197000000', '00229674681', '+33 6 12 34 56 78']) {
     const r = validateReservation({ ...base(), phone });
     assert.strictEqual(r.valid, true, `devrait accepter "${phone}" : ${JSON.stringify(r.errors)}`);
   }
@@ -112,4 +112,16 @@ test('Langue inconnue ramenée à fr', () => {
 test('isValidISODate gère les années bissextiles', () => {
   assert.strictEqual(isValidISODate('2028-02-29'), true);
   assert.strictEqual(isValidISODate('2027-02-29'), false);
+});
+
+test('Espace : facultatif, valeurs connues acceptées, inconnues rejetées', () => {
+  assert.strictEqual(validateReservation({ ...base(), space: '' }).data.space, null);
+  for (const space of ['ground', 'first', 'esplanade', 'undecided']) {
+    const r = validateReservation({ ...base(), space });
+    assert.strictEqual(r.valid, true, space);
+    assert.strictEqual(r.data.space, space);
+  }
+  const bad = validateReservation({ ...base(), space: 'toit' });
+  assert.strictEqual(bad.valid, false);
+  assert.ok(bad.errors.space);
 });
