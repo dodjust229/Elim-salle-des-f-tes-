@@ -13,7 +13,7 @@
   },
   "nav": {
     "home": "Home",
-    "venue": "The venue",
+    "venue": "Catalogue",
     "events": "Events",
     "decorations": "Decorations",
     "gallery": "Gallery",
@@ -113,10 +113,10 @@
     }
   },
   "venue": {
-    "metaTitle": "The venue — ELIM Salle des Fêtes Cotonou",
-    "metaDescription": "Discover ELIM Salle des Fêtes in Cotonou: a venue for your private, family and corporate receptions, on SOBETEX Street, near the beach.",
-    "title": "The venue",
-    "lead": "ELIM Salle des Fêtes is a reception venue in Cotonou dedicated to private, family and corporate events.",
+    "metaTitle": "Venue catalogue — ELIM Salle des Fêtes Cotonou",
+    "metaDescription": "The spaces at ELIM Salle des Fêtes in Cotonou: air-conditioned ground floor for 200 guests, air-conditioned first floor for 150 guests and an outdoor esplanade for 200 to 300 guests. SOBETEX Street, near the beach.",
+    "title": "Venue catalogue",
+    "lead": "Three reception spaces in Cotonou: two air-conditioned halls and an outdoor esplanade, for your private, family and corporate events.",
     "sections": [
       {
         "title": "A setting in Cotonou",
@@ -124,16 +124,16 @@
       },
       {
         "title": "For your receptions",
-        "text": "The venue hosts ceremonies and receptions of various kinds: weddings, birthdays, christenings, family celebrations, gala dinners, conferences and corporate events."
+        "text": "Our spaces host ceremonies and receptions of various kinds: weddings, birthdays, christenings, family celebrations, gala dinners, conferences and corporate events."
       },
       {
         "title": "Personal support",
         "text": "Every event is different. We talk with you about your project so we can guide you as well as possible. Contact us by phone or email with any questions."
       }
     ],
-    "note": "Information about capacity, facilities and services is provided directly on request, so that we can give you accurate and up-to-date answers.",
+    "note": "Air-conditioned ground floor: 200 guests. Air-conditioned first floor: 150 guests. Outdoor esplanade: 200 to 300 guests. Standard event duration: 7 hours.",
     "figureCaption": "Façade of ELIM Function Hall, Rue SOBETEX in Cotonou.",
-    "galleryTitle": "The hall and its surroundings",
+    "galleryTitle": "The venue and its surroundings",
     "galleryText": "A few views of the venue, from the sign to the entrance."
   },
   "events": {
@@ -297,8 +297,8 @@
     },
     "phones": {
       "title": "Phone",
-      "value1": "+229 67 67 46 81",
-      "value2": "+229 66 03 59 53"
+      "value1": "+229 01 92 08 65 48",
+      "value2": "+229 01 67 67 46 81"
     },
     "email": {
       "title": "Email",
@@ -322,7 +322,7 @@
     "sections": [
       {
         "title": "Site publisher",
-        "text": "ELIM Salle des Fêtes — Cotonou, SOBETEX Street, second-to-last street before the beach, Benin. Phone: +229 67 67 46 81 / +229 66 03 59 53. Email: elimsalles@gmail.com."
+        "text": "ELIM Salle des Fêtes — Cotonou, SOBETEX Street, second-to-last street before the beach, Benin. Phone: +229 01 92 08 65 48 / +229 01 67 67 46 81. Email: elimsalles@gmail.com."
       },
       {
         "title": "Purpose of the site",
