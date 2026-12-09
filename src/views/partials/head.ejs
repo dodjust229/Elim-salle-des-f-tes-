@@ -32,8 +32,8 @@
   <meta name="twitter:description" content="<%= meta.description %>">
   <% if (meta.ogImage) { %><meta name="twitter:image" content="<%= meta.ogImage %>"><% } %>
 
-  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#14110d" media="(prefers-color-scheme: dark)">
+  <%# Balise unique : theme-init.js la synchronise avec le thème appliqué (manuel ou système). %>
+  <meta name="theme-color" content="#f7f4ee" data-theme-color>
   <meta name="format-detection" content="telephone=no">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -44,10 +44,10 @@
   <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts.css?v=20261204-2">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261204-2">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261205-1">
 
   <!-- Initialisation du thème avant peinture (évite le flash) -->
-  <script src="/assets/theme-init.js"></script>
+  <script src="/assets/theme-init.js?v=20261205-1"></script>
 
   <% if (typeof jsonLd !== 'undefined' && jsonLd) { %>
   <script type="application/ld+json"><%- jsonLd %></script>
@@ -55,8 +55,3 @@
 </head>
 <body>
   <a class="skip-link" href="#main"><%= t('nav.skipToContent') %></a>
-  <% if (hasImage('salle-blanc-or')) { %>
-  <div class="page-watermark" aria-hidden="true">
-    <img src="<%= imgSrc('salle-blanc-or') %>" alt="" width="1008" height="1198" decoding="async" fetchpriority="low">
-  </div>
-  <% } %>
