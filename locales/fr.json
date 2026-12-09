@@ -13,7 +13,7 @@
   },
   "nav": {
     "home": "Accueil",
-    "venue": "La salle",
+    "venue": "Catalogue",
     "events": "Événements",
     "decorations": "Décorations",
     "gallery": "Galerie",
@@ -113,10 +113,10 @@
     }
   },
   "venue": {
-    "metaTitle": "La salle — ELIM Salle des Fêtes Cotonou",
-    "metaDescription": "Découvrez ELIM Salle des Fêtes à Cotonou : un lieu pour vos réceptions privées, familiales et professionnelles, rue SOBETEX, près de la plage.",
-    "title": "La salle",
-    "lead": "ELIM Salle des Fêtes est un lieu de réception à Cotonou dédié aux événements privés, familiaux et professionnels.",
+    "metaTitle": "Catalogue des espaces — ELIM Salle des Fêtes Cotonou",
+    "metaDescription": "Les espaces d'ELIM Salle des Fêtes à Cotonou : rez-de-chaussée climatisé pour 200 personnes, premier étage climatisé pour 150 personnes et esplanade extérieure pour 200 à 300 personnes. Rue SOBETEX, près de la plage.",
+    "title": "Catalogue des espaces",
+    "lead": "Trois espaces de réception à Cotonou : deux salles climatisées et une esplanade extérieure, pour vos événements privés, familiaux et professionnels.",
     "sections": [
       {
         "title": "Un cadre à Cotonou",
@@ -124,16 +124,16 @@
       },
       {
         "title": "Pour vos réceptions",
-        "text": "La salle accueille des cérémonies et réceptions de nature variée : mariages, anniversaires, baptêmes, fêtes familiales, dîners de gala, conférences et événements professionnels."
+        "text": "Nos espaces accueillent des cérémonies et réceptions de nature variée : mariages, anniversaires, baptêmes, fêtes familiales, dîners de gala, conférences et événements professionnels."
       },
       {
         "title": "Un accompagnement personnalisé",
         "text": "Chaque événement est différent. Nous échangeons avec vous sur votre projet afin de vous orienter au mieux. Contactez-nous par téléphone ou par e-mail pour toute question."
       }
     ],
-    "note": "Les informations relatives à la capacité, aux équipements et aux prestations sont communiquées directement sur demande, afin de vous donner des réponses exactes et à jour.",
+    "note": "Rez-de-chaussée climatisé : 200 personnes. Premier étage climatisé : 150 personnes. Esplanade extérieure : 200 à 300 personnes. Durée standard d'une prestation : 7 heures.",
     "figureCaption": "Façade d’ELIM Salle des Fêtes, rue SOBETEX à Cotonou.",
-    "galleryTitle": "La salle et ses abords",
+    "galleryTitle": "L'établissement et ses abords",
     "galleryText": "Quelques vues de l’établissement, de l’enseigne à l’entrée."
   },
   "events": {
@@ -297,8 +297,8 @@
     },
     "phones": {
       "title": "Téléphone",
-      "value1": "+229 67 67 46 81",
-      "value2": "+229 66 03 59 53"
+      "value1": "+229 01 92 08 65 48",
+      "value2": "+229 01 67 67 46 81"
     },
     "email": {
       "title": "E-mail",
@@ -322,7 +322,7 @@
     "sections": [
       {
         "title": "Éditeur du site",
-        "text": "ELIM Salle des Fêtes — Cotonou, rue SOBETEX, avant-dernière rue avant la plage, Bénin. Téléphone : +229 67 67 46 81 / +229 66 03 59 53. E-mail : elimsalles@gmail.com."
+        "text": "ELIM Salle des Fêtes — Cotonou, rue SOBETEX, avant-dernière rue avant la plage, Bénin. Téléphone : +229 01 92 08 65 48 / +229 01 67 67 46 81. E-mail : elimsalles@gmail.com."
       },
       {
         "title": "Objet du site",
