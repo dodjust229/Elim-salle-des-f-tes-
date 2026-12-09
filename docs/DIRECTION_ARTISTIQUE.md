@@ -1,6 +1,6 @@
-# Direction artistique — diagnostic comparatif
+# Direction artistique — diagnostic et mise en œuvre
 
-**9 décembre 2026 — branche `claude/epic-goodall-dvl2wq` @ 67cc1a7.** Étape 1 : constat seulement, aucun style modifié.
+**Mise à jour du 9 décembre 2026 — branche `claude/epic-goodall-dvl2wq`.** La direction artistique décrite ici est **appliquée** dans `public/css/styles.css` et `public/js/pro.js` : voir la section 9 pour ce qui a été réalisé. Les sections 1 à 8 conservent le diagnostic initial (fait sur le commit 67cc1a7, avant mise en œuvre) ; leurs numéros de ligne `css:<ligne>` renvoient à cet état antérieur de la feuille.
 
 Références : `public/css/styles.css` (noté `css:<ligne>`), `public/js/main.js`, `public/js/pro.js`, vues `src/views/**`.
 

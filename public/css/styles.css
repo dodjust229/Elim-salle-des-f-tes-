@@ -1020,7 +1020,6 @@ body:has(.lightbox.is-open) .quickbar { display: none; }
 html.reveal-on [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out); transition-delay: var(--rd, 0ms); }
 /* Photos : léger dévoilement à l'apparition (échelle 1,06 → 1, une seule fois) */
 html.reveal-on [data-reveal]:not(.is-in) :is(.space-img, .split-img, .mosaic-img, .space-card-img, .gallery-img, .deco-img) { transform: scale(1.06); }
-:is(.space-img, .split-img, .space-card-img, .deco-img) { transition: transform 1.1s var(--ease-out); }
 html.reveal-on [data-reveal].is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .seq-in { animation: none; }
@@ -1326,3 +1325,9 @@ html.reveal-on [data-reveal].is-in { opacity: 1; transform: none; }
 @media (hover: none) { .contact-action:hover, .space-card:hover .space-card-img { transform: none; } }
 .chip { transition: background-color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease); }
 .quickbar-link svg { flex-shrink: 0; }
+
+/* ---------- Dévoilement des photos : transition commune ----------
+   Placée en fin de feuille avec la spécificité de « .gallery-item img » pour
+   l'emporter sur les transitions plus courtes définies plus haut (400 ms, 0,9 s) :
+   toutes les photos passent de l'échelle 1,06 à 1 sur la même durée. */
+html :is(.space-img, .split-img, .space-card-img, .deco-img, .gallery-img, .mosaic-img) { transition: transform 1.1s var(--ease-out); }
