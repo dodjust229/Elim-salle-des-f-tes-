@@ -1,0 +1,233 @@
+{
+  "photos": {
+    "batiment-facade": {
+      "width": 1904,
+      "height": 1280,
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    "batiment-entree": {
+      "width": 1280,
+      "height": 1920,
+      "widths": [
+        480,
+        960,
+        1280
+      ]
+    },
+    "rdc-salle": {
+      "width": 1280,
+      "height": 634,
+      "widths": [
+        480,
+        960,
+        1280
+      ]
+    },
+    "rdc-perspective": {
+      "width": 720,
+      "height": 1152,
+      "widths": [
+        480,
+        720
+      ]
+    },
+    "rdc-scene": {
+      "width": 720,
+      "height": 1152,
+      "widths": [
+        480,
+        720
+      ]
+    },
+    "rdc-table-marine": {
+      "width": 720,
+      "height": 1152,
+      "widths": [
+        480,
+        720
+      ]
+    },
+    "rdc-table-noir-or": {
+      "width": 720,
+      "height": 1152,
+      "widths": [
+        480,
+        720
+      ]
+    },
+    "etage-salle": {
+      "width": 1024,
+      "height": 617,
+      "widths": [
+        480,
+        1024
+      ]
+    },
+    "etage-perspective": {
+      "width": 960,
+      "height": 1280,
+      "widths": [
+        480,
+        960
+      ]
+    },
+    "etage-communion": {
+      "width": 960,
+      "height": 1280,
+      "widths": [
+        480,
+        960
+      ]
+    },
+    "etage-table-honneur": {
+      "width": 960,
+      "height": 1280,
+      "widths": [
+        480,
+        960
+      ]
+    },
+    "etage-table-charite": {
+      "width": 772,
+      "height": 860,
+      "widths": [
+        480,
+        772
+      ]
+    },
+    "etage-table-bleue": {
+      "width": 960,
+      "height": 1280,
+      "widths": [
+        480,
+        960
+      ]
+    },
+    "etage-table-lumiere": {
+      "width": 960,
+      "height": 1280,
+      "widths": [
+        480,
+        960
+      ]
+    },
+    "etage-vue": {
+      "width": 960,
+      "height": 1280,
+      "widths": [
+        480,
+        960
+      ]
+    },
+    "reception-emeraude-salle": {
+      "width": 960,
+      "height": 1280,
+      "widths": [
+        480,
+        960
+      ]
+    },
+    "reception-emeraude-table": {
+      "width": 960,
+      "height": 1280,
+      "widths": [
+        480,
+        960
+      ]
+    },
+    "reception-emeraude-fleurs": {
+      "width": 960,
+      "height": 1280,
+      "widths": [
+        480,
+        960
+      ]
+    },
+    "reception-buffet": {
+      "width": 720,
+      "height": 1152,
+      "widths": [
+        480,
+        720
+      ]
+    },
+    "reception-coeurs": {
+      "width": 964,
+      "height": 1062,
+      "widths": [
+        480,
+        964
+      ]
+    },
+    "reception-coeurs-table": {
+      "width": 868,
+      "height": 1037,
+      "widths": [
+        480,
+        868
+      ]
+    },
+    "deco-blanc-or": {
+      "width": 1008,
+      "height": 1198,
+      "widths": [
+        480,
+        1008
+      ]
+    },
+    "deco-bleu-blanc": {
+      "width": 1471,
+      "height": 812,
+      "widths": [
+        480,
+        960,
+        1471
+      ]
+    },
+    "deco-rose-bleu-ciel": {
+      "width": 1372,
+      "height": 880,
+      "widths": [
+        480,
+        960,
+        1372
+      ]
+    },
+    "deco-argent-or": {
+      "width": 1363,
+      "height": 896,
+      "widths": [
+        480,
+        960,
+        1363
+      ]
+    }
+  },
+  "brand": {
+    "logo": {
+      "width": 893,
+      "height": 603,
+      "widths": [
+        240,
+        480
+      ]
+    },
+    "logoMark": {
+      "width": 893,
+      "height": 455,
+      "widths": [
+        96,
+        192
+      ]
+    }
+  },
+  "og": {
+    "file": "og-elim.jpg",
+    "width": 1200,
+    "height": 630
+  }
+}

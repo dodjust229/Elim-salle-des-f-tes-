@@ -4,16 +4,16 @@ const rateLimit = require('express-rate-limit');
 const config = require('../config');
 
 /**
- * Limitation de débit globale (toutes les routes).
+ * Limitation de débit globale des pages (les fichiers statiques sont servis
+ * avant ce middleware). Les opérateurs mobiles partagent souvent une même
+ * adresse IP entre de nombreux abonnés : la limite reste donc large.
  */
 const globalLimiter = rateLimit({
   windowMs: config.rateLimit.windowMs,
   max: config.rateLimit.max,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: 'RATE_LIMIT' },
-  // Ne pas compter les fichiers statiques
-  skip: (req) => req.path.startsWith('/assets') || req.path.startsWith('/images'),
+  message: 'Trop de requêtes. Merci de réessayer dans quelques minutes.',
 });
 
 /**
@@ -24,8 +24,7 @@ const formLimiter = rateLimit({
   max: config.rateLimit.formMax,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: 'RATE_LIMIT' },
-  keyGenerator: (req) => req.ip,
+  message: 'Trop de demandes envoyées. Merci de réessayer plus tard ou de nous appeler.',
 });
 
 module.exports = { globalLimiter, formLimiter };

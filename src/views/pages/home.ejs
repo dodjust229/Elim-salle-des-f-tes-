@@ -1,32 +1,38 @@
-<%- include('../partials/head', { t: t, meta: meta, lang: lang, jsonLd: JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "EventVenue",
-  "name": "ELIM Salle des Fêtes",
-  "description": t('meta.defaultDescription'),
-  "url": siteUrl + '/' + lang + '/',
-  "image": siteUrl + imgSrc('facade-cour'),
-  "telephone": ["+22967674681", "+22966035953"],
-  "email": "elimsalles@gmail.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Rue SOBETEX, avant-dernière rue avant la plage",
-    "addressLocality": "Cotonou",
-    "addressCountry": "BJ"
-  },
-  "sameAs": ["https://www.facebook.com/elimsalles"]
-}) }) %>
-<%- include('../partials/header', { t: t, lang: lang, page: page }) %>
+<%
+  var jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'EventVenue',
+    '@id': siteUrl + '/#venue',
+    name: business.name,
+    description: t('meta.defaultDescription'),
+    url: siteUrl + '/' + lang + '/',
+    image: [siteUrl + ogImage.url, siteUrl + imgSrc('rdc-salle'), siteUrl + imgSrc('etage-perspective')],
+    logo: siteUrl + '/images/logo-480.png',
+    telephone: business.phones.primary.tel,
+    email: business.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: business.address.street,
+      addressLocality: business.address.locality,
+      addressCountry: business.address.country
+    },
+    areaServed: 'Cotonou',
+    priceRange: priceRange,
+    maximumAttendeeCapacity: Math.max.apply(null, spaces.map(function (s) { return s.capacity.max; })),
+    contactPoint: [
+      { '@type': 'ContactPoint', telephone: business.phones.primary.tel, contactType: 'reservations', availableLanguage: ['fr'] },
+      { '@type': 'ContactPoint', telephone: business.phones.secondary.tel, contactType: 'customer service', availableLanguage: ['fr'] }
+    ],
+    sameAs: [business.facebook]
+  };
+%>
+<%- include('../partials/head', { jsonLd: jsonLd }) %>
+<%- include('../partials/header') %>
 
 <main id="main">
   <section class="hero-pro">
     <div class="hero-media">
-      <%- img('facade-cour', {
-        alt: t('gallery.items.facadeCour'),
-        sizes: '100vw',
-        priority: true,
-        className: 'hero-picture',
-        imgClass: 'hero-img'
-      }) %>
+      <%- img('batiment-facade', { alt: t('media.batimentFacade'), sizes: '100vw', priority: true, className: 'hero-picture', imgClass: 'hero-img' }) %>
     </div>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="container hero-content">
@@ -36,11 +42,12 @@
         <p class="hero-sub"><%= t('home.hero.subtitle') %></p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="/<%= lang %>/booking"><%= t('home.hero.primary') %></a>
-          <a class="btn btn-glass btn-lg" href="/<%= lang %>/gallery"><%= t('home.hero.secondary') %></a>
+          <a class="btn btn-glass btn-lg" href="/<%= lang %>/venue"><%= t('actions.seeCatalogue') %></a>
         </div>
-        <ul class="hero-facts">
-          <li><span class="hero-fact-dot" aria-hidden="true"></span><%= t('home.hero.fact1') %></li>
-          <li><span class="hero-fact-dot" aria-hidden="true"></span><%= t('home.hero.fact2') %></li>
+        <ul class="hero-facts" role="list">
+          <% spaces.forEach(function (s) { %>
+          <li><strong><%= s.capacityLabel %></strong> <%= t('venue.labels.guestsShort') %> · <%= s.name %></li>
+          <% }); %>
         </ul>
       </div>
     </div>
@@ -49,11 +56,12 @@
   <section class="section">
     <div class="container">
       <div class="section-head">
+        <span class="eyebrow"><%= t('home.intro.eyebrow') %></span>
         <h2><%= t('home.intro.title') %></h2>
         <p class="lead"><%= t('home.intro.text') %></p>
       </div>
       <div class="grid grid-4">
-        <% t('home.highlights.items').forEach(function(item, idx){ %>
+        <% t('home.highlights.items').forEach(function (item, idx) { %>
         <article class="card card--num">
           <span class="card-num" aria-hidden="true"><%= String(idx + 1).padStart(2, '0') %></span>
           <h3><%= item.title %></h3>
@@ -65,54 +73,63 @@
   </section>
 
   <section class="section section--sunken">
-    <div class="container split">
-      <div class="split-media">
-        <%- img('facade-enseigne', {
-          alt: t('gallery.items.facadeEnseigne'),
-          sizes: '(max-width: 860px) 92vw, 46vw',
-          className: 'split-picture',
-          imgClass: 'split-img'
-        }) %>
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow"><%= t('nav.venue') %></span>
+          <h2><%= t('home.spaces.title') %></h2>
+          <p class="lead"><%= t('home.spaces.text') %></p>
+        </div>
+        <a class="btn btn-outline" href="/<%= lang %>/venue"><%= t('actions.seeCatalogue') %></a>
       </div>
-      <div class="split-copy">
-        <span class="eyebrow"><%= t('nav.venue') %></span>
-        <h2><%= t('home.venueTeaser.title') %></h2>
-        <p class="lead"><%= t('home.venueTeaser.text') %></p>
-        <a class="btn btn-outline" href="/<%= lang %>/venue"><%= t('actions.discoverVenue') %></a>
-      </div>
+      <ul class="space-cards" role="list">
+        <% spaces.forEach(function (s) { %>
+        <li>
+          <a class="space-card" href="/<%= lang %>/venue#space-<%= s.id %>">
+            <% if (s.photo) { %>
+              <%- img(s.photo, { alt: t('media.' + s.photoAlt), sizes: '(max-width: 860px) 92vw, 30vw', className: 'space-card-picture', imgClass: 'space-card-img' }) %>
+            <% } else { %>
+              <span class="space-card-placeholder" aria-hidden="true"><span><%= s.capacityLabel %></span><small><%= t('venue.labels.guests') %></small></span>
+            <% } %>
+            <span class="space-card-body">
+              <span class="space-card-name"><%= s.name %></span>
+              <span class="space-card-meta"><%= s.capacityLabel %> <%= t('venue.labels.guestsShort') %> · <%= s.outdoor ? t('venue.labels.outdoor') : t('venue.labels.airConditioned') %></span>
+              <span class="space-card-price"><span><%= t('venue.labels.from') %></span> <%= s.startingPrice %></span>
+            </span>
+          </a>
+        </li>
+        <% }); %>
+      </ul>
+      <p class="note"><%= t('venue.priceNote.short') %></p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
       <div class="section-head">
+        <span class="eyebrow"><%= t('nav.events') %></span>
         <h2><%= t('home.eventsTeaser.title') %></h2>
         <p class="lead"><%= t('home.eventsTeaser.text') %></p>
       </div>
-      <div class="grid grid-3">
-        <% t('events.items').slice(0, 6).forEach(function(item){ %>
-        <article class="card">
-          <h3><%= item.title %></h3>
-          <p><%= item.text %></p>
-        </article>
-        <% }); %>
-      </div>
-      <p class="section-more"><a class="btn btn-outline" href="/<%= lang %>/events"><%= t('actions.seeEvents') %></a></p>
+      <%- include('../partials/event-cards') %>
     </div>
   </section>
 
   <section class="section section--sunken">
     <div class="container">
-      <div class="section-head">
-        <h2><%= t('home.galleryTeaser.title') %></h2>
-        <p class="lead"><%= t('home.galleryTeaser.text') %></p>
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow"><%= t('nav.gallery') %></span>
+          <h2><%= t('home.galleryTeaser.title') %></h2>
+          <p class="lead"><%= t('home.galleryTeaser.text') %></p>
+        </div>
+        <a class="btn btn-outline" href="/<%= lang %>/gallery"><%= t('actions.viewGallery') %></a>
       </div>
-      <div class="teaser-gallery rail">
-        <%- img('salle-bleu-blanc', { alt: t('gallery.items.salleBleuBlanc'), sizes: '(max-width: 860px) 92vw, 30vw', className: 'teaser-picture', imgClass: 'teaser-img' }) %>
-        <%- img('salle-rose-bleu-ciel', { alt: t('gallery.items.salleRoseBleuCiel'), sizes: '(max-width: 860px) 92vw, 30vw', className: 'teaser-picture', imgClass: 'teaser-img' }) %>
-        <%- img('table-honneur-argent-or', { alt: t('gallery.items.tableHonneur'), sizes: '(max-width: 860px) 92vw, 30vw', className: 'teaser-picture', imgClass: 'teaser-img' }) %>
+      <div class="mosaic">
+        <a class="mosaic-item mosaic-item--wide" href="/<%= lang %>/gallery?cat=ground"><%- img('rdc-salle', { alt: t('media.rdcSalle'), sizes: '(max-width: 860px) 92vw, 58vw', className: 'mosaic-picture', imgClass: 'mosaic-img' }) %><span class="mosaic-label"><%= t('gallery.filters.ground') %></span></a>
+        <a class="mosaic-item" href="/<%= lang %>/gallery?cat=first"><%- img('etage-table-charite', { alt: t('media.etageTableCharite'), sizes: '(max-width: 860px) 46vw, 28vw', className: 'mosaic-picture', imgClass: 'mosaic-img' }) %><span class="mosaic-label"><%= t('gallery.filters.first') %></span></a>
+        <a class="mosaic-item" href="/<%= lang %>/gallery?cat=decorations"><%- img('reception-emeraude-table', { alt: t('media.receptionEmeraudeTable'), sizes: '(max-width: 860px) 46vw, 28vw', className: 'mosaic-picture', imgClass: 'mosaic-img' }) %><span class="mosaic-label"><%= t('gallery.filters.decorations') %></span></a>
       </div>
-      <p class="section-more"><a class="btn btn-outline" href="/<%= lang %>/gallery"><%= t('actions.viewGallery') %></a></p>
     </div>
   </section>
 
@@ -123,10 +140,13 @@
           <h2><%= t('home.cta.title') %></h2>
           <p><%= t('home.cta.text') %></p>
         </div>
-        <a class="btn btn-primary btn-lg" href="/<%= lang %>/booking"><%= t('actions.book') %></a>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="/<%= lang %>/booking"><%= t('actions.book') %></a>
+          <a class="btn btn-glass btn-lg" href="<%= whatsappUrl() %>" target="_blank" rel="noopener noreferrer"><%= t('actions.whatsapp') %><span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
-<%- include('../partials/footer', { t: t, lang: lang, page: page }) %>
+<%- include('../partials/footer') %>

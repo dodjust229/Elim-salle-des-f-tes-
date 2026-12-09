@@ -1,40 +1,41 @@
 name: ELIM quality checks
 on:
   push:
-    branches: [feat/gpt-site-complet]
+    branches: ['claude/**']
   pull_request:
     branches: [main]
 permissions:
   contents: read
 jobs:
-  syntax:
+  quality:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Generate dependency lockfile
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          cache: npm
       - name: Install from lockfile
-        run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Optimize original images
-        run: npm run images:build
-      - run: npm run check
+        run: npm ci --no-audit --no-fund
+      - name: Static checks
+        run: npm run check
+      - name: Tests
+        run: npm test
       - name: Smoke test HTTP routes and static assets
+        env:
+          NODE_ENV: production
+          SITE_URL: https://elim-salles-des-fetes.onrender.com
         run: |
-          PORT=10000 node server.js >/tmp/elim-server.log 2>&1 &
+          PORT=10000 node src/server.js >/tmp/elim-server.log 2>&1 &
           pid=$!
           trap 'kill $pid 2>/dev/null || true' EXIT
           for attempt in $(seq 1 20); do
             if curl -fsS http://127.0.0.1:10000/fr/ >/dev/null; then break; fi
             sleep 0.5
           done
-          curl -fsS http://127.0.0.1:10000/app.js >/dev/null
-          curl -fsS http://127.0.0.1:10000/locales/fr.js >/dev/null
-          curl -fsS http://127.0.0.1:10000/image-manifest.js >/dev/null
-          curl -fsS http://127.0.0.1:10000/images/facade-02-480.webp >/dev/null
-          curl -fsS http://127.0.0.1:10000/assets/originals/preview%20%286%29.webp >/dev/null
+          for path in /fr/ /en/venue /de/gallery?cat=family /es/booking /robots.txt /sitemap.xml /images/manifest.json /images/og-elim.jpg; do
+            curl -fsS "http://127.0.0.1:10000$path" >/dev/null || { echo "échec $path"; cat /tmp/elim-server.log; exit 1; }
+          done
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:10000/fr/not-a-page)" = "404"
       - name: Audit production dependencies
-        run: npm audit
+        run: npm audit --omit=dev

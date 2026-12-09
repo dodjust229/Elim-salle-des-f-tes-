@@ -1,34 +1,25 @@
 # État du projet — ELIM Salle des Fêtes
 
-**Mise à jour : 4 décembre 2026**
+**Mise à jour : 9 décembre 2026** (branche `claude/epic-goodall-dvl2wq`, non déployée)
 
-## Version destinée à la production
+## Contenu
 
-- Site Express/EJS multilingue : français, anglais, allemand et espagnol.
-- Pages : accueil, lieu, événements, décorations, galerie, demande de réservation, contact, mentions légales, confidentialité et 404.
-- Logo et sept photographies distinctes déjà présents dans `assets/originals/` du dépôt GitHub ; les images sont servies directement depuis ces originaux.
-- Thèmes clair/sombre, confort visuel, galerie et lightbox.
-- Formulaire validé côté serveur puis redirigé vers WhatsApp au +229 67 67 46 81. Le visiteur doit vérifier et envoyer lui-même le message.
-- Aucune demande n'est enregistrée par le site ; aucune base de données, SMTP ou clé d'e-mail n'est nécessaire.
+- Site Express/EJS en 4 langues (FR référence, EN, DE, ES).
+- Pages : accueil, catalogue, événements, décorations, galerie (filtres `?cat=`), à propos, demande de réservation, contact, mentions légales, confidentialité, 404 et page d'erreur.
+- Catalogue : rez-de-chaussée (200 pers., dès 500 000 FCFA), premier étage (150 pers., dès 400 000 FCFA), esplanade (200–300 pers., dès 300 000 FCFA), tableau comparatif, mention « conditions négociables ».
+- Galerie : 25 photos réelles recadrées (filigranes et logos retirés), 5 catégories.
+- Contacts : +229 01 92 08 65 48 (principal, WhatsApp), +229 01 67 67 46 81, elimsalles@gmail.com, facebook.com/elimsalles.
 
-## Infrastructure conservée
+## Contrôles sur cette révision
 
-- GitHub : `dodjust229/Elim-salle-des-f-tes-`, branche `main`.
-- Render : service existant `elim-salles-des-fetes`, URL `https://elim-salles-des-fetes.onrender.com`.
-- Plan existant : Free, région Frankfurt, auto-deploy sur `main`.
+- `npm test` : 40/40.
+- `npm run check` : tous les contrôles statiques passent.
+- Rendu vérifié par captures Playwright (bureau 1366 px, mobile 390 px), sans erreur console.
 
-## Contrôles effectués sur cette révision
+## Infrastructure (inchangée)
 
-- Syntaxe JavaScript : vérifiée.
-- Fichiers JSON des quatre langues : valides ; clés `booking` cohérentes.
-- Tests unitaires de validation : 14/14 réussis.
-- Tests HTTP complets : non exécutés dans l'environnement courant, car les dépendances npm n'ont pas pu être installées avant expiration du délai réseau.
-- Test de bout en bout WhatsApp : ajouté à `tests/integration.test.js`, à exécuter après installation des dépendances.
+- GitHub `dodjust229/Elim-salle-des-f-tes-`, Render `elim-salles-des-fetes` (auto-deploy sur `main`).
 
-## Points restant à vérifier après déploiement
+## Points ouverts
 
-1. Pages et ressources statiques sur les quatre langues.
-2. Chargement du logo et des sept photos depuis `assets/originals/`.
-3. Soumission d'une demande et redirection WhatsApp sur mobile et ordinateur.
-4. Confirmation que le numéro +229 67 67 46 81 reçoit bien les messages.
-5. Identité juridique complète de l'éditeur à ajouter aux mentions légales.
+Voir `docs/AUDIT.md`, section « Questions pour le propriétaire ».

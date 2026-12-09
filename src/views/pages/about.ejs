@@ -1,0 +1,82 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main">
+  <div class="page-head">
+    <div class="container">
+      <span class="eyebrow"><%= t('nav.about') %></span>
+      <h1><%= t('about.title') %></h1>
+      <p class="lead"><%= t('about.lead') %></p>
+    </div>
+  </div>
+
+  <section class="section section--tight">
+    <div class="container split">
+      <div class="split-media">
+        <%- img('batiment-entree', { alt: t('media.batimentEntree'), sizes: '(max-width: 860px) 92vw, 46vw', priority: true, className: 'split-picture', imgClass: 'split-img' }) %>
+      </div>
+      <div class="split-copy">
+        <h2><%= t('about.story.title') %></h2>
+        <% t('about.story.paragraphs').forEach(function (p) { %>
+        <p><%= p %></p>
+        <% }); %>
+        <dl class="about-facts">
+          <% spaces.forEach(function (s) { %>
+          <div><dt><%= s.name %></dt><dd><%= s.capacityLabel %> <%= t('venue.labels.guestsShort') %> · <%= s.outdoor ? t('venue.labels.outdoor') : t('venue.labels.airConditioned') %></dd></div>
+          <% }); %>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken">
+    <div class="container">
+      <div class="section-head">
+        <h2><%= t('about.values.title') %></h2>
+      </div>
+      <div class="grid grid-3">
+        <% t('about.values.items').forEach(function (item) { %>
+        <article class="card">
+          <h3><%= item.title %></h3>
+          <p><%= item.text %></p>
+        </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2><%= t('about.steps.title') %></h2>
+        <p class="lead"><%= t('about.steps.lead') %></p>
+      </div>
+      <ol class="steps">
+        <% t('about.steps.items').forEach(function (item, i) { %>
+        <li class="step">
+          <span class="step-num" aria-hidden="true"><%= i + 1 %></span>
+          <h3><%= item.title %></h3>
+          <p><%= item.text %></p>
+        </li>
+        <% }); %>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2><%= t('about.cta.title') %></h2>
+          <p><%= t('contact.address.value') %>, <%= t('contact.address.country') %>.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="/<%= lang %>/venue"><%= t('actions.seeCatalogue') %></a>
+          <a class="btn btn-glass btn-lg" href="/<%= lang %>/contact"><%= t('actions.contactUs') %></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

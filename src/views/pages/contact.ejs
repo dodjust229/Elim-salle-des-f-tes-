@@ -1,5 +1,5 @@
-<%- include('../partials/head', { t: t, meta: meta, lang: lang }) %>
-<%- include('../partials/header', { t: t, lang: lang, page: page }) %>
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
 
 <main id="main">
   <div class="page-head">
@@ -10,8 +10,27 @@
     </div>
   </div>
 
-  <section class="section">
+  <section class="section section--tight">
     <div class="container">
+      <ul class="contact-actions" role="list">
+        <li><a class="contact-action" href="tel:<%= business.phones.primary.tel %>">
+          <span class="contact-action-label"><%= t('contact.phones.primaryLabel') %></span>
+          <span class="contact-action-value"><%= business.phones.primary.display %></span>
+        </a></li>
+        <li><a class="contact-action" href="tel:<%= business.phones.secondary.tel %>">
+          <span class="contact-action-label"><%= t('contact.phones.secondaryLabel') %></span>
+          <span class="contact-action-value"><%= business.phones.secondary.display %></span>
+        </a></li>
+        <li><a class="contact-action" href="<%= whatsappUrl(t('contact.whatsappMessage')) %>" target="_blank" rel="noopener noreferrer">
+          <span class="contact-action-label"><%= t('actions.whatsapp') %><span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></span>
+          <span class="contact-action-value"><%= business.phones.primary.display %></span>
+        </a></li>
+        <li><a class="contact-action" href="mailto:<%= business.email %>">
+          <span class="contact-action-label"><%= t('contact.email.title') %></span>
+          <span class="contact-action-value"><%= business.email %></span>
+        </a></li>
+      </ul>
+
       <div class="contact-grid">
         <div class="contact-list">
           <div class="contact-item">
@@ -19,33 +38,16 @@
             <div>
               <h2 class="contact-h"><%= t('contact.address.title') %></h2>
               <p><%= t('contact.address.value') %><br><%= t('contact.address.country') %></p>
+              <p><a href="<%= business.mapsUrl %>" target="_blank" rel="noopener noreferrer"><%= t('actions.itinerary') %> →<span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a></p>
             </div>
           </div>
-
-          <div class="contact-item">
-            <span class="ci-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
-            <div>
-              <h2 class="contact-h"><%= t('contact.phones.title') %></h2>
-              <p><a href="tel:+22967674681"><%= t('contact.phones.value1') %></a><br><a href="tel:+22966035953"><%= t('contact.phones.value2') %></a></p>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <span class="ci-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
-            <div>
-              <h2 class="contact-h"><%= t('contact.email.title') %></h2>
-              <p><a href="mailto:elimsalles@gmail.com"><%= t('contact.email.value') %></a></p>
-            </div>
-          </div>
-
           <div class="contact-item">
             <span class="ci-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
             <div>
               <h2 class="contact-h"><%= t('contact.facebook.title') %></h2>
-              <p><a href="<%= t('contact.facebook.url') %>" target="_blank" rel="noopener noreferrer"><%= t('contact.facebook.value') %><span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a></p>
+              <p><a href="<%= business.facebook %>" target="_blank" rel="noopener noreferrer"><%= t('contact.facebook.value') %><span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a></p>
             </div>
           </div>
-
           <div class="contact-item">
             <span class="ci-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
             <div>
@@ -53,19 +55,16 @@
               <p><%= t('contact.access.text') %></p>
             </div>
           </div>
-
           <a class="btn btn-primary" href="/<%= lang %>/booking"><%= t('contact.cta') %></a>
         </div>
 
-        <div class="map-placeholder" role="img" aria-label="<%= t('contact.address.value') %>">
-          <div>
-            <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" focusable="false"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-            <p><%= t('contact.address.value') %></p>
-          </div>
-        </div>
+        <figure class="contact-figure">
+          <%- img('batiment-entree', { alt: t('media.batimentEntree'), sizes: '(max-width: 860px) 92vw, 44vw', className: 'contact-picture', imgClass: 'contact-img' }) %>
+          <figcaption><%= t('contact.figureCaption') %></figcaption>
+        </figure>
       </div>
     </div>
   </section>
 </main>
 
-<%- include('../partials/footer', { t: t, lang: lang, page: page }) %>
+<%- include('../partials/footer') %>

@@ -194,7 +194,59 @@
     update();
   });
 
-  /* ---------- Lightbox galerie ---------- */
+  /* ---------- Galerie : filtres (liens ?cat=… améliorés sans rechargement) ---------- */
+  var galleryRoot = document.querySelector('[data-gallery]');
+  var cells = galleryRoot ? Array.prototype.slice.call(galleryRoot.querySelectorAll('[data-categories]')) : [];
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function applyFilter(cat, opts) {
+    if (!galleryRoot) return;
+    var links = galleryRoot.querySelectorAll('[data-filter]');
+    var known = Array.prototype.some.call(links, function (l) { return l.getAttribute('data-filter') === cat; });
+    if (!known) cat = 'all';
+    links.forEach(function (l) {
+      if (l.getAttribute('data-filter') === cat) l.setAttribute('aria-current', 'true');
+      else l.removeAttribute('aria-current');
+    });
+    cells.forEach(function (cell) {
+      var show = cat === 'all' || (' ' + cell.getAttribute('data-categories') + ' ').indexOf(' ' + cat + ' ') !== -1;
+      var wasHidden = cell.hidden;
+      cell.hidden = !show;
+      cell.classList.remove('is-entering');
+      if (show && wasHidden && !reduceMotion) {
+        void cell.offsetWidth;
+        cell.classList.add('is-entering');
+      }
+    });
+    galleryRoot.querySelectorAll('[data-intro]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-intro') !== cat;
+    });
+    galleryRoot.setAttribute('data-active', cat);
+    var query = cat === 'all' ? '' : '?cat=' + encodeURIComponent(cat);
+    if (opts && opts.push && window.history && history.pushState) {
+      history.pushState({ cat: cat }, '', window.location.pathname + query);
+    }
+    // Le sélecteur de langue conserve le filtre actif.
+    document.querySelectorAll('[data-lang-link]').forEach(function (a) {
+      a.setAttribute('href', a.getAttribute('href').split('?')[0] + query);
+    });
+  }
+
+  if (galleryRoot) {
+    galleryRoot.querySelectorAll('[data-filter]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+        e.preventDefault();
+        applyFilter(link.getAttribute('data-filter'), { push: true });
+      });
+    });
+    window.addEventListener('popstate', function () {
+      var match = /[?&]cat=([^&]+)/.exec(window.location.search);
+      applyFilter(match ? decodeURIComponent(match[1]) : 'all');
+    });
+  }
+
+  /* ---------- Visionneuse ---------- */
   var lightbox = document.querySelector('[data-lightbox]');
   if (lightbox) {
     var lbImg = lightbox.querySelector('[data-lb-img]');
@@ -208,51 +260,54 @@
     var lastFocused = null;
     var counterTpl = lightbox.getAttribute('data-counter-tpl') || '{current} / {total}';
 
-    function visibleTriggers() {
-      return triggers.filter(function (t) { return t.offsetParent !== null; });
-    }
+    var visibleTriggers = function () {
+      return triggers.filter(function (t) {
+        var cell = t.closest('[data-categories]');
+        return !cell || !cell.hidden;
+      });
+    };
 
-    function show(index) {
+    var show = function (index) {
       var list = visibleTriggers();
       if (!list.length) return;
       current = (index + list.length) % list.length;
       var trigger = list[current];
-      var full = trigger.getAttribute('data-full');
       var alt = trigger.getAttribute('data-alt') || '';
-      lbImg.setAttribute('src', full);
+      lbImg.setAttribute('src', trigger.getAttribute('data-full'));
       lbImg.setAttribute('alt', alt);
       if (lbCaption) lbCaption.textContent = alt;
       if (lbCounter) {
-        lbCounter.textContent = counterTpl
-          .replace('{current}', String(current + 1))
-          .replace('{total}', String(list.length));
+        lbCounter.textContent = counterTpl.replace('{current}', String(current + 1)).replace('{total}', String(list.length));
       }
-    }
+      // Précharge l'image suivante pour une navigation fluide.
+      var nextTrigger = list[(current + 1) % list.length];
+      if (nextTrigger) { var pre = new Image(); pre.src = nextTrigger.getAttribute('data-full'); }
+    };
 
-    function open(index) {
+    var open = function (index) {
       lastFocused = document.activeElement;
       show(index);
       lightbox.classList.add('is-open');
       lightbox.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       if (btnClose) btnClose.focus();
-    }
+    };
 
-    function close() {
+    var close = function () {
       lightbox.classList.remove('is-open');
       lightbox.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
       if (lastFocused && lastFocused.focus) lastFocused.focus();
-    }
+    };
 
-    function next() { show(current + 1); }
-    function prev() { show(current - 1); }
+    var next = function () { show(current + 1); };
+    var prev = function () { show(current - 1); };
 
-    triggers.forEach(function (trigger, i) {
+    triggers.forEach(function (trigger) {
       trigger.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
         e.preventDefault();
-        var list = visibleTriggers();
-        open(list.indexOf(trigger));
+        open(visibleTriggers().indexOf(trigger));
       });
     });
 
@@ -260,19 +315,16 @@
     if (btnNext) btnNext.addEventListener('click', next);
     if (btnPrev) btnPrev.addEventListener('click', prev);
 
-    // Clic sur le fond ferme
     lightbox.addEventListener('click', function (e) {
       if (e.target === lightbox) close();
     });
 
-    // Clavier
     document.addEventListener('keydown', function (e) {
       if (!lightbox.classList.contains('is-open')) return;
       if (e.key === 'Escape') { e.preventDefault(); close(); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
       else if (e.key === 'Tab') {
-        // Piège de focus simple dans la lightbox
         var focusables = lightbox.querySelectorAll('button');
         if (!focusables.length) return;
         var first = focusables[0];
@@ -282,7 +334,6 @@
       }
     });
 
-    // Tactile (swipe)
     var touchStartX = 0;
     var touchStartY = 0;
     lightbox.addEventListener('touchstart', function (e) {
@@ -290,7 +341,6 @@
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
     }, { passive: true });
-
     lightbox.addEventListener('touchend', function (e) {
       if (e.changedTouches.length !== 1) return;
       var dx = e.changedTouches[0].clientX - touchStartX;
@@ -301,31 +351,22 @@
     }, { passive: true });
   }
 
-  /* ---------- Filtres galerie ---------- */
-  var filterBtns = document.querySelectorAll('[data-filter]');
-  if (filterBtns.length) {
-    filterBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var cat = btn.getAttribute('data-filter');
-        filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-        document.querySelectorAll('[data-category]').forEach(function (item) {
-          var show = cat === 'all' || item.getAttribute('data-category') === cat;
-          item.hidden = !show;
-        });
-      });
-    });
-  }
-
   /* ---------- Formulaire : état d'envoi ---------- */
   var form = document.querySelector('[data-booking-form]');
   if (form) {
+    var submitBtn = form.querySelector('[type="submit"]');
+    var idleLabel = submitBtn ? submitBtn.textContent : '';
     form.addEventListener('submit', function () {
-      var btn = form.querySelector('[type="submit"]');
-      if (btn) {
-        btn.disabled = true;
-        var sending = btn.getAttribute('data-sending-label');
-        if (sending) btn.textContent = sending;
-      }
+      if (!submitBtn) return;
+      submitBtn.disabled = true;
+      var sending = submitBtn.getAttribute('data-sending-label');
+      if (sending) submitBtn.textContent = sending;
+    });
+    // Retour depuis WhatsApp (cache de navigation) : le bouton redevient utilisable.
+    window.addEventListener('pageshow', function () {
+      if (!submitBtn) return;
+      submitBtn.disabled = false;
+      submitBtn.textContent = idleLabel;
     });
   }
 
@@ -370,17 +411,12 @@
     });
   }
 
-  /* Sélecteur de langue : conserve les paramètres de recherche lors du changement. */
+  /* Sélecteur de langue : le serveur conserve déjà les paramètres ; on ajoute l'ancre. */
   document.querySelectorAll('[data-lang-link]').forEach(function (link) {
     link.addEventListener('click', function (event) {
-      var target = link.getAttribute('href');
-      if (!target) return;
-      var query = window.location.search;
-      var hash = window.location.hash;
-      if (query || hash) {
-        event.preventDefault();
-        window.location.assign(target + query + hash);
-      }
+      if (!window.location.hash) return;
+      event.preventDefault();
+      window.location.assign(link.getAttribute('href') + window.location.hash);
     });
   });
 

@@ -1,5 +1,5 @@
-<%- include('../partials/head', { t: t, meta: meta, lang: lang }) %>
-<%- include('../partials/header', { t: t, lang: lang, page: page }) %>
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
 
 <main id="main">
   <div class="page-head">
@@ -10,34 +10,23 @@
     </div>
   </div>
 
-  <section class="section">
+  <section class="section section--tight">
     <div class="container">
-      <div class="grid grid-3">
-        <% t('events.items').forEach(function(item){ %>
-        <article class="card">
-          <h3><%= item.title %></h3>
-          <p><%= item.text %></p>
-        </article>
-        <% }); %>
-      </div>
+      <%- include('../partials/event-cards') %>
+      <p class="note"><%= t('events.galleryNote') %></p>
     </div>
   </section>
 
   <section class="section section--sunken">
-    <div class="container">
-      <div class="section-head">
-        <h2><%= t('events.galleryTitle') %></h2>
-        <p class="lead"><%= t('events.galleryText') %></p>
+    <div class="container split">
+      <div class="split-media">
+        <%- img('etage-communion', { alt: t('media.etageCommunion'), sizes: '(max-width: 860px) 92vw, 46vw', className: 'split-picture', imgClass: 'split-img' }) %>
       </div>
-      <div class="grid grid-2">
-        <figure class="media-card">
-          <%- img('salle-blanc-or', { alt: t('gallery.items.salleBlancOr'), sizes: '(max-width: 860px) 92vw, 46vw', className: 'media-picture', imgClass: 'media-img' }) %>
-          <figcaption><%= t('gallery.items.salleBlancOr') %></figcaption>
-        </figure>
-        <figure class="media-card">
-          <%- img('salle-bleu-blanc', { alt: t('gallery.items.salleBleuBlanc'), sizes: '(max-width: 860px) 92vw, 46vw', className: 'media-picture', imgClass: 'media-img' }) %>
-          <figcaption><%= t('gallery.items.salleBleuBlanc') %></figcaption>
-        </figure>
+      <div class="split-copy">
+        <span class="eyebrow"><%= t('events.spaces.eyebrow') %></span>
+        <h2><%= t('events.spaces.title') %></h2>
+        <p class="lead"><%= t('events.spaces.text') %></p>
+        <a class="btn btn-outline" href="/<%= lang %>/venue"><%= t('actions.seeCatalogue') %></a>
       </div>
     </div>
   </section>
@@ -48,10 +37,13 @@
         <div>
           <h2><%= t('events.cta') %></h2>
         </div>
-        <a class="btn btn-primary" href="/<%= lang %>/contact"><%= t('actions.contactUs') %></a>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="/<%= lang %>/booking"><%= t('actions.book') %></a>
+          <a class="btn btn-glass btn-lg" href="/<%= lang %>/contact"><%= t('actions.contactUs') %></a>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
-<%- include('../partials/footer', { t: t, lang: lang, page: page }) %>
+<%- include('../partials/footer') %>

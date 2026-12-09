@@ -7,12 +7,12 @@ pass(){ printf 'OK   %s\n' "$1"; }
 fail(){ printf 'ÉCHEC %s\n' "$1" >&2; failures=$((failures+1)); }
 
 OLD_PHONE_PATTERN='(?<!01)(?<!01[ .()-])(?:\+?229[ .()-]*)?(?:67[ .()-]*67[ .()-]*46[ .()-]*81|66[ .()-]*03[ .()-]*59[ .()-]*53)'
-if ! grep -P '' /dev/null >/dev/null 2>&1; then
+if ! echo x | grep -qP 'x' 2>/dev/null; then
   fail "grep compatible PCRE (-P) requis"
-elif grep -RInP "$OLD_PHONE_PATTERN" . --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=.render --exclude='elim-check.sh' --exclude='elim-apply-locales.js'; then
+elif grep -RInP "$OLD_PHONE_PATTERN" . --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=.render --exclude-dir=tests --exclude-dir='Elim refonte final' --exclude-dir='ELIM-references-antigravity' --exclude-dir='ELIM-Photos-et-identite' --exclude-dir='ELIM-Video-optimisee' --exclude='elim-check.sh' --binary-files=without-match; then
   fail "anciens numéros trouvés dans le dépôt"
 else
-  pass "aucun ancien numéro trouvé hors script de migration"
+  pass "aucun ancien numéro trouvé (hors tests qui les recherchent)"
 fi
 
 if grep -nEi 'watermark|wm-' src/views/partials/head.ejs public/css/styles.css; then
@@ -44,9 +44,14 @@ NODE
 then pass "styles.css : accolades équilibrées"
 else fail "styles.css : accolades déséquilibrées"; fi
 
-grep -q '/assets/styles\.css?v=20261205-1' src/views/partials/head.ejs && pass "version CSS présente" || fail "version CSS absente"
-grep -q '/assets/theme-init\.js?v=20261205-1' src/views/partials/head.ejs && pass "version theme-init présente" || fail "version theme-init absente"
-grep -q '/assets/main\.js?v=20261205-1' src/views/partials/footer.ejs && pass "version main.js présente" || fail "version main.js absente"
+grep -q 'assetVersion' src/views/partials/head.ejs && pass "version des assets (hash) utilisée dans head.ejs" || fail "assetVersion absent de head.ejs"
+grep -q 'assetVersion' src/views/partials/footer.ejs && pass "version des assets (hash) utilisée dans footer.ejs" || fail "assetVersion absent de footer.ejs"
+
+if [[ -f public/images/manifest.json ]] && node -e 'const m=require("./public/images/manifest.json");const fs=require("node:fs");let miss=0;for(const [id,p] of Object.entries(m.photos))for(const w of p.widths)if(!fs.existsSync(`public/images/${id}-${w}.webp`)){console.error("manquant",id,w);miss++}process.exit(miss?1:0)'; then
+  pass "toutes les images du manifeste existent"
+else
+  fail "images manquantes (lancer npm run images:build)"
+fi
 
 if (( failures > 0 )); then printf '\n%d contrôle(s) en échec.\n' "$failures" >&2; exit 1; fi
 printf '\nTous les contrôles statiques sont passés.\n'

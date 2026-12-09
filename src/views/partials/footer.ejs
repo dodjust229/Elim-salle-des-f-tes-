@@ -1,13 +1,7 @@
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <% if (hasImage('logo')) { %>
-        <span class="footer-logo">
-          <%- img('logo', { alt: t('brand.logoAlt'), sizes: '56px', imgClass: 'footer-logo-img' }) %>
-        </span>
-      <% } %>
-      <span class="brand-name">ELIM</span>
-      <span class="brand-sub"><%= t('brand.sub') %></span>
+      <span class="footer-logo"><%- logo('logo', { alt: t('brand.logoAlt'), imgClass: 'footer-logo-img' }) %></span>
       <p class="footer-about"><%= t('footer.about') %></p>
     </div>
 
@@ -17,8 +11,9 @@
         <li><a href="/<%= lang %>/"><%= t('nav.home') %></a></li>
         <li><a href="/<%= lang %>/venue"><%= t('nav.venue') %></a></li>
         <li><a href="/<%= lang %>/events"><%= t('nav.events') %></a></li>
-        <li><a href="/<%= lang %>/decorations"><%= t('nav.decorations') %></a></li>
         <li><a href="/<%= lang %>/gallery"><%= t('nav.gallery') %></a></li>
+        <li><a href="/<%= lang %>/decorations"><%= t('nav.decorations') %></a></li>
+        <li><a href="/<%= lang %>/about"><%= t('nav.about') %></a></li>
         <li><a href="/<%= lang %>/contact"><%= t('nav.contact') %></a></li>
         <li><a href="/<%= lang %>/booking"><%= t('nav.booking') %></a></li>
       </ul>
@@ -27,12 +22,12 @@
     <div class="footer-col">
       <h2 class="footer-title"><%= t('footer.contactTitle') %></h2>
       <ul class="footer-contact">
-        <li><%= t('contact.address.value') %><br><a class="footer-route" href="https://www.google.com/maps/search/?api=1&amp;query=<%= encodeURIComponent('ELIM Salle des Fêtes, rue SOBETEX, Cotonou, Bénin') %>" target="_blank" rel="noopener noreferrer"><%= t('actions.itinerary') %> →<span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a></li>
-        <li><a href="tel:+2290192086548"><%= t('contact.phones.value1') %></a></li>
-        <li><a href="tel:+2290167674681"><%= t('contact.phones.value2') %></a></li>
-        <li><a href="https://wa.me/2290192086548" target="_blank" rel="noopener noreferrer"><%= t('actions.whatsapp') %><span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a></li>
-        <li><a href="mailto:elimsalles@gmail.com"><%= t('contact.email.value') %></a></li>
-        <li><a href="https://www.facebook.com/elimsalles" target="_blank" rel="noopener noreferrer">Facebook · elimsalles<span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a></li>
+        <li><%= t('contact.address.value') %><br><a class="footer-route" href="<%= business.mapsUrl %>" target="_blank" rel="noopener noreferrer"><%= t('actions.itinerary') %> →<span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a></li>
+        <li><a href="tel:<%= business.phones.primary.tel %>"><%= business.phones.primary.display %></a></li>
+        <li><a href="tel:<%= business.phones.secondary.tel %>"><%= business.phones.secondary.display %></a></li>
+        <li><a href="<%= whatsappUrl() %>" target="_blank" rel="noopener noreferrer"><%= t('actions.whatsapp') %><span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a></li>
+        <li><a href="mailto:<%= business.email %>"><%= business.email %></a></li>
+        <li><a href="<%= business.facebook %>" target="_blank" rel="noopener noreferrer">Facebook · elimsalles<span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a></li>
       </ul>
     </div>
 
@@ -53,11 +48,11 @@
 
 <% if (page !== 'booking' && page !== 'error' && page !== '404') { %>
 <nav class="quickbar" aria-label="<%= t('quickbar.label') %>" data-quickbar>
-  <a class="quickbar-link" href="tel:+2290192086548">
+  <a class="quickbar-link" href="tel:<%= business.phones.primary.tel %>">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
     <span><%= t('actions.call') %></span>
   </a>
-  <a class="quickbar-link" href="https://wa.me/2290192086548" target="_blank" rel="noopener noreferrer">
+  <a class="quickbar-link" href="<%= whatsappUrl() %>" target="_blank" rel="noopener noreferrer">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 20l1.2-4.1A8 8 0 1 1 8.2 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 8.6c.2 2.6 2.6 5 5.2 5.2l1.1-1.2-1.8-.9-.8.6a4 4 0 0 1-1.9-1.9l.6-.8-.9-1.8z" fill="currentColor"/></svg>
     <span><%= t('actions.whatsapp') %></span><span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span>
   </a>
@@ -68,7 +63,7 @@
 </nav>
 <% } %>
 
-<script src="/assets/main.js?v=20261205-1" defer></script>
-<script src="/assets/pro.js?v=20261204-2" defer></script>
+<script src="/assets/main.js?v=<%= assetVersion %>" defer></script>
+<script src="/assets/pro.js?v=<%= assetVersion %>" defer></script>
 </body>
 </html>

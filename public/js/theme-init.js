@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var root = document.documentElement;
-  var COLORS = { light: '#f7f4ee', dark: '#14110d' };
+  var COLORS = { light: '#f6f1e7', dark: '#14110d' };
   function syncThemeColor() {
     var meta = document.querySelector('meta[data-theme-color]');
     if (!meta) return;
