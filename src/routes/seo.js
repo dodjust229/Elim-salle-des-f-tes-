@@ -3,66 +3,38 @@
 const express = require('express');
 const config = require('../config');
 const i18n = require('../i18n');
+const { PAGE_SLUGS } = require('./pages');
 
 const router = express.Router();
 
-const PAGE_PATHS = [
-  '',
-  'venue',
-  'events',
-  'decorations',
-  'gallery',
-  'booking',
-  'contact',
-  'legal',
-  'privacy',
-];
+const SITEMAP_PAGES = PAGE_SLUGS;
 
-// robots.txt
+function url(lang, slug) {
+  return `${config.siteUrl}/${lang}/${slug}`;
+}
+
 router.get('/robots.txt', (req, res) => {
   res.type('text/plain');
-  res.send(
-    [
-      'User-agent: *',
-      'Allow: /',
-      'Disallow: /api/',
-      '',
-      `Sitemap: ${config.siteUrl}/sitemap.xml`,
-      '',
-    ].join('\n')
-  );
+  res.set('Cache-Control', 'public, max-age=86400');
+  res.send(['User-agent: *', 'Allow: /', '', `Sitemap: ${config.siteUrl}/sitemap.xml`, ''].join('\n'));
 });
 
-// sitemap.xml (toutes les pages × toutes les langues, avec hreflang)
 router.get('/sitemap.xml', (req, res) => {
-  const urls = [];
+  const entries = [];
   for (const lang of i18n.SUPPORTED) {
-    for (const p of PAGE_PATHS) {
-      const loc = `${config.siteUrl}/${lang}/${p}`.replace(/\/$/, '/');
-      const alternates = i18n.SUPPORTED.map(
-        (code) =>
-          `    <xhtml:link rel="alternate" hreflang="${code}" href="${`${config.siteUrl}/${code}/${p}`.replace(
-            /\/$/,
-            '/'
-          )}"/>`
-      ).join('\n');
-      urls.push(
-        `  <url>\n    <loc>${loc}</loc>\n${alternates}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${`${config.siteUrl}/fr/${p}`.replace(
-          /\/$/,
-          '/'
-        )}"/>\n  </url>`
+    for (const slug of SITEMAP_PAGES) {
+      const links = i18n.SUPPORTED.map(
+        (code) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${url(code, slug)}"/>`
       );
+      links.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${url(i18n.DEFAULT_LANG, slug)}"/>`);
+      entries.push(`  <url>\n    <loc>${url(lang, slug)}</loc>\n${links.join('\n')}\n  </url>`);
     }
   }
-
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urls.join('\n')}
-</urlset>`;
-
   res.type('application/xml');
-  res.send(xml);
+  res.set('Cache-Control', 'public, max-age=3600');
+  res.send(
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`
+  );
 });
 
 module.exports = router;

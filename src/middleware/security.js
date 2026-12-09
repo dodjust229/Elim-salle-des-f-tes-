@@ -5,24 +5,23 @@ const config = require('../config');
 
 /**
  * En-têtes de sécurité stricts.
- * - CSP stricte : scripts et styles servis localement uniquement (aucun inline
- *   script ; les styles inline sont limités à ce qui est nécessaire via
- *   'unsafe-inline' pour les attributs style générés — voir note ci-dessous).
+ * - CSP : scripts, styles, polices et images servis uniquement par le site ;
+ *   aucun script ni style en ligne (les données JSON-LD ne sont pas exécutées).
+ * - form-action autorise WhatsApp : la demande validée est redirigée vers
+ *   wa.me (puis api.whatsapp.com), et Chrome applique form-action aux redirections.
  * - HSTS activé en production.
- * - Referrer-Policy, X-Content-Type-Options, X-Frame-Options, Permissions-Policy.
  */
 function securityHeaders() {
   const cspDirectives = {
     defaultSrc: ["'self'"],
     baseUri: ["'self'"],
     scriptSrc: ["'self'"],
-    // Les styles sont dans des fichiers externes ; 'unsafe-inline' reste toléré
-    // pour les attributs style ponctuels (barres de progression, etc.).
-    styleSrc: ["'self'", "'unsafe-inline'"],
+    styleSrc: ["'self'"],
     imgSrc: ["'self'", 'data:'],
     fontSrc: ["'self'"],
     connectSrc: ["'self'"],
-    formAction: ["'self'"],
+    formAction: ["'self'", 'https://wa.me', 'https://api.whatsapp.com'],
+    manifestSrc: ["'self'"],
     frameAncestors: ["'none'"],
     objectSrc: ["'none'"],
     upgradeInsecureRequests: config.isProd ? [] : null,
