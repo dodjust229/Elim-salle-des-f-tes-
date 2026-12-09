@@ -13,7 +13,7 @@
   },
   "nav": {
     "home": "Inicio",
-    "venue": "El salón",
+    "venue": "Catálogo",
     "events": "Eventos",
     "decorations": "Decoraciones",
     "gallery": "Galería",
@@ -113,10 +113,10 @@
     }
   },
   "venue": {
-    "metaTitle": "El salón — ELIM Salle des Fêtes Cotonú",
-    "metaDescription": "Descubra ELIM Salle des Fêtes en Cotonú: un lugar para sus recepciones privadas, familiares y profesionales, en la calle SOBETEX, cerca de la playa.",
-    "title": "El salón",
-    "lead": "ELIM Salle des Fêtes es un lugar de recepción en Cotonú dedicado a eventos privados, familiares y profesionales.",
+    "metaTitle": "Catálogo de espacios — ELIM Salle des Fêtes Cotonú",
+    "metaDescription": "Los espacios de ELIM Salle des Fêtes en Cotonú: planta baja climatizada para 200 personas, primera planta climatizada para 150 personas y una explanada exterior para 200 a 300 personas. Calle SOBETEX, cerca de la playa.",
+    "title": "Catálogo de espacios",
+    "lead": "Tres espacios de recepción en Cotonú: dos salones climatizados y una explanada exterior, para sus eventos privados, familiares y profesionales.",
     "sections": [
       {
         "title": "Un entorno en Cotonú",
@@ -124,16 +124,16 @@
       },
       {
         "title": "Para sus recepciones",
-        "text": "El salón acoge ceremonias y recepciones de diversa índole: bodas, cumpleaños, bautizos, fiestas familiares, cenas de gala, conferencias y eventos profesionales."
+        "text": "Nuestros espacios acogen ceremonias y recepciones de diversa índole: bodas, cumpleaños, bautizos, fiestas familiares, cenas de gala, conferencias y eventos profesionales."
       },
       {
         "title": "Un acompañamiento personalizado",
         "text": "Cada evento es diferente. Hablamos con usted sobre su proyecto para orientarle lo mejor posible. Contáctenos por teléfono o correo electrónico para cualquier consulta."
       }
     ],
-    "note": "La información sobre aforo, equipamiento y servicios se facilita directamente bajo petición, para darle respuestas exactas y actualizadas.",
+    "note": "Planta baja climatizada: 200 personas. Primera planta climatizada: 150 personas. Explanada exterior: de 200 a 300 personas. Duración estándar de un servicio: 7 horas.",
     "figureCaption": "Fachada de ELIM Salón de Fiestas, Rue SOBETEX en Cotonú.",
-    "galleryTitle": "El salón y su entorno",
+    "galleryTitle": "El establecimiento y su entorno",
     "galleryText": "Algunas vistas del establecimiento, desde el rótulo hasta la entrada."
   },
   "events": {
@@ -297,8 +297,8 @@
     },
     "phones": {
       "title": "Teléfono",
-      "value1": "+229 67 67 46 81",
-      "value2": "+229 66 03 59 53"
+      "value1": "+229 01 92 08 65 48",
+      "value2": "+229 01 67 67 46 81"
     },
     "email": {
       "title": "Correo electrónico",
@@ -322,7 +322,7 @@
     "sections": [
       {
         "title": "Editor del sitio",
-        "text": "ELIM Salle des Fêtes — Cotonú, calle SOBETEX, penúltima calle antes de la playa, Benín. Teléfono: +229 67 67 46 81 / +229 66 03 59 53. Correo electrónico: elimsalles@gmail.com."
+        "text": "ELIM Salle des Fêtes — Cotonú, calle SOBETEX, penúltima calle antes de la playa, Benín. Teléfono: +229 01 92 08 65 48 / +229 01 67 67 46 81. Correo electrónico: elimsalles@gmail.com."
       },
       {
         "title": "Objeto del sitio",
