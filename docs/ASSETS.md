@@ -1,16 +1,22 @@
 # Images de production
 
-Les originaux utilisés par le site sont dans `assets/originals/` et servis sous `/venue-images/`.
+- Sources : `ELIM-Photos-et-identite/` (photos WhatsApp) et `assets/originals/` (aperçus décoration, logo).
+- Manifeste : `src/media.js` — pour chaque photo : identifiant, source, recadrage `[gauche, haut, droite, bas]` en fractions, espace (`ground`, `first`, `building`…), catégories de galerie, clé du texte alternatif (`media.*` dans les locales).
+- Génération : `npm run images:build` (sharp) → `public/images/<id>-<largeur>.webp` (480/960/1600 px max), logo WebP/PNG, image Open Graph 1200×630, `public/images/manifest.json`.
+- Logo : `assets/brand/elim-logo-transparent.png`, extrait de `preview (7).webp` sans la bande d'anciens numéros, fond rendu transparent.
 
-| Fichier | Usage |
+## Photos écartées
+
+| Source | Raison |
 |---|---|
-| `preview (7).webp` | Logo officiel ELIM |
-| `preview (6).webp` | Façade / cour, image principale du lieu |
-| `preview (8).webp` | Façade / enseigne |
-| `preview (1).webp` | Façade / entrée |
-| `preview (5).webp` | Salle blanc et or |
-| `preview (2).webp` | Salle bleu et blanc |
-| `preview (3).webp` | Salle rose et bleu ciel |
-| `preview (4).webp` | Table d'honneur argent et or |
+| WA0050 | Invités identifiables |
+| WA0032 | Personnel au premier plan |
+| WA0065, WA0018 | Doublons |
+| WA0051 | Qualité insuffisante |
+| Capture voiture, prospectus | Pas des photos du lieu |
+| Vidéo 360×640 | Non utilisée (résolution faible) |
 
-Le fichier historique `logo.webp` de l'archive Teamly représentait une façade ; il n'est pas utilisé comme logo.
+## Manques
+
+- Aucune photo de l'esplanade extérieure.
+- Aucune photo de mariage, anniversaire, gala, conférence ou événement d'entreprise identifiable comme tel.

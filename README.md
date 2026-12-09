@@ -2,54 +2,80 @@
 
 Site vitrine multilingue (FR / EN / DE / ES) pour ELIM Salle des Fêtes à Cotonou.
 
-- **Stack** : Node.js 20+, Express 4, EJS, CSS et JavaScript natifs.
-- **Pages** : accueil, lieu, événements, décorations, galerie, demande de réservation, contact, mentions légales et confidentialité — en quatre langues.
-- **Réservation** : validation côté serveur puis redirection vers WhatsApp avec un message prérempli au +229 67 67 46 81. Le visiteur vérifie le message et appuie lui-même sur Envoyer. Le site ne stocke pas les demandes et ne confirme pas une réservation.
-- **Images** : les originaux autorisés sont conservés dans `assets/originals/` et servis directement ; aucun service externe ni génération d'images n'est requis au déploiement.
+- **Stack** : Node.js 20+, Express 4, EJS, CSS et JavaScript natifs (aucun framework front).
+- **Pages** : accueil, catalogue (`/venue`), événements, décorations, galerie, à propos, demande de réservation, contact, mentions légales, confidentialité — en quatre langues (`/fr/…`, `/en/…`, `/de/…`, `/es/…`).
+- **Réservation** : validation côté serveur, puis redirection vers WhatsApp (numéro principal +229 01 92 08 65 48) avec un message prérempli. Le visiteur relit et appuie lui-même sur Envoyer. Le site ne stocke aucune demande et ne confirme jamais une réservation.
+- **Images** : dérivés WebP générés à partir des photos réelles et committés dans `public/images/` ; aucun traitement d'image n'est fait au déploiement.
 
-## Installation
+## Où modifier quoi
+
+| Sujet | Fichier |
+|---|---|
+| Téléphones, e-mail, Facebook, adresse, WhatsApp | `src/business.js` |
+| Espaces, capacités, formules, prix « à partir de », conditions | `src/catalog.js` |
+| Photos (source, recadrage, espace, catégories de galerie, texte alternatif) | `src/media.js` |
+| Cartes d'événements et lien vers la galerie | `src/events.js` |
+| Textes des quatre langues | `locales/*.json` (le français fait référence) |
+
+Après un changement dans `src/media.js` ou l'ajout de photos :
 
 ```bash
 npm install
+```
+
+```bash
+npm run images:build
+```
+
+Puis committer `public/images/`.
+
+## Installation locale
+
+```bash
+npm install
+```
+
+```bash
 cp .env.example .env
+```
+
+```bash
 npm start
 ```
 
-Le site écoute sur le port fourni par l'hébergeur (3000 par défaut). La racine `/` redirige vers la langue détectée.
+Le site écoute sur `PORT` (3000 par défaut). La racine `/` redirige vers la langue détectée.
 
 ## Configuration
-
-Variables utilisées en production :
 
 | Variable | Rôle |
 |---|---|
 | `NODE_ENV` | `production` |
-| `PORT` | Port fourni par Render |
-| `SITE_URL` | URL canonique du site |
+| `PORT` | Fourni par Render |
+| `SITE_URL` | URL canonique (repli sur l'URL onrender si absente, avec avertissement) |
 | `TRUST_PROXY` | `1` derrière Render |
 
-**Aucune base PostgreSQL/Neon, aucun compte SMTP et aucune clé d'e-mail ne sont nécessaires** pour le parcours de réservation WhatsApp.
+Aucune base de données, aucun SMTP et aucune clé d'API ne sont nécessaires. Le dossier `db/` est un ancien schéma non utilisé.
 
-## Tests
+## Contrôles
 
 ```bash
 npm test
 ```
 
-La suite couvre la validation des champs, les pages multilingues, les en-têtes de sécurité, le CSRF, le honeypot, le délai anti-robot et la redirection WhatsApp.
+```bash
+npm run check
+```
 
-## Déploiement Render existant
+`npm test` couvre la validation, les 10 pages × 4 langues, le catalogue, les filtres de galerie, les cartes d'événements, l'absence d'anciens numéros, les en-têtes de sécurité, CSRF, honeypot, délai anti-robot, la redirection WhatsApp et la parité des traductions. `npm run check` fait des contrôles statiques (anciens numéros, JSON, syntaxe JS/CSS, images du manifeste).
 
-- Dépôt : `https://github.com/dodjust229/Elim-salle-des-f-tes-` (branche `main`).
-- Service : `https://elim-salles-des-fetes.onrender.com`.
-- Build : `npm install`.
-- Start : `npm start`.
+## Déploiement
 
-Le service Render existant doit être conservé ; ne pas créer un nouveau service à partir de `render.yaml`.
+- Render déploie automatiquement la branche `main` du dépôt sur `https://elim-salles-des-fetes.onrender.com`.
+- Build : `npm install` ; start : `npm start`. `render.yaml` est indicatif : ne pas créer un second service.
+- Le travail se fait sur des branches `claude/…` ; une fusion dans `main` vaut mise en production.
 
-## Limites et vérifications à effectuer
+## Limites
 
 - Une demande transmise par WhatsApp n'est pas une réservation confirmée.
-- Le numéro WhatsApp de réception doit rester actif : +229 67 67 46 81.
 - Les mentions légales doivent être complétées par l'identité juridique officielle de l'éditeur.
-- Vérifier en production l'affichage des pages, les images et le parcours WhatsApp sur mobile et ordinateur.
+- Voir `docs/AUDIT.md` pour le diagnostic complet et les points ouverts.
