@@ -11,6 +11,8 @@
 | Aucune clé de traduction brute dans le rendu ; parité des clés FR/EN/DE/ES | Réussi |
 | Aucun ancien numéro dans les pages rendues ni dans le code | Réussi |
 | Captures Playwright bureau/mobile, thème sombre, confort contrasté, menu mobile | Vérifié visuellement, aucune erreur console |
+| Direction artistique : FR/EN/DE/ES, clair/sombre, mobile/bureau, panneau Préférences, menu mobile | Vérifié visuellement, aucune erreur console |
+| Apparitions au défilement (mouvement activé) et navigation entre pages | Toutes les apparitions se terminent, aucune erreur |
 
 ## Non vérifié
 

@@ -142,3 +142,14 @@ Répartition visée : environ 85 % de neutres, 10 % de rouge (actions et accents
 5. Passage page par page : accueil, catalogue, galerie, événements, à propos, contact, réservation et pied de page, en FR/EN/DE/ES, clair/sombre et 3 conforts.
 6. Fusion des trois couches CSS en une feuille cohérente, sans changement de rendu non voulu.
 7. Vérification : tests, captures bureau et mobile, contrastes WCAG, mouvement réduit, navigateurs sans `backdrop-filter`.
+
+---
+
+## 9. Mise en œuvre (9 décembre 2026)
+
+Appliquée dans `public/css/styles.css` et `public/js/pro.js` ; aucun contenu, aucune traduction et aucune route n'ont changé.
+
+- **Palette du logo** : jetons `--brand` (rouge), `--leaf` (vert), neutres ivoire / anthracite et gris du logo. Les anciens jetons or sont supprimés et chaque composant a reçu un rôle : rouge pour l'action principale, les prix, le lien actif, les numéros ; vert pour les icônes, les coches, les étapes, les liens texte et le focus ; neutres partout ailleurs. Seules les pastilles « couleurs de décoration » gardent l'or, car elles décrivent des décors réels.
+- **Verre** : jetons `--glass-*` ; en-tête en pastille flottante (sombre sur la photo d'accueil, claire après défilement), panneau Préférences, barre d'actions mobile flottante, barre de filtres de la galerie, boutons secondaires. Les sections de contenu restent pleines. Repli opaque sans `backdrop-filter`, avec `prefers-reduced-transparency` et en confort « contraste élevé ».
+- **Boutons** : une seule définition à trois niveaux (principal rouge, secondaire verre/contour, tertiaire lien vert), états survol, appui, focus et désactivé ; doublons et surcharges locales supprimés.
+- **Mouvement** : jetons `--dur-1/2/3`, apparition progressive au défilement étendue à la galerie, dévoilement discret des photos (échelle 1,06 → 1), filet d'accroche qui se trace, en-tête qui passe en douceur au verre, fondu entre pages (View Transitions), micro-interactions homogènes. Tout est désactivé avec `prefers-reduced-motion` ; survols neutralisés sur écrans tactiles.

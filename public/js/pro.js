@@ -22,7 +22,7 @@
       'main section .section-head', 'main .space-media', 'main .space-body', 'main .price-note',
       'main .compare-wrap', 'main .event-grid > li', 'main .space-cards > li', 'main .mosaic-item',
       'main .grid > *', 'main .steps > li', 'main .split-media', 'main .split-copy', 'main .cta-band',
-      'main .contact-actions > li', 'main .deco-card', 'main form'
+      'main .contact-actions > li', 'main .deco-card', 'main .gallery-cell', 'main form'
     ].join(',');
     var fold = window.innerHeight * 0.92;
     var items = Array.prototype.filter.call(document.querySelectorAll(selector), function (el) {
