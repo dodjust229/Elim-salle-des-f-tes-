@@ -370,4 +370,18 @@
     });
   }
 
+  /* Sélecteur de langue : conserve les paramètres de recherche lors du changement. */
+  document.querySelectorAll('[data-lang-link]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      var target = link.getAttribute('href');
+      if (!target) return;
+      var query = window.location.search;
+      var hash = window.location.hash;
+      if (query || hash) {
+        event.preventDefault();
+        window.location.assign(target + query + hash);
+      }
+    });
+  });
+
 })();
