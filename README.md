@@ -66,7 +66,7 @@ npm test
 npm run check
 ```
 
-`npm test` couvre la validation, les 10 pages × 4 langues, le catalogue, les filtres de galerie, les cartes d'événements, l'absence d'anciens numéros, les en-têtes de sécurité, CSRF, honeypot, délai anti-robot, la redirection WhatsApp et la parité des traductions. `npm run check` fait des contrôles statiques (anciens numéros, JSON, syntaxe JS/CSS, images du manifeste).
+`npm test` couvre la validation, les 10 pages × 4 langues, le catalogue, les filtres de galerie, les cartes d'événements, l'absence d'anciens numéros, les en-têtes de sécurité, CSRF, honeypot, délai anti-robot, la redirection WhatsApp, la parité des traductions et le SEO technique (`tests/seo.test.js` : titres et descriptions uniques, canonicals, hreflang, données structurées, sitemap et robots.txt). `npm run check` fait des contrôles statiques (anciens numéros, JSON, syntaxe JS/CSS, images du manifeste).
 
 ## Déploiement
 

@@ -61,8 +61,8 @@
     "switch": "Cambiar de idioma"
   },
   "home": {
-    "metaTitle": "ELIM Salle des Fêtes — Salón de fiestas en Cotonú",
-    "metaDescription": "ELIM Salle des Fêtes en Cotonú: un salón para sus bodas, cumpleaños, bautizos, cenas de gala, conferencias y eventos profesionales. Descubra los espacios y solicite una reserva.",
+    "metaTitle": "Salón de fiestas en Cotonú — ELIM Salle des Fêtes",
+    "metaDescription": "Salón de fiestas en Cotonú cerca de la playa: dos salones climatizados y una explanada para bodas, cumpleaños, bautizos, galas y conferencias.",
     "hero": {
       "eyebrow": "Cotonú · Calle SOBETEX",
       "title": "Un salón para sus eventos más especiales",
@@ -114,8 +114,8 @@
     }
   },
   "venue": {
-    "metaTitle": "Catálogo de espacios — ELIM Salle des Fêtes Cotonú",
-    "metaDescription": "Los espacios de ELIM Salle des Fêtes en Cotonú: planta baja climatizada para 200 personas, primera planta climatizada para 150 personas y una explanada exterior para 200 a 300 personas. Calle SOBETEX, cerca de la playa.",
+    "metaTitle": "Espacios y capacidad — ELIM Salle des Fêtes Cotonú",
+    "metaDescription": "Planta baja climatizada (200 personas), primera planta climatizada (150) y explanada exterior (200 a 300): los espacios de ELIM Salle des Fêtes en Cotonú.",
     "title": "Catálogo de espacios",
     "lead": "Dos salones climatizados y una explanada exterior en Cotonú. Compare capacidades, servicios incluidos y precios de partida.",
     "jumpLabel": "Acceso rápido a los espacios",
@@ -187,8 +187,8 @@
     }
   },
   "events": {
-    "metaTitle": "Eventos acogidos — ELIM Salle des Fêtes",
-    "metaDescription": "Bodas, cumpleaños, bautizos, cenas de gala, conferencias y eventos profesionales: los tipos de eventos acogidos por ELIM Salle des Fêtes en Cotonú.",
+    "metaTitle": "Bodas, bautizos y galas — ELIM Salle des Fêtes",
+    "metaDescription": "Bodas, cumpleaños, bautizos, cenas de gala, conferencias y eventos de empresa: las celebraciones acogidas por ELIM Salle des Fêtes en Cotonú.",
     "title": "Eventos",
     "lead": "ELIM acoge eventos privados, familiares y profesionales. Elija una ocasión para ver las fotografías correspondientes, cuando las tenemos.",
     "items": [
@@ -230,8 +230,8 @@
     }
   },
   "decorations": {
-    "metaTitle": "Decoraciones — ELIM Salle des Fêtes",
-    "metaDescription": "Descubra los estilos de decoración de ELIM Salle des Fêtes en Cotonú: azul y blanco, blanco y oro, rosa y azul cielo, plata y oro.",
+    "metaTitle": "Estilos de decoración — ELIM Salle des Fêtes Cotonú",
+    "metaDescription": "Los estilos de decoración de ELIM Salle des Fêtes en Cotonú: azul y blanco, blanco y oro, rosa y azul cielo, plata y oro, para cada tipo de recepción.",
     "title": "Decoraciones",
     "lead": "La decoración marca el tono de su recepción. ELIM Salle des Fêtes ofrece varios estilos, que presentamos a continuación.",
     "styles": [
@@ -255,8 +255,8 @@
     "note": "Los estilos presentados corresponden a las decoraciones visibles en la galería. Para conocer las posibilidades adaptadas a su evento, contáctenos."
   },
   "gallery": {
-    "metaTitle": "Galería — ELIM Salle des Fêtes",
-    "metaDescription": "Fotografías reales de ELIM Salle des Fêtes en Cotonú: planta baja, primer piso, decoraciones de recepción y edificio.",
+    "metaTitle": "Galería de fotos — ELIM Salle des Fêtes Cotonú",
+    "metaDescription": "Fotografías reales de ELIM Salle des Fêtes en Cotonú: salón de la planta baja, salón de la primera planta, decoraciones de recepción y edificio.",
     "title": "Galería",
     "lead": "Fotografías reales de nuestros espacios. Filtre por espacio u ocasión y toque una foto para ampliarla.",
     "filters": {
@@ -287,8 +287,8 @@
     "footerText": "¿Le gusta un ambiente? Cuéntenos su proyecto."
   },
   "booking": {
-    "metaTitle": "Solicitud de reserva — ELIM Salle des Fêtes",
-    "metaDescription": "Envíe una solicitud de reserva para su evento en ELIM Salle des Fêtes, Cotonú. Una solicitud no constituye una reserva confirmada.",
+    "metaTitle": "Solicitud de reserva — ELIM Salle des Fêtes Cotonú",
+    "metaDescription": "Envíe una solicitud de reserva para su evento en ELIM Salle des Fêtes, Cotonú, por WhatsApp. Una solicitud no constituye una reserva confirmada.",
     "title": "Solicitud de reserva",
     "lead": "Describa su proyecto en pocos campos. WhatsApp se abrirá con su solicitud ya rellenada; le contactaremos para confirmar la disponibilidad. Una solicitud no es una reserva confirmada.",
     "form": {
@@ -365,8 +365,8 @@
     }
   },
   "contact": {
-    "metaTitle": "Contacto y acceso — ELIM Salle des Fêtes",
-    "metaDescription": "Contacte con ELIM Salle des Fêtes en Cotonú: dirección en la calle SOBETEX, teléfonos, correo electrónico y Facebook.",
+    "metaTitle": "Contacto y acceso — ELIM Salle des Fêtes Cotonú",
+    "metaDescription": "Contacte con ELIM Salle des Fêtes en Cotonú por teléfono, WhatsApp, correo electrónico o Facebook y encuentre cómo llegar al salón, cerca de la playa.",
     "title": "Contacto y acceso",
     "lead": "Llámenos o escríbanos por WhatsApp o correo electrónico: respondemos a todas sus preguntas sobre su evento.",
     "address": {
@@ -398,7 +398,7 @@
   },
   "legal": {
     "metaTitle": "Aviso legal — ELIM Salle des Fêtes",
-    "metaDescription": "Aviso legal del sitio web ELIM Salle des Fêtes, Cotonú.",
+    "metaDescription": "Aviso legal del sitio web de ELIM Salle des Fêtes, salón de eventos en Cotonú: editor, objeto del sitio, propiedad intelectual, responsabilidad y alojamiento.",
     "title": "Aviso legal",
     "sections": [
       {
@@ -424,8 +424,8 @@
     ]
   },
   "privacy": {
-    "metaTitle": "Política de privacidad — ELIM Salle des Fêtes",
-    "metaDescription": "Política de privacidad del sitio ELIM Salle des Fêtes: datos recogidos, finalidades, conservación y derechos.",
+    "metaTitle": "Privacidad — ELIM Salle des Fêtes",
+    "metaDescription": "Política de privacidad del sitio web de ELIM Salle des Fêtes en Cotonú: datos recogidos, finalidades, plazo de conservación y derechos de los visitantes.",
     "title": "Política de privacidad",
     "sections": [
       {
@@ -520,8 +520,8 @@
     "decoArgentOr": "Mesa de honor plata y oro con candelabro dorado y flores"
   },
   "about": {
-    "metaTitle": "Quiénes somos — ELIM Salle des Fêtes en Cotonú",
-    "metaDescription": "ELIM Salle des Fêtes, calle SOBETEX en Cotonú: dos salones climatizados y una explanada exterior para eventos privados, familiares y profesionales.",
+    "metaTitle": "Quiénes somos — ELIM Salle des Fêtes, Cotonú",
+    "metaDescription": "ELIM Salle des Fêtes en Cotonú, cerca de la playa: dos salones climatizados y una explanada exterior para sus eventos privados, familiares y profesionales.",
     "title": "Sobre ELIM",
     "lead": "Un salón de fiestas en Cotonú, pensado para recibir a sus invitados en un entorno cuidado.",
     "story": {

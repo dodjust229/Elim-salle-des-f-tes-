@@ -61,8 +61,8 @@
     "switch": "Sprache wechseln"
   },
   "home": {
-    "metaTitle": "ELIM Salle des Fêtes — Festsaal in Cotonou",
-    "metaDescription": "ELIM Salle des Fêtes in Cotonou: ein Saal für Ihre Hochzeiten, Geburtstage, Taufen, Galadinner, Konferenzen und Firmenveranstaltungen. Entdecken Sie die Räume und stellen Sie eine Buchungsanfrage.",
+    "metaTitle": "Festsaal in Cotonou — ELIM Salle des Fêtes",
+    "metaDescription": "Festsaal in Cotonou nahe dem Strand: zwei klimatisierte Säle und eine Esplanade für Hochzeiten, Geburtstage, Taufen, Galadinner und Konferenzen.",
     "hero": {
       "eyebrow": "Cotonou · SOBETEX-Straße",
       "title": "Ein Saal für Ihre schönsten Anlässe",
@@ -114,8 +114,8 @@
     }
   },
   "venue": {
-    "metaTitle": "Raumkatalog — ELIM Salle des Fêtes Cotonou",
-    "metaDescription": "Die Räume von ELIM Salle des Fêtes in Cotonou: klimatisiertes Erdgeschoss für 200 Personen, klimatisierter erster Stock für 150 Personen und eine Esplanade im Freien für 200 bis 300 Personen. SOBETEX-Straße, nahe dem Strand.",
+    "metaTitle": "Räume und Kapazität — ELIM Salle des Fêtes Cotonou",
+    "metaDescription": "Klimatisiertes Erdgeschoss (200 Personen), klimatisierter erster Stock (150) und Esplanade im Freien (200 bis 300): die Räume von ELIM Salle des Fêtes.",
     "title": "Raumkatalog",
     "lead": "Zwei klimatisierte Säle und eine Außenterrasse in Cotonou. Vergleichen Sie Kapazitäten, enthaltene Leistungen und Einstiegspreise.",
     "jumpLabel": "Direkt zu einem Raum",
@@ -187,7 +187,7 @@
     }
   },
   "events": {
-    "metaTitle": "Veranstaltungen — ELIM Salle des Fêtes",
+    "metaTitle": "Hochzeiten, Taufen, Galas — ELIM Salle des Fêtes",
     "metaDescription": "Hochzeiten, Geburtstage, Taufen, Galadinner, Konferenzen und Firmenveranstaltungen: die Anlässe bei ELIM Salle des Fêtes in Cotonou.",
     "title": "Veranstaltungen",
     "lead": "ELIM empfängt private, familiäre und geschäftliche Veranstaltungen. Wählen Sie einen Anlass, um die passenden Fotos zu sehen, sofern vorhanden.",
@@ -230,8 +230,8 @@
     }
   },
   "decorations": {
-    "metaTitle": "Dekorationen — ELIM Salle des Fêtes",
-    "metaDescription": "Entdecken Sie die Dekorationsstile von ELIM Salle des Fêtes in Cotonou: Blau und Weiß, Weiß und Gold, Rosa und Himmelblau, Silber und Gold.",
+    "metaTitle": "Dekorationsstile — ELIM Salle des Fêtes Cotonou",
+    "metaDescription": "Die Dekorationsstile von ELIM Salle des Fêtes in Cotonou: Blau und Weiß, Weiß und Gold, Rosa und Himmelblau, Silber und Gold für jeden Empfang.",
     "title": "Dekorationen",
     "lead": "Die Dekoration bestimmt den Ton Ihres Empfangs. ELIM Salle des Fêtes bietet mehrere Stile, die wir Ihnen vorstellen.",
     "styles": [
@@ -255,8 +255,8 @@
     "note": "Die gezeigten Stile entsprechen den in der Galerie sichtbaren Dekorationen. Um zu erfahren, was für Ihre Veranstaltung möglich ist, kontaktieren Sie uns."
   },
   "gallery": {
-    "metaTitle": "Galerie — ELIM Salle des Fêtes",
-    "metaDescription": "Echte Fotos von ELIM Salle des Fêtes in Cotonou: Erdgeschoss, erster Stock, Empfangsdekorationen und Gebäude.",
+    "metaTitle": "Bildergalerie — ELIM Salle des Fêtes Cotonou",
+    "metaDescription": "Echte Fotos von ELIM Salle des Fêtes in Cotonou: Saal im Erdgeschoss, Saal im ersten Stock, Empfangsdekorationen und das Gebäude.",
     "title": "Galerie",
     "lead": "Echte Fotos unserer Räume. Filtern Sie nach Raum oder Anlass und tippen Sie auf ein Foto, um es zu vergrößern.",
     "filters": {
@@ -287,8 +287,8 @@
     "footerText": "Gefällt Ihnen ein Ambiente? Erzählen Sie uns von Ihrem Vorhaben."
   },
   "booking": {
-    "metaTitle": "Buchungsanfrage — ELIM Salle des Fêtes",
-    "metaDescription": "Senden Sie eine Buchungsanfrage für Ihre Veranstaltung bei ELIM Salle des Fêtes, Cotonou. Eine Anfrage ist keine bestätigte Buchung.",
+    "metaTitle": "Buchungsanfrage — ELIM Salle des Fêtes Cotonou",
+    "metaDescription": "Senden Sie eine Buchungsanfrage für Ihre Veranstaltung bei ELIM Salle des Fêtes, Cotonou, per WhatsApp. Eine Anfrage ist keine bestätigte Buchung.",
     "title": "Buchungsanfrage",
     "lead": "Beschreiben Sie Ihr Vorhaben in wenigen Feldern. WhatsApp öffnet sich mit Ihrer vorausgefüllten Anfrage; wir melden uns, um die Verfügbarkeit zu bestätigen. Eine Anfrage ist keine bestätigte Reservierung.",
     "form": {
@@ -365,8 +365,8 @@
     }
   },
   "contact": {
-    "metaTitle": "Kontakt und Anfahrt — ELIM Salle des Fêtes",
-    "metaDescription": "Kontaktieren Sie ELIM Salle des Fêtes in Cotonou: Adresse in der SOBETEX-Straße, Telefonnummern, E-Mail und Facebook.",
+    "metaTitle": "Kontakt und Anfahrt — ELIM Salle des Fêtes Cotonou",
+    "metaDescription": "Kontaktieren Sie ELIM Salle des Fêtes in Cotonou per Telefon, WhatsApp, E-Mail oder Facebook und finden Sie die Anfahrt zum Saal nahe dem Strand.",
     "title": "Kontakt und Anfahrt",
     "lead": "Rufen Sie uns an oder schreiben Sie uns per WhatsApp oder E-Mail: Wir beantworten alle Fragen zu Ihrer Veranstaltung.",
     "address": {
@@ -398,7 +398,7 @@
   },
   "legal": {
     "metaTitle": "Impressum — ELIM Salle des Fêtes",
-    "metaDescription": "Impressum der Website ELIM Salle des Fêtes, Cotonou.",
+    "metaDescription": "Impressum der Website von ELIM Salle des Fêtes, Festsaal in Cotonou: Herausgeber, Zweck der Website, geistiges Eigentum, Haftung und Hosting.",
     "title": "Impressum",
     "sections": [
       {
@@ -424,8 +424,8 @@
     ]
   },
   "privacy": {
-    "metaTitle": "Datenschutzerklärung — ELIM Salle des Fêtes",
-    "metaDescription": "Datenschutzerklärung der Website ELIM Salle des Fêtes: erhobene Daten, Zwecke, Aufbewahrung und Rechte.",
+    "metaTitle": "Datenschutz — ELIM Salle des Fêtes",
+    "metaDescription": "Datenschutzerklärung der Website von ELIM Salle des Fêtes in Cotonou: erhobene Daten, Zwecke, Aufbewahrungsdauer und Rechte der Besucher.",
     "title": "Datenschutzerklärung",
     "sections": [
       {
@@ -520,8 +520,8 @@
     "decoArgentOr": "Ehrentisch in Silber und Gold mit goldenem Kerzenleuchter und Blumen"
   },
   "about": {
-    "metaTitle": "Über uns — ELIM Salle des Fêtes in Cotonou",
-    "metaDescription": "ELIM Salle des Fêtes in der SOBETEX-Straße, Cotonou: zwei klimatisierte Säle und eine Außenterrasse für private, familiäre und geschäftliche Veranstaltungen.",
+    "metaTitle": "Über uns — ELIM Salle des Fêtes, Festsaal in Cotonou",
+    "metaDescription": "ELIM Salle des Fêtes in Cotonou, nahe dem Strand: zwei klimatisierte Säle und eine Außenfläche für private, familiäre und geschäftliche Veranstaltungen.",
     "title": "Über ELIM",
     "lead": "Ein Festsaal in Cotonou, gestaltet, um Ihre Gäste in einem gepflegten Rahmen zu empfangen.",
     "story": {

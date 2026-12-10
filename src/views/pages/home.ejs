@@ -1,32 +1,4 @@
-<%
-  var jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'EventVenue',
-    '@id': siteUrl + '/#venue',
-    name: business.name,
-    description: t('meta.defaultDescription'),
-    url: siteUrl + '/' + lang + '/',
-    image: [siteUrl + ogImage.url, siteUrl + imgSrc('rdc-salle'), siteUrl + imgSrc('etage-perspective')],
-    logo: siteUrl + '/images/logo-480.png',
-    telephone: business.phones.primary.tel,
-    email: business.email,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: business.address.street,
-      addressLocality: business.address.locality,
-      addressCountry: business.address.country
-    },
-    areaServed: 'Cotonou',
-    priceRange: priceRange,
-    maximumAttendeeCapacity: Math.max.apply(null, spaces.map(function (s) { return s.capacity.max; })),
-    contactPoint: [
-      { '@type': 'ContactPoint', telephone: business.phones.primary.tel, contactType: 'reservations', availableLanguage: ['fr'] },
-      { '@type': 'ContactPoint', telephone: business.phones.secondary.tel, contactType: 'customer service', availableLanguage: ['fr'] }
-    ],
-    sameAs: [business.facebook]
-  };
-%>
-<%- include('../partials/head', { jsonLd: jsonLd }) %>
+<%- include('../partials/head') %>
 <%- include('../partials/header') %>
 
 <main id="main">

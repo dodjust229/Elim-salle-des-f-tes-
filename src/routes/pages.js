@@ -6,6 +6,7 @@ const i18n = require('../i18n');
 const media = require('../media');
 const catalog = require('../catalog');
 const { eventCards } = require('../events');
+const structuredData = require('../structuredData');
 
 const router = express.Router();
 
@@ -97,8 +98,11 @@ function renderPage(req, res, slug) {
       extraHour: catalog.formatAmount(catalog.CONDITIONS.extraHourPrice, lang),
     };
     data.inclusionKeys = catalog.INCLUSIONS;
-    const prices = catalog.SPACES.flatMap((sp) => sp.formulas.map((f) => f.price));
-    data.priceRange = `${catalog.formatAmount(Math.min(...prices), lang)} – ${catalog.formatAmount(Math.max(...prices), lang)}`;
+  }
+
+  // Données structurées de l'établissement : accueil et contact, identiques dans les quatre langues.
+  if (page.key === 'home' || page.key === 'contact') {
+    data.jsonLd = structuredData.venueGraph(t('meta.defaultDescription'));
   }
 
   if (page.key === 'home' || page.key === 'events') {
