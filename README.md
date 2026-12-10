@@ -51,7 +51,7 @@ Le site écoute sur `PORT` (3000 par défaut). La racine `/` redirige vers la la
 |---|---|
 | `NODE_ENV` | `production` |
 | `PORT` | Fourni par Render |
-| `SITE_URL` | URL canonique (repli sur l'URL onrender si absente, avec avertissement) |
+| `SITE_URL` | URL canonique : `https://elimevents.com` (même valeur utilisée en repli si absente, avec avertissement) |
 | `TRUST_PROXY` | `1` derrière Render |
 
 Aucune base de données, aucun SMTP et aucune clé d'API ne sont nécessaires. Le dossier `db/` est un ancien schéma non utilisé.
@@ -70,7 +70,7 @@ npm run check
 
 ## Déploiement
 
-- Render déploie automatiquement la branche `main` du dépôt sur `https://elim-salles-des-fetes.onrender.com`.
+- Render déploie automatiquement la branche `main` du dépôt. Domaine principal : `https://elimevents.com` (et `www.elimevents.com`, redirigé vers le domaine principal) ; DNS gérés dans Cloudflare en mode « DNS only » vers Render.
 - Build : `npm install` ; start : `npm start`. `render.yaml` est indicatif : ne pas créer un second service.
 - Le travail se fait sur des branches `claude/…` ; une fusion dans `main` vaut mise en production.
 

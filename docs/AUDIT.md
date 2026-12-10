@@ -31,7 +31,7 @@ Rendu des 9 pages en 4 langues, thèmes clair/sombre et 3 niveaux de confort, CS
 | Faible | `style-src 'unsafe-inline'` | Retiré, styles inline supprimés des vues |
 | Faible | JSON-LD injecté sans échapper `<` | Échappé (`<`) |
 | Faible | Corps JSON accepté sans usage, limite de 100 ko | `express.json` retiré ; urlencoded limité à 16 ko / 30 champs |
-| Info | `SITE_URL` absent en production → canonicals faux | Repli sur l'URL onrender avec avertissement ; URL invalide refusée au démarrage |
+| Info | `SITE_URL` absent en production → canonicals faux | Repli sur https://elimevents.com avec avertissement ; URL invalide refusée au démarrage |
 
 Aucun secret trouvé dans le dépôt.
 

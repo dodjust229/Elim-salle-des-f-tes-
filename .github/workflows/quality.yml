@@ -24,7 +24,7 @@ jobs:
       - name: Smoke test HTTP routes and static assets
         env:
           NODE_ENV: production
-          SITE_URL: https://elim-salles-des-fetes.onrender.com
+          SITE_URL: https://elimevents.com
         run: |
           PORT=10000 node src/server.js >/tmp/elim-server.log 2>&1 &
           pid=$!

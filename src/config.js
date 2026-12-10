@@ -16,13 +16,13 @@ function int(value, fallback) {
 
 const NODE_ENV = process.env.NODE_ENV || 'development';
 const isProd = NODE_ENV === 'production';
-const DEFAULT_PROD_URL = 'https://elim-salles-des-fetes.onrender.com';
+const DEFAULT_PROD_URL = 'https://elimevents.com';
 
 const config = {
   env: NODE_ENV,
   isProd,
   port: int(process.env.PORT, 3000),
-  // Repli sur l'URL publique actuelle si SITE_URL n'est pas défini en production.
+  // Repli sur le domaine principal si SITE_URL n'est pas défini en production.
   siteUrl: (process.env.SITE_URL || (isProd ? DEFAULT_PROD_URL : 'http://localhost:3000')).replace(/\/+$/, ''),
   trustProxy: bool(process.env.TRUST_PROXY, isProd),
 
