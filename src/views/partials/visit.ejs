@@ -1,0 +1,25 @@
+<section class="section" id="visite" aria-labelledby="visit-title">
+  <div class="container">
+    <div class="cta-band visit-band">
+      <div class="visit-copy">
+        <h2 id="visit-title"><%= t('home.visit.title') %></h2>
+        <p><%= t('home.visit.lead') %></p>
+      </div>
+      <form class="visit-form" action="/<%= lang %>/visit" method="get" target="_blank" rel="noopener">
+        <div class="field">
+          <label for="visit-date"><%= t('home.visit.date') %></label>
+          <input id="visit-date" name="date" type="date" min="<%= typeof today !== 'undefined' ? today : '' %>">
+        </div>
+        <div class="field">
+          <label for="visit-slot"><%= t('home.visit.slot') %></label>
+          <select id="visit-slot" name="slot">
+            <option value="morning"><%= t('home.visit.slots.morning') %></option>
+            <option value="afternoon" selected><%= t('home.visit.slots.afternoon') %></option>
+            <option value="evening"><%= t('home.visit.slots.evening') %></option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit"><%= t('actions.planVisit') %></button>
+      </form>
+    </div>
+  </div>
+</section>

@@ -4,7 +4,7 @@
 <main id="main">
   <section class="hero-pro">
     <div class="hero-media">
-      <%- img('batiment-facade', { alt: t('media.batimentFacade'), sizes: '100vw', priority: true, className: 'hero-picture', imgClass: 'hero-img' }) %>
+      <%- img('rdc-salle', { alt: t('media.rdcSalle'), sizes: '100vw', priority: true, className: 'hero-picture', imgClass: 'hero-img' }) %>
     </div>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="container hero-content">
@@ -14,7 +14,7 @@
         <p class="hero-sub"><%= t('home.hero.subtitle') %></p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="/<%= lang %>/booking"><%= t('home.hero.primary') %></a>
-          <a class="btn btn-glass btn-lg" href="/<%= lang %>/venue"><%= t('actions.seeCatalogue') %></a>
+          <a class="btn btn-glass btn-lg" href="#simulateur"><%= t('home.hero.secondary') %></a>
         </div>
         <ul class="hero-facts" role="list">
           <% spaces.forEach(function (s) { %>
@@ -25,31 +25,11 @@
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow"><%= t('home.intro.eyebrow') %></span>
-        <h2><%= t('home.intro.title') %></h2>
-        <p class="lead"><%= t('home.intro.text') %></p>
-      </div>
-      <div class="grid grid-4">
-        <% t('home.highlights.items').forEach(function (item, idx) { %>
-        <article class="card card--num">
-          <span class="card-num" aria-hidden="true"><%= String(idx + 1).padStart(2, '0') %></span>
-          <h3><%= item.title %></h3>
-          <p><%= item.text %></p>
-        </article>
-        <% }); %>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--sunken">
+  <section class="section" aria-labelledby="spaces-title">
     <div class="container">
       <div class="section-head section-head--row">
         <div>
-          <span class="eyebrow"><%= t('nav.venue') %></span>
-          <h2><%= t('home.spaces.title') %></h2>
+          <h2 id="spaces-title"><%= t('home.spaces.title') %></h2>
           <p class="lead"><%= t('home.spaces.text') %></p>
         </div>
         <a class="btn btn-outline" href="/<%= lang %>/venue"><%= t('actions.seeCatalogue') %></a>
@@ -66,7 +46,7 @@
             <span class="space-card-body">
               <span class="space-card-name"><%= s.name %></span>
               <span class="space-card-meta"><%= s.capacityLabel %> <%= t('venue.labels.guestsShort') %> · <%= s.outdoor ? t('venue.labels.outdoor') : t('venue.labels.airConditioned') %></span>
-              <span class="space-card-price"><span><%= t('venue.labels.from') %></span> <%= s.startingPrice %></span>
+              <span class="space-card-price"><span><%= t('venue.labels.from') %></span> <%= s.startingPrice %> <span class="price-eur">(<%= s.startingPriceEur %>)</span></span>
             </span>
           </a>
         </li>
@@ -76,49 +56,38 @@
     </div>
   </section>
 
-  <section class="section">
+  <%- include('../partials/simulator') %>
+
+  <section class="section" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <h2 id="gallery-title"><%= t('home.galleryTeaser.title') %></h2>
+          <p class="lead"><%= t('home.galleryTeaser.text') %></p>
+        </div>
+        <a class="btn btn-outline" href="/<%= lang %>/gallery"><%= t('actions.viewGallery') %></a>
+      </div>
+      <div class="mosaic">
+        <a class="mosaic-item mosaic-item--wide" href="/<%= lang %>/gallery?cat=ground"><%- img('rdc-perspective', { alt: t('media.rdcPerspective'), sizes: '(max-width: 860px) 92vw, 58vw', className: 'mosaic-picture', imgClass: 'mosaic-img' }) %><span class="mosaic-label"><%= t('gallery.filters.ground') %></span></a>
+        <a class="mosaic-item" href="/<%= lang %>/gallery?cat=first"><%- img('etage-perspective', { alt: t('media.etagePerspective'), sizes: '(max-width: 860px) 46vw, 28vw', className: 'mosaic-picture', imgClass: 'mosaic-img' }) %><span class="mosaic-label"><%= t('gallery.filters.first') %></span></a>
+        <a class="mosaic-item" href="/<%= lang %>/gallery?cat=decorations"><%- img('reception-emeraude-table', { alt: t('media.receptionEmeraudeTable'), sizes: '(max-width: 860px) 46vw, 28vw', className: 'mosaic-picture', imgClass: 'mosaic-img' }) %><span class="mosaic-label"><%= t('gallery.filters.decorations') %></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken" aria-labelledby="events-title">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow"><%= t('nav.events') %></span>
-        <h2><%= t('home.eventsTeaser.title') %></h2>
+        <h2 id="events-title"><%= t('home.eventsTeaser.title') %></h2>
         <p class="lead"><%= t('home.eventsTeaser.text') %></p>
       </div>
       <%- include('../partials/event-cards') %>
     </div>
   </section>
 
-  <section class="section section--sunken">
-    <div class="container">
-      <div class="section-head section-head--row">
-        <div>
-          <span class="eyebrow"><%= t('nav.gallery') %></span>
-          <h2><%= t('home.galleryTeaser.title') %></h2>
-          <p class="lead"><%= t('home.galleryTeaser.text') %></p>
-        </div>
-        <a class="btn btn-outline" href="/<%= lang %>/gallery"><%= t('actions.viewGallery') %></a>
-      </div>
-      <div class="mosaic">
-        <a class="mosaic-item mosaic-item--wide" href="/<%= lang %>/gallery?cat=ground"><%- img('rdc-salle', { alt: t('media.rdcSalle'), sizes: '(max-width: 860px) 92vw, 58vw', className: 'mosaic-picture', imgClass: 'mosaic-img' }) %><span class="mosaic-label"><%= t('gallery.filters.ground') %></span></a>
-        <a class="mosaic-item" href="/<%= lang %>/gallery?cat=first"><%- img('etage-table-charite', { alt: t('media.etageTableCharite'), sizes: '(max-width: 860px) 46vw, 28vw', className: 'mosaic-picture', imgClass: 'mosaic-img' }) %><span class="mosaic-label"><%= t('gallery.filters.first') %></span></a>
-        <a class="mosaic-item" href="/<%= lang %>/gallery?cat=decorations"><%- img('reception-emeraude-table', { alt: t('media.receptionEmeraudeTable'), sizes: '(max-width: 860px) 46vw, 28vw', className: 'mosaic-picture', imgClass: 'mosaic-img' }) %><span class="mosaic-label"><%= t('gallery.filters.decorations') %></span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="cta-band">
-        <div>
-          <h2><%= t('home.cta.title') %></h2>
-          <p><%= t('home.cta.text') %></p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn btn-primary btn-lg" href="/<%= lang %>/booking"><%= t('actions.book') %></a>
-          <a class="btn btn-glass btn-lg" href="<%= whatsappUrl() %>" target="_blank" rel="noopener noreferrer"><%= t('actions.whatsapp') %><span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <%- include('../partials/reviews') %>
+  <%- include('../partials/faq') %>
+  <%- include('../partials/visit') %>
 </main>
 
 <%- include('../partials/footer') %>

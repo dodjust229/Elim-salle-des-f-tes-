@@ -4,7 +4,6 @@
 <main id="main">
   <div class="page-head">
     <div class="container">
-      <span class="eyebrow"><%= t('nav.venue') %></span>
       <h1><%= t('venue.title') %></h1>
       <p class="lead"><%= t('venue.lead') %></p>
       <nav class="jump-nav" aria-label="<%= t('venue.jumpLabel') %>">
@@ -12,6 +11,7 @@
         <a class="chip" href="#space-<%= space.id %>"><%= space.name %></a>
         <% }); %>
         <a class="chip chip--quiet" href="#compare"><%= t('venue.compare.short') %></a>
+        <a class="chip chip--quiet" href="/<%= lang %>/brochure.pdf" target="_blank" rel="noopener"><%= t('actions.brochure') %></a>
       </nav>
     </div>
   </div>
@@ -45,7 +45,6 @@
       </div>
 
       <div class="space-body">
-        <span class="space-index" aria-hidden="true"><%= String(i + 1).padStart(2, '0') %></span>
         <h2 id="space-<%= space.id %>-title"><%= space.name %></h2>
         <p class="space-tagline"><%= t('venue.spaces.' + space.id + '.tagline') %></p>
         <p><%= t('venue.spaces.' + space.id + '.text') %></p>
@@ -62,8 +61,16 @@
           <li>
             <span class="fact-label"><%= t('venue.labels.from') %></span>
             <span class="fact-value fact-value--price"><%= space.startingPrice %></span>
+            <span class="price-eur"><%= space.startingPriceEur %></span>
           </li>
         </ul>
+        <% if (space.sheetRows.length) { %>
+        <dl class="space-sheet" aria-label="<%= t('venue.sheet.title') %>">
+          <% space.sheetRows.forEach(function (r) { %>
+          <div><dt><%= t('venue.sheet.' + r.key) %></dt><dd><%= r.key === 'area' ? t('venue.sheet.areaUnit', { value: r.value }) : t('venue.sheet.guests', { value: r.value }) %></dd></div>
+          <% }); %>
+        </dl>
+        <% } %>
 
         <div class="formulas">
           <% space.formulas.forEach(function (f) { %>
@@ -93,6 +100,19 @@
     </div>
   </section>
   <% }); %>
+
+  <% if (equipment.length) { %>
+  <section class="section section--tight" aria-labelledby="equipment-title">
+    <div class="container">
+      <h2 id="equipment-title"><%= t('equipment.title') %></h2>
+      <ul class="equipment-list" role="list">
+        <% equipment.forEach(function (e) { %>
+        <li><strong><%= e.count %></strong> <%= t('equipment.items.' + e.id) %></li>
+        <% }); %>
+      </ul>
+    </div>
+  </section>
+  <% } %>
 
   <section class="section" aria-labelledby="price-note-title">
     <div class="container">
@@ -160,7 +180,7 @@
         </div>
         <div class="cta-actions">
           <a class="btn btn-primary btn-lg" href="/<%= lang %>/booking"><%= t('actions.book') %></a>
-          <a class="btn btn-glass btn-lg" href="tel:<%= business.phones.primary.tel %>"><%= t('actions.call') %> · <%= business.phones.primary.display %></a>
+          <a class="btn btn-glass btn-lg" href="/<%= lang %>/#visite"><%= t('actions.planVisit') %></a>
         </div>
       </div>
     </div>

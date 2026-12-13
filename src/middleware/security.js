@@ -22,6 +22,8 @@ function securityHeaders() {
     connectSrc: ["'self'"],
     formAction: ["'self'", 'https://wa.me', 'https://api.whatsapp.com'],
     manifestSrc: ["'self'"],
+    // Carte Google intégrée (note et avis affichés en direct par Google).
+    frameSrc: ['https://www.google.com', 'https://maps.google.com'],
     frameAncestors: ["'none'"],
     objectSrc: ["'none'"],
     upgradeInsecureRequests: config.isProd ? [] : null,

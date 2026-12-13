@@ -9,6 +9,7 @@ const cookieParser = require('cookie-parser');
 
 const config = require('./config');
 const i18n = require('./i18n');
+const siteKit = require('./siteKit');
 const images = require('./images');
 const { BUSINESS, whatsappUrl } = require('./business');
 const { securityHeaders, permissionsPolicy } = require('./middleware/security');
@@ -75,6 +76,10 @@ function createApp() {
     res.locals.hasImage = images.has;
     res.locals.logo = images.logo;
     res.locals.ogImage = images.og;
+    // Chemin sans le préfixe de langue (sélecteur de langue de l'en-tête).
+    const seg = req.path.split('/').filter(Boolean);
+    res.locals.pathAfterLang = i18n.isSupported(seg[0]) ? seg.slice(1).join('/') : '';
+    res.locals.assistantFor = siteKit.assistantData;
     res.locals.currentQuery = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
     next();
   });

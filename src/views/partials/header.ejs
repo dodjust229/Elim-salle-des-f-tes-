@@ -15,6 +15,14 @@
       <span class="brand-text"><span class="brand-name">ELIM</span><span class="brand-sub"><%= t('brand.sub') %></span></span>
     </a>
     <div class="header-actions">
+      <%
+        var hdrSlug = (page === 'home' || page === '404' || page === 'error') ? '' : (page === 'booking' ? 'booking' : pathAfterLang);
+      %>
+      <nav class="lang-switch lang-switch--header" aria-label="<%= t('nav.lang') %>">
+        <% supportedLangs.forEach(function (code) { %>
+        <a href="/<%= code %>/<%= hdrSlug %>" class="lang-link<%= code === lang ? ' is-active' : '' %>" hreflang="<%= code %>" lang="<%= code %>"<%- code === lang ? ' aria-current="true"' : '' %>><%= code.toUpperCase() %><span class="visually-hidden"> · <%= dictionaries[code].lang.name %></span></a>
+        <% }); %>
+      </nav>
       <button class="settings-btn" type="button" aria-expanded="false" aria-controls="settings-panel" data-settings-toggle>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         <span class="settings-btn-text"><%= t('settings.open') %></span>

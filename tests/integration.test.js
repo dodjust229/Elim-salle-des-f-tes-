@@ -200,7 +200,7 @@ test('Formulaire : une demande valide ouvre WhatsApp sans dépendre de Neon', as
     body,
   });
   assert.strictEqual(res.status, 303);
-  assert.match(res.headers.location, /^https:\/\/wa\.me\/2290192086548\?text=/);
+  assert.match(res.headers.location, /^https:\/\/wa\.me\/2290167674681\?text=/);
   const target = new URL(res.headers.location);
   assert.match(target.searchParams.get('text'), /Client Test/);
   assert.match(target.searchParams.get('text'), /120/);
@@ -373,7 +373,7 @@ test('Pages : aucun ancien numéro, nouveaux contacts présents', async () => {
   const contact = await request('/fr/contact');
   assert.match(contact.body, /tel:\+2290192086548/);
   assert.match(contact.body, /tel:\+2290167674681/);
-  assert.match(contact.body, /wa\.me\/2290192086548/);
+  assert.match(contact.body, /wa\.me\/2290167674681/);
   assert.match(contact.body, /elimsalles@gmail\.com/);
   assert.match(contact.body, /facebook\.com\/elimsalles/);
 });
@@ -440,4 +440,77 @@ test('Pas de clé de traduction brute dans le rendu', async () => {
       assert.doesNotMatch(visible, /\b(?:venue|gallery|booking|home|about|media|events)\.[a-z]+\.[a-zA-Z]+\b/, `clé brute sur /${lang}/${p}`);
     }
   }
+});
+
+// ---------------------------------------------------------------------------
+// Refonte v2 : simulateur, avis, FAQ, visite, bulle d'aide, brochure
+// ---------------------------------------------------------------------------
+
+test('Accueil v2 : simulateur, avis Google, FAQ, visite et bulle présents dans les 4 langues', async () => {
+  for (const lang of LANGS) {
+    const res = await request(`/${lang}/`);
+    assert.strictEqual(res.status, 200);
+    assert.match(res.body, /id="simulateur"/);
+    assert.match(res.body, /data-sim-config=/);
+    assert.match(res.body, /id="avis"/);
+    assert.match(res.body, /maps\.google\.com\/maps\?q=/);
+    assert.match(res.body, /search\.google\.com\/local\/writereview\?placeid=ChIJ/);
+    assert.match(res.body, /id="faq"/);
+    assert.match(res.body, /action="\/\w\w\/visit"/);
+    assert.match(res.body, /data-assistant-data/);
+    // Aucun témoignage tant que data/testimonials.json est vide.
+    assert.doesNotMatch(res.body, /data-testimonials/);
+    // Aucune note Google recopiée dans la page.
+    assert.doesNotMatch(res.body, /146 avis|4,0\/5/);
+  }
+});
+
+test('CSP : la carte Google est autorisée en frame-src', async () => {
+  const csp = (await request('/fr/')).headers['content-security-policy'] || '';
+  assert.match(csp, /frame-src https:\/\/www\.google\.com https:\/\/maps\.google\.com/);
+});
+
+test('Simulateur sans JavaScript : proposition calculée par le serveur', async () => {
+  const res = await request('/fr/?event=wedding&guests=180&date=2030-02-14');
+  assert.strictEqual(res.status, 200);
+  assert.match(res.body, /noindex/);
+  assert.match(res.body, /class="sim-result-space">Rez-de-chaussée</);
+  assert.match(res.body, /wa\.me\/2290167674681\?text=[^"]*180/);
+  const big = await request('/fr/?event=gala&guests=900');
+  assert.match(big.body, /Au-delà de 300 invités/);
+});
+
+test('Visite : redirection vers WhatsApp (01 67 67 46 81) avec la date', async () => {
+  const res = await request('/fr/visit?date=2030-01-05&slot=morning');
+  assert.strictEqual(res.status, 303);
+  assert.match(res.headers.location, /^https:\/\/wa\.me\/2290167674681\?text=/);
+  assert.match(decodeURIComponent(res.headers.location), /5 janvier 2030, matin/);
+  const noDate = await request('/fr/visit');
+  assert.match(decodeURIComponent(noDate.headers.location), /visiter la salle/);
+});
+
+test('Brochure PDF générée à partir du catalogue', async () => {
+  for (const lang of LANGS) {
+    const res = await request(`/${lang}/brochure.pdf`);
+    assert.strictEqual(res.status, 200);
+    assert.match(res.headers['content-type'], /application\/pdf/);
+    assert.ok(res.body.startsWith('%PDF'), 'signature PDF');
+  }
+});
+
+test('Témoignages : seules les entrées avec accord sont retenues', () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  const { load, eventsPresent } = require('../src/testimonials');
+  const file = path.join(os.tmpdir(), `elim-t-${process.pid}.json`);
+  fs.writeFileSync(file, JSON.stringify([
+    { name: 'A. K.', event: 'wedding', date: '2026-11', lang: 'fr', text: 'Très bien.', source: 'whatsapp', consent: true },
+    { name: 'Sans accord', event: 'gala', text: 'Texte', consent: false },
+    { name: 'B.', event: 'inconnu', text: 'Autre', consent: true },
+  ]));
+  const entries = load(file);
+  fs.unlinkSync(file);
+  assert.strictEqual(entries.length, 2);
+  assert.deepStrictEqual(eventsPresent(entries), ['wedding', 'other']);
 });

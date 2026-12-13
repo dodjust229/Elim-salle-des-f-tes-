@@ -16,16 +16,17 @@
         <li><a href="/<%= lang %>/about"><%= t('nav.about') %></a></li>
         <li><a href="/<%= lang %>/contact"><%= t('nav.contact') %></a></li>
         <li><a href="/<%= lang %>/booking"><%= t('nav.booking') %></a></li>
+        <li><a href="/<%= lang %>/brochure.pdf" target="_blank" rel="noopener"><%= t('actions.brochure') %></a></li>
       </ul>
     </nav>
 
     <div class="footer-col">
       <h2 class="footer-title"><%= t('footer.contactTitle') %></h2>
       <ul class="footer-contact">
-        <li><%= t('contact.address.value') %><br><a class="footer-route" href="<%= business.mapsUrl %>" target="_blank" rel="noopener noreferrer"><%= t('actions.itinerary') %> →<span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a></li>
+        <li><%= t('contact.address.value') %><br><span class="footer-plus"><%= t('contact.address.google', { plusCode: business.google.plusCode }) %></span><br><a class="footer-route" href="<%= business.mapsUrl %>" target="_blank" rel="noopener noreferrer"><%= t('actions.itinerary') %> →<span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a></li>
         <li><a href="tel:<%= business.phones.primary.tel %>"><%= business.phones.primary.display %></a></li>
         <li><a href="tel:<%= business.phones.secondary.tel %>"><%= business.phones.secondary.display %></a></li>
-        <li><a href="<%= whatsappUrl() %>" target="_blank" rel="noopener noreferrer"><%= t('actions.whatsapp') %><span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a></li>
+        <li><a href="<%= whatsappUrl() %>" target="_blank" rel="noopener noreferrer"><%= t('actions.whatsapp') %> · <%= business.whatsappDisplay %><span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a></li>
         <li><a href="mailto:<%= business.email %>"><%= business.email %></a></li>
         <li><a href="<%= business.facebook %>" target="_blank" rel="noopener noreferrer">Facebook · elimsalles<span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a></li>
       </ul>
@@ -63,7 +64,10 @@
 </nav>
 <% } %>
 
+<% if (page !== 'error') { %><%- include('assistant') %><% } %>
+
 <script src="/assets/main.js?v=<%= assetVersion %>" defer></script>
 <script src="/assets/pro.js?v=<%= assetVersion %>" defer></script>
+<script src="/assets/v2.js?v=<%= assetVersion %>" defer></script>
 </body>
 </html>

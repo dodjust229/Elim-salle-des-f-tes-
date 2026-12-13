@@ -1,0 +1,16 @@
+<section class="section section--sunken" id="faq" aria-labelledby="faq-title">
+  <div class="container faq-layout">
+    <div class="faq-intro">
+      <h2 id="faq-title"><%= t('home.faq.title') %></h2>
+      <p class="lead"><%= t('home.faq.more') %> <a href="<%= whatsappUrl(t('contact.whatsappMessage')) %>" target="_blank" rel="noopener noreferrer">WhatsApp <%= business.whatsappDisplay %><span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a></p>
+    </div>
+    <div class="faq-list">
+      <% faq.forEach(function (item) { %>
+      <details class="faq-item">
+        <summary><%= item.q %></summary>
+        <p><%= item.a %></p>
+      </details>
+      <% }); %>
+    </div>
+  </div>
+</section>

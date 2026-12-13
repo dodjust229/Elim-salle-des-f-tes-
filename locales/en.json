@@ -10,11 +10,11 @@
     "siteName": "ELIM Salle des Fêtes",
     "city": "Cotonou",
     "defaultTitle": "ELIM Salle des Fêtes — Cotonou",
-    "defaultDescription": "Event venue in Cotonou for weddings, birthdays, christenings, gala dinners, conferences and corporate events. Discover the venue, the decorations and request a booking."
+    "defaultDescription": "Event venue in Cotonou near the beach: two air-conditioned halls and an outdoor esplanade for 150 to 300 guests. From 300,000 FCFA."
   },
   "nav": {
     "home": "Home",
-    "venue": "Catalogue",
+    "venue": "Halls and prices",
     "events": "Events",
     "decorations": "Decorations",
     "gallery": "Gallery",
@@ -26,10 +26,11 @@
     "closeMenu": "Close menu",
     "mainNav": "Main navigation",
     "skipToContent": "Skip to main content",
-    "about": "About"
+    "about": "About",
+    "lang": "Language"
   },
   "actions": {
-    "book": "Request a booking",
+    "book": "Check my date",
     "call": "Call",
     "viewGallery": "View the gallery",
     "discoverVenue": "Discover the venue",
@@ -43,7 +44,11 @@
     "whatsapp": "WhatsApp",
     "bookShort": "Book",
     "itinerary": "Directions",
-    "seeCatalogue": "View the catalogue"
+    "seeCatalogue": "See halls and prices",
+    "planVisit": "Book a visit",
+    "estimate": "Estimate my budget",
+    "brochure": "PDF brochure",
+    "brochureLong": "Download the brochure (PDF)"
   },
   "theme": {
     "label": "Appearance",
@@ -61,14 +66,14 @@
     "switch": "Change language"
   },
   "home": {
-    "metaTitle": "Event venue in Cotonou — ELIM Salle des Fêtes",
-    "metaDescription": "Event venue in Cotonou near the beach: two air-conditioned halls and an outdoor esplanade for weddings, birthdays, christenings, galas and conferences.",
+    "metaTitle": "Event venue in Cotonou, 150 to 300 guests | ELIM",
+    "metaDescription": "Two air-conditioned halls and an esplanade near the beach in Cotonou. Weddings, birthdays, galas. From 300,000 FCFA, reply on WhatsApp.",
     "hero": {
-      "eyebrow": "Cotonou · SOBETEX Street",
-      "title": "A venue for your finest events",
-      "subtitle": "Weddings, birthdays, christenings, gala dinners, conferences and corporate events: ELIM Salle des Fêtes welcomes you in Cotonou, a few steps from the beach.",
-      "primary": "Request a booking",
-      "secondary": "View the gallery"
+      "eyebrow": "Cotonou · Rue SOBETEX, near the beach",
+      "title": "Host up to 300 guests in Cotonou",
+      "subtitle": "Two air-conditioned halls and an esplanade. Linens, sound and lighting depending on the package, from 300,000 FCFA.",
+      "primary": "Check my date",
+      "secondary": "Estimate my budget"
     },
     "intro": {
       "title": "A place designed to host",
@@ -97,43 +102,136 @@
       ]
     },
     "eventsTeaser": {
-      "title": "An event for every occasion",
-      "text": "Choose your type of event to see the matching photographs, where we have them."
+      "title": "A hall for every occasion",
+      "text": "Wedding, birthday, christening, gala or seminar."
     },
     "galleryTeaser": {
-      "title": "The venue in pictures",
-      "text": "Real photographs of ELIM's spaces, set up for receptions."
+      "title": "Already set for the party",
+      "text": "Real photos, taken in our halls."
     },
     "cta": {
-      "title": "Ready to plan your event?",
-      "text": "Send us your request: we check availability and get back to you to discuss it. A request is not a confirmed booking."
+      "title": "Got a date in mind?",
+      "text": "Send it. We reply with availability."
     },
     "spaces": {
-      "title": "Three spaces to host your guests",
-      "text": "Two air-conditioned halls and an outdoor esplanade, for 150 to 300 guests, with packages suited to your reception."
+      "title": "Three spaces, clear prices",
+      "text": "Choose by number of guests."
+    },
+    "simulator": {
+      "title": "Your hall in 3 questions",
+      "lead": "We suggest the right space and its starting price.",
+      "event": "Your event",
+      "guests": "Number of guests",
+      "guestsPlaceholder": "e.g. 180",
+      "date": "Planned date",
+      "optional": "optional",
+      "submit": "See my suggestion",
+      "resultTitle": "Our suggestion",
+      "fits": "Up to {capacity} guests",
+      "from": "From",
+      "alt": "Other option: {space}, from {price}.",
+      "tooMany": "Above {max} guests, let's talk directly on WhatsApp.",
+      "send": "Send on WhatsApp",
+      "note": "Starting price. ELIM confirms availability.",
+      "guestsError": "Enter a number of guests between 1 and 2,000.",
+      "message": "Hello ELIM, I'm planning: {event}, {guests} guests{date}. The website suggests: {space}, from {price}. Is it available?",
+      "messageDate": " on {date}",
+      "messageTooMany": "Hello ELIM, I'm planning: {event}, {guests} guests{date}. What can you offer?"
+    },
+    "reviews": {
+      "title": "They celebrated at ELIM",
+      "lead": "Google rating and reviews, live.",
+      "see": "Read Google reviews",
+      "leave": "Leave a review",
+      "mapTitle": "Google map: ELIM Salle des Fêtes in Cotonou"
+    },
+    "testimonials": {
+      "title": "Testimonials",
+      "all": "All",
+      "filterLabel": "Filter by event",
+      "source": {
+        "whatsapp": "WhatsApp message",
+        "email": "Email",
+        "direct": "Testimonial"
+      }
+    },
+    "faq": {
+      "title": "FAQ",
+      "more": "Another question?",
+      "items": [
+        {
+          "q": "How many guests can you host?",
+          "a": "Up to {ground} on the ground floor, {first} upstairs and {esplanade} on the esplanade."
+        },
+        {
+          "q": "Are the halls air-conditioned?",
+          "a": "Yes, both indoor halls. The esplanade is open-air."
+        },
+        {
+          "q": "What are your prices?",
+          "a": "From {priceEsplanade} for the esplanade, {priceFirst} upstairs and {priceGround} on the ground floor. The final amount depends on the package and the date."
+        },
+        {
+          "q": "How long is the rental?",
+          "a": "{hours} hours. Each extra hour: {extraHour}."
+        },
+        {
+          "q": "What is included?",
+          "a": "Table linens and chair covers everywhere. Sound with both halls' packages. Lighting, plates and cutlery with the full package."
+        },
+        {
+          "q": "Do you handle decoration?",
+          "a": "Yes. Four looks already done: blue and white, white and gold, pink and sky blue, silver and gold."
+        },
+        {
+          "q": "How do I book?",
+          "a": "Send your date and number of guests through the form or on WhatsApp. The date is yours once ELIM confirms it."
+        },
+        {
+          "q": "Can I visit before booking?",
+          "a": "Yes. Pick a day below and we confirm the time on WhatsApp."
+        },
+        {
+          "q": "Where is the venue?",
+          "a": "Rue SOBETEX, the second-to-last street before the beach, Cotonou. On Google Maps: Rue 1140A."
+        }
+      ]
+    },
+    "visit": {
+      "title": "Come and see the hall",
+      "lead": "Pick a day. We confirm the time on WhatsApp.",
+      "date": "Preferred day",
+      "slot": "Time of day",
+      "slots": {
+        "morning": "Morning",
+        "afternoon": "Afternoon",
+        "evening": "Late afternoon"
+      },
+      "message": "Hello ELIM, I'd like to visit the hall on {date}, {slot}. Could you confirm the time?",
+      "messageNoDate": "Hello ELIM, I'd like to visit the hall. When can I come?"
     }
   },
   "venue": {
     "metaTitle": "Spaces and capacity — ELIM Salle des Fêtes Cotonou",
     "metaDescription": "Air-conditioned ground floor (200 guests), air-conditioned first floor (150) and outdoor esplanade (200 to 300): the spaces at ELIM Salle des Fêtes in Cotonou.",
-    "title": "Venue catalogue",
-    "lead": "Two air-conditioned halls and an outdoor esplanade in Cotonou. Compare capacities, included services and starting prices.",
+    "title": "Halls and prices",
+    "lead": "Capacities, services and starting prices, side by side.",
     "jumpLabel": "Jump to a space",
     "spaces": {
       "ground": {
         "name": "Ground floor",
-        "tagline": "The large air-conditioned hall, for up to 200 guests.",
-        "text": "Spacious and bright, the ground-floor hall hosts weddings, galas and large receptions. Round tables, table linen and decoration adapt to the mood of your event."
+        "tagline": "The large air-conditioned hall. Up to 200 guests.",
+        "text": "For weddings, galas and large receptions. Round tables, linens and decor to match your theme."
       },
       "first": {
         "name": "First floor",
-        "tagline": "A more intimate air-conditioned hall, for up to 150 guests.",
-        "text": "The first floor suits family celebrations, communions, birthdays and medium-sized receptions, in a bright and well-kept setting."
+        "tagline": "Air-conditioned and more intimate. Up to 150 guests.",
+        "text": "Ideal for communions, birthdays and family parties."
       },
       "esplanade": {
         "name": "Outdoor esplanade",
-        "tagline": "An open-air space for 200 to 300 guests.",
-        "text": "The esplanade can welcome a large number of guests outdoors. Photographs of this space will be added soon: contact us to find out more or arrange a visit.",
+        "tagline": "Open-air, 200 to 300 guests.",
+        "text": "For large outdoor receptions. Come and see it in person.",
         "whatsapp": "Hello ELIM, I would like information about the outdoor esplanade."
       }
     },
@@ -146,7 +244,7 @@
       "outdoor": "Open air",
       "from": "From",
       "viewPhotos": "View photos",
-      "photosSoon": "Photographs of the esplanade coming soon",
+      "photosSoon": "Photos coming soon",
       "requestSpace": "Request this space",
       "askWhatsapp": "Ask on WhatsApp"
     },
@@ -162,9 +260,9 @@
       "tableware": "Plates and cutlery"
     },
     "priceNote": {
-      "title": "Starting prices, terms to be discussed",
-      "text": "The amounts shown are starting prices. Terms are discussed according to the nature of your event, the date and your needs: let's talk it over.",
-      "short": "Indicative starting prices: terms are discussed according to your event and your needs."
+      "title": "Starting prices",
+      "text": "The final amount depends on the package, the date and your needs. We set it together.",
+      "short": "Starting prices. The final amount is set with you."
     },
     "conditions": {
       "duration": "Standard event duration: {hours} hours.",
@@ -173,7 +271,7 @@
     "compare": {
       "short": "Compare",
       "title": "Compare the spaces",
-      "lead": "Capacity, setting, services and starting price at a glance.",
+      "lead": "Capacity, setting, services and starting price.",
       "caption": "Comparison of the three spaces at ELIM Salle des Fêtes",
       "space": "Space",
       "yes": "Included",
@@ -182,47 +280,56 @@
       "note": "“Complete package”: service included in the space's higher package."
     },
     "cta": {
-      "title": "Interested in a space?",
-      "text": "Tell us the date, the number of guests and the space you would like: we will reply with availability and terms."
+      "title": "Like a space?",
+      "text": "Send the date and number of guests. We reply with availability."
+    },
+    "sheet": {
+      "title": "Technical sheet",
+      "area": "Area",
+      "areaUnit": "{value} m²",
+      "banquet": "Banquet",
+      "cocktail": "Cocktail",
+      "theatre": "Theatre",
+      "guests": "{value} guests"
     }
   },
   "events": {
     "metaTitle": "Weddings, christenings, galas — ELIM Salle des Fêtes",
     "metaDescription": "Weddings, birthdays, christenings, gala dinners, conferences and corporate events: the receptions hosted by ELIM Salle des Fêtes in Cotonou.",
     "title": "Events",
-    "lead": "ELIM hosts private, family and corporate events. Choose an occasion to see the matching photographs, where we have them.",
+    "lead": "Choose an occasion to see the photos.",
     "items": [
       {
-        "title": "Weddings and ceremonies",
-        "text": "A place to celebrate your union and welcome your loved ones in a carefully prepared setting."
+        "title": "Weddings",
+        "text": "Up to 200 guests indoors, 300 on the esplanade."
       },
       {
         "title": "Birthdays",
-        "text": "Receptions to mark a birthday with family and friends."
+        "text": "From family parties to big nights out."
       },
       {
-        "title": "Christenings and family celebrations",
-        "text": "Moments of sharing for christenings and major family occasions."
+        "title": "Christenings and family parties",
+        "text": "Christenings, communions, reunions. The upstairs hall suits them well."
       },
       {
         "title": "Gala dinners",
-        "text": "Dressed-up evenings for your dinners and prestigious receptions."
+        "text": "Set tables, sound and lighting with the full package."
       },
       {
         "title": "Conferences",
-        "text": "A space for your conferences, presentations and meetings."
+        "text": "An air-conditioned hall with sound for your talks."
       },
       {
         "title": "Corporate events",
-        "text": "Seminars, meetings and company events in a dedicated setting."
+        "text": "Seminars, launches, year-end parties."
       }
     ],
-    "cta": "Your event is not on this list? Contact us to discuss it.",
+    "cta": "Another event? Write to us.",
     "card": {
       "photos": "View photos",
       "gallery": "Browse the gallery"
     },
-    "galleryNote": "When we do not yet have photographs of a type of event, the card opens the full gallery.",
+    "galleryNote": "",
     "spaces": {
       "eyebrow": "Our spaces",
       "title": "The right space for every reception",
@@ -233,7 +340,7 @@
     "metaTitle": "Decoration styles — ELIM Salle des Fêtes Cotonou",
     "metaDescription": "Decoration styles at ELIM Salle des Fêtes in Cotonou: blue and white, white and gold, pink and sky blue, silver and gold, for every kind of reception.",
     "title": "Decorations",
-    "lead": "Decoration sets the tone of your reception. ELIM Salle des Fêtes offers several styles, presented below.",
+    "lead": "Four looks already done at ELIM. Pick yours.",
     "styles": [
       {
         "name": "Blue and white",
@@ -252,13 +359,13 @@
         "text": "A sophisticated blend for gala dinners and prestigious evenings."
       }
     ],
-    "note": "The styles shown correspond to the decorations visible in the gallery. To find out what is possible for your event, contact us."
+    "note": "Another theme in mind? Ask on WhatsApp."
   },
   "gallery": {
     "metaTitle": "Photo gallery — ELIM Salle des Fêtes Cotonou",
     "metaDescription": "Real photographs of ELIM Salle des Fêtes in Cotonou: the ground-floor hall, the first-floor hall, reception decorations and the building.",
     "title": "Gallery",
-    "lead": "Real photographs of our spaces. Filter by space or occasion, then tap a photo to enlarge it.",
+    "lead": "Real photos of our halls. Tap a photo to enlarge it.",
     "filters": {
       "all": "All",
       "decorations": "Decorations and receptions",
@@ -290,7 +397,7 @@
     "metaTitle": "Booking request — ELIM Salle des Fêtes Cotonou",
     "metaDescription": "Send a booking request for your event at ELIM Salle des Fêtes, Cotonou, via WhatsApp. A request is not a confirmed booking until the venue confirms it.",
     "title": "Booking request",
-    "lead": "Describe your project in a few fields. WhatsApp will open with your request pre-filled; we will contact you to confirm availability. A request is not a confirmed booking.",
+    "lead": "A few fields, then WhatsApp opens with your request. ELIM confirms availability.",
     "form": {
       "name": "Full name",
       "namePlaceholder": "Your first and last name",
@@ -368,16 +475,17 @@
     "metaTitle": "Contact and directions — ELIM Salle des Fêtes Cotonou",
     "metaDescription": "Contact ELIM Salle des Fêtes in Cotonou by phone, WhatsApp, email or Facebook, and get directions to the venue near the beach.",
     "title": "Contact and directions",
-    "lead": "Call us, or write to us on WhatsApp or by email: we will answer all your questions about your event.",
+    "lead": "Call, write on WhatsApp or by email.",
     "address": {
       "title": "Address",
-      "value": "Cotonou, SOBETEX Street, second-to-last street before the beach",
-      "country": "Benin"
+      "value": "Rue SOBETEX, second-to-last street before the beach, Cotonou",
+      "country": "Benin",
+      "google": "On Google Maps: Rue 1140A · {plusCode}"
     },
     "phones": {
       "title": "Phone",
-      "primaryLabel": "Main phone",
-      "secondaryLabel": "Secondary phone"
+      "primaryLabel": "Phone · manager",
+      "secondaryLabel": "Phone · bookings"
     },
     "email": {
       "title": "Email",
@@ -390,11 +498,12 @@
     },
     "access": {
       "title": "Directions",
-      "text": "The venue is on SOBETEX Street, the second-to-last street before the beach, in Cotonou. For precise directions, contact us by phone."
+      "text": "Second-to-last street before the beach. Open the directions or call us."
     },
-    "cta": "Request a booking",
+    "cta": "Check my date",
     "whatsappMessage": "Hello ELIM, I would like information about an event.",
-    "figureCaption": "The ELIM building on SOBETEX Street, Cotonou."
+    "figureCaption": "The ELIM building on SOBETEX Street, Cotonou.",
+    "person": "Your contact"
   },
   "legal": {
     "metaTitle": "Legal notice — ELIM Salle des Fêtes",
@@ -451,6 +560,10 @@
       {
         "title": "Cookies",
         "text": "This site does not use advertising cookies or trackers for profiling purposes. Only display preferences (theme, language) may be stored locally in your browser."
+      },
+      {
+        "title": "Google map and assistant",
+        "text": "The Home and Contact pages embed a Google Maps map, loaded from Google's servers, which may set their own cookies under Google's privacy policy. The site assistant answers inside your browser: your questions are neither stored nor sent, unless you choose to forward them on WhatsApp."
       }
     ]
   },
@@ -462,7 +575,7 @@
     "cta": "Back to home"
   },
   "footer": {
-    "about": "Event venue in Cotonou for your private, family and corporate events.",
+    "about": "Two air-conditioned halls and an esplanade, Rue SOBETEX, Cotonou.",
     "navTitle": "Navigation",
     "contactTitle": "Contact",
     "legalTitle": "Information",
@@ -523,7 +636,7 @@
     "metaTitle": "About — ELIM Salle des Fêtes, venue in Cotonou",
     "metaDescription": "ELIM Salle des Fêtes in Cotonou, near the beach: two air-conditioned halls and an outdoor esplanade for your private, family and corporate events.",
     "title": "About ELIM",
-    "lead": "An events venue in Cotonou, designed to welcome your guests in a well-kept setting.",
+    "lead": "An event venue in Cotonou, Rue SOBETEX, near the beach.",
     "story": {
       "title": "A place dedicated to your receptions",
       "paragraphs": [
@@ -585,5 +698,58 @@
       "title": "Invalid request",
       "text": "The request could not be processed. Go back to the home page or contact us directly."
     }
+  },
+  "equipment": {
+    "title": "Equipment",
+    "items": {
+      "chairs": "Chairs",
+      "tables": "Tables",
+      "speakers": "Speakers",
+      "airConditioners": "Air conditioners"
+    }
+  },
+  "assistant": {
+    "open": "A question? Open the assistant",
+    "title": "ELIM assistant",
+    "close": "Close the assistant",
+    "intro": "Hello! I answer questions about the halls, prices, address and booking.",
+    "placeholder": "Your question…",
+    "send": "Send",
+    "inputLabel": "Your question",
+    "chips": [
+      "Prices",
+      "How many guests?",
+      "Address",
+      "Book"
+    ],
+    "fallback": "I don't have that information. The team answers on WhatsApp.",
+    "handoff": "Ask on WhatsApp",
+    "handoffMessage": "Hello ELIM, I have a question: {question}",
+    "note": "Answers based on the website's information.",
+    "answers": {
+      "greeting": "Hello! Ask your question: prices, capacity, address, booking.",
+      "thanks": "You're welcome. Enjoy the preparations!",
+      "price": "Starting prices: esplanade {priceEsplanade}, upstairs {priceFirst}, ground floor {priceGround}. The final amount is set with you.",
+      "capacity": "Ground floor: {ground} guests. Upstairs: {first}. Esplanade: {esplanade}.",
+      "address": "Rue SOBETEX, the second-to-last street before the beach, Cotonou. On Google Maps: Rue 1140A.",
+      "duration": "{hours} hours included. Extra hour: {extraHour}.",
+      "inclusions": "Linens and chair covers everywhere. Sound with the halls' packages. Lighting, plates and cutlery with the full package.",
+      "aircon": "Both indoor halls are air-conditioned. The esplanade is open-air.",
+      "decoration": "Four looks already done: blue and white, white and gold, pink and sky blue, silver and gold.",
+      "booking": "Send your date and number of guests with the \"Check my date\" form or on WhatsApp. The date is yours once ELIM confirms it.",
+      "visit": "Yes, you can visit. Pick a day under \"Come and see the hall\" or write to us on WhatsApp.",
+      "contact": "WhatsApp: {whatsapp}. Phone: {phone}. Email: {email}.",
+      "events": "Weddings, birthdays, christenings, galas, conferences and corporate events.",
+      "esplanade": "The open-air esplanade hosts 200 to 300 guests, from {priceEsplanade}."
+    }
+  },
+  "brochure": {
+    "spacesTitle": "The spaces",
+    "contactTitle": "Book or visit",
+    "generated": "Information from elimevents.com as of {date}.",
+    "guests": "guests",
+    "airConditioned": "Air-conditioned",
+    "outdoor": "Open-air",
+    "includes": "Includes"
   }
 }

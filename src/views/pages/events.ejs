@@ -4,7 +4,6 @@
 <main id="main">
   <div class="page-head">
     <div class="container">
-      <span class="eyebrow"><%= t('nav.events') %></span>
       <h1><%= t('events.title') %></h1>
       <p class="lead"><%= t('events.lead') %></p>
     </div>
@@ -13,7 +12,7 @@
   <section class="section section--tight">
     <div class="container">
       <%- include('../partials/event-cards') %>
-      <p class="note"><%= t('events.galleryNote') %></p>
+      <% if (t('events.galleryNote')) { %><p class="note"><%= t('events.galleryNote') %></p><% } %>
     </div>
   </section>
 
@@ -23,7 +22,6 @@
         <%- img('etage-communion', { alt: t('media.etageCommunion'), sizes: '(max-width: 860px) 92vw, 46vw', className: 'split-picture', imgClass: 'split-img' }) %>
       </div>
       <div class="split-copy">
-        <span class="eyebrow"><%= t('events.spaces.eyebrow') %></span>
         <h2><%= t('events.spaces.title') %></h2>
         <p class="lead"><%= t('events.spaces.text') %></p>
         <a class="btn btn-outline" href="/<%= lang %>/venue"><%= t('actions.seeCatalogue') %></a>

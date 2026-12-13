@@ -1,0 +1,73 @@
+<%# Simulateur en 3 questions. Sans JavaScript, le formulaire revient sur l'accueil
+    (GET) et le serveur affiche la proposition ; avec JavaScript, elle s'affiche
+    sur place. Les données viennent du catalogue (src/siteKit.js). %>
+<section class="section section--sunken sim-section" id="simulateur" aria-labelledby="sim-title">
+  <div class="container sim-layout">
+    <div class="sim-intro">
+      <h2 id="sim-title"><%= t('home.simulator.title') %></h2>
+      <p class="lead"><%= t('home.simulator.lead') %></p>
+    </div>
+    <div class="sim-card" data-sim
+         data-sim-config="<%= JSON.stringify({
+           spaces: simulator.spaces, max: simulator.max, whatsapp: whatsappUrl(),
+           labels: {
+             fits: t('home.simulator.fits'), alt: t('home.simulator.alt'), tooMany: t('home.simulator.tooMany'),
+             message: t('home.simulator.message'), messageDate: t('home.simulator.messageDate'),
+             messageTooMany: t('home.simulator.messageTooMany'), guestsError: t('home.simulator.guestsError')
+           },
+           events: eventOptions, dateLocale: { fr: 'fr-FR', en: 'en-GB', de: 'de-DE', es: 'es-ES' }[lang]
+         }) %>">
+      <form class="sim-form" action="/<%= lang %>/#simulateur" method="get" data-sim-form novalidate>
+        <fieldset class="sim-q">
+          <legend><span class="sim-step" aria-hidden="true">1</span><%= t('home.simulator.event') %></legend>
+          <div class="sim-chips">
+            <% eventOptions.forEach(function (ev, i) { %>
+            <label class="sim-chip">
+              <input type="radio" name="event" value="<%= ev.id %>"<%- (simQuery.event ? simQuery.event === ev.id : i === 0) ? ' checked' : '' %>>
+              <span><%= ev.label %></span>
+            </label>
+            <% }); %>
+          </div>
+        </fieldset>
+        <div class="sim-row">
+          <div class="sim-q field">
+            <label for="sim-guests"><span class="sim-step" aria-hidden="true">2</span><%= t('home.simulator.guests') %></label>
+            <input id="sim-guests" name="guests" type="number" inputmode="numeric" min="1" max="2000" step="1" required
+                   placeholder="<%= t('home.simulator.guestsPlaceholder') %>" value="<%= simQuery.guests %>" aria-describedby="sim-guests-error">
+            <p class="field-error" id="sim-guests-error" data-sim-error hidden><%= t('home.simulator.guestsError') %></p>
+          </div>
+          <div class="sim-q field">
+            <label for="sim-date"><span class="sim-step" aria-hidden="true">3</span><%= t('home.simulator.date') %> <small>(<%= t('home.simulator.optional') %>)</small></label>
+            <input id="sim-date" name="date" type="date" min="<%= today %>" value="<%= simQuery.date %>">
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit"><%= t('home.simulator.submit') %></button>
+      </form>
+
+      <div class="sim-result" data-sim-result aria-live="polite"<%- estimate ? '' : ' hidden' %>>
+        <% if (estimate) { %>
+          <% if (estimate.best) { %>
+          <p class="sim-result-kicker"><%= t('home.simulator.resultTitle') %></p>
+          <p class="sim-result-space"><%= estimate.best.name %></p>
+          <p class="sim-result-meta"><%= t('home.simulator.fits', { capacity: estimate.best.capacity }) %></p>
+          <p class="sim-result-price"><span><%= t('home.simulator.from') %></span> <%= estimate.best.price %> <span class="price-eur">(<%= estimate.best.eur %>)</span></p>
+          <% if (estimate.other) { %><p class="sim-result-alt"><%= t('home.simulator.alt', { space: estimate.other.name, price: estimate.other.price }) %></p><% } %>
+          <% } else { %>
+          <p class="sim-result-space"><%= t('home.simulator.tooMany', { max: simulator.max }) %></p>
+          <% } %>
+          <a class="btn btn-whatsapp btn-block" href="<%= estimate.url %>" target="_blank" rel="noopener noreferrer"><%= t('home.simulator.send') %><span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a>
+          <p class="note"><%= t('home.simulator.note') %></p>
+        <% } %>
+      </div>
+      <template data-sim-template>
+        <p class="sim-result-kicker"><%= t('home.simulator.resultTitle') %></p>
+        <p class="sim-result-space" data-slot="space"></p>
+        <p class="sim-result-meta" data-slot="meta"></p>
+        <p class="sim-result-price" data-slot="price-row"><span><%= t('home.simulator.from') %></span> <span data-slot="price"></span> <span class="price-eur" data-slot="eur"></span></p>
+        <p class="sim-result-alt" data-slot="alt"></p>
+        <a class="btn btn-whatsapp btn-block" data-slot="link" href="<%= whatsappUrl() %>" target="_blank" rel="noopener noreferrer"><%= t('home.simulator.send') %><span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a>
+        <p class="note"><%= t('home.simulator.note') %></p>
+      </template>
+    </div>
+  </div>
+</section>

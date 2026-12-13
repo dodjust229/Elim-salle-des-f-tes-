@@ -1,0 +1,40 @@
+<%# Avis : la note et le nombre d'avis Google s'affichent en direct dans la carte
+    (rien n'est recopié dans le site). Les témoignages viennent de
+    data/testimonials.json et la liste reste masquée tant qu'elle est vide. %>
+<section class="section" id="avis" aria-labelledby="reviews-title">
+  <div class="container reviews-layout">
+    <div class="reviews-copy">
+      <h2 id="reviews-title"><%= t('home.reviews.title') %></h2>
+      <p class="lead"><%= t('home.reviews.lead') %></p>
+      <div class="actions-row">
+        <a class="btn btn-outline" href="<%= business.google.reviewsUrl %>" target="_blank" rel="noopener noreferrer"><%= t('home.reviews.see') %><span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a>
+        <a class="btn btn-ghost" href="<%= business.google.reviewUrl %>" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><%= t('home.reviews.leave') %><span class="visually-hidden"> (<%= t('a11y.externalLink') %>)</span></a>
+      </div>
+    </div>
+    <div class="map-frame">
+      <iframe src="<%= business.google.embedUrl %>&hl=<%= lang %>" title="<%= t('home.reviews.mapTitle') %>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <% if (testimonials.entries.length) { %>
+  <div class="container testimonials" data-testimonials>
+    <h3 class="testimonials-title"><%= t('home.testimonials.title') %></h3>
+    <% if (testimonials.filters.length > 1) { %>
+    <div class="gallery-filters" role="group" aria-label="<%= t('home.testimonials.filterLabel') %>">
+      <button class="filter-btn" type="button" data-t-filter="all" aria-pressed="true"><%= t('home.testimonials.all') %></button>
+      <% testimonials.filters.forEach(function (f) { %>
+      <button class="filter-btn" type="button" data-t-filter="<%= f.id %>" aria-pressed="false"><%= f.label %></button>
+      <% }); %>
+    </div>
+    <% } %>
+    <ul class="testimonial-list" role="list">
+      <% testimonials.entries.forEach(function (e) { %>
+      <li class="testimonial" data-t-event="<%= e.event %>">
+        <blockquote lang="<%= e.lang %>"><p><%= e.text %></p></blockquote>
+        <p class="testimonial-meta"><strong><%= e.name %></strong> · <%= e.eventLabel %><% if (e.date) { %> · <%= e.date %><% } %> · <%= t('home.testimonials.source.' + e.source) %></p>
+      </li>
+      <% }); %>
+    </ul>
+  </div>
+  <% } %>
+</section>
