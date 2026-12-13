@@ -19,4 +19,4 @@
 - Planifier une visite : `/:lang/visit` redirige vers WhatsApp avec le jour et le moment choisis.
 - Brochure PDF générée à partir du catalogue : `/:lang/brochure.pdf`.
 - Champs à remplir par la salle, masqués tant qu'ils sont vides : surface et capacités par disposition (`src/catalog.js`, `sheet`), équipements chiffrés (`EQUIPMENT`), contact nommé (`src/business.js`, `contactPerson`).
-- Version précédente marquée par le tag git `prod-avant-refonte-2026-12-13`.
+- Version précédente conservée sur la branche `sauvegarde/prod-avant-refonte-2026-12-13` (commit 620a2c8).
